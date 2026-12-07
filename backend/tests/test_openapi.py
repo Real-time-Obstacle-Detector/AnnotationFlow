@@ -6,6 +6,17 @@ from app.main import app
 
 EXPECTED_ROUTES = [
     ("GET", "/api/v1/health"),
+    ("GET", "/api/v1/imports"),
+    ("POST", "/api/v1/imports/archive"),
+    ("POST", "/api/v1/imports/folder"),
+    ("POST", "/api/v1/imports/gdrive"),
+    ("POST", "/api/v1/imports/upload"),
+    ("POST", "/api/v1/imports/video"),
+    ("DELETE", "/api/v1/imports/{import_id}"),
+    ("GET", "/api/v1/imports/{import_id}"),
+    ("GET", "/api/v1/imports/{import_id}/events"),
+    ("GET", "/api/v1/imports/{import_id}/files"),
+    ("GET", "/api/v1/imports/{import_id}/files/{file_id}/thumb"),
     ("GET", "/api/v1/jobs"),
     ("POST", "/api/v1/jobs"),
     ("POST", "/api/v1/jobs/plan"),

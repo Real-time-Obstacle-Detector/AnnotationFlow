@@ -55,7 +55,7 @@ def test_internal_endpoint_is_disabled_without_a_secret() -> None:
 
 def test_store_files_keeps_order_and_avoids_overwrites(tmp_path: Path) -> None:
     """Uploads keep their order, path tricks are flattened and clashing names get a suffix."""
-    names, total = service.store_files(
+    names, total, skipped = service.store_files(
         tmp_path / "imp",
         [
             ("b.png", io.BytesIO(b"1")),
@@ -64,6 +64,6 @@ def test_store_files_keeps_order_and_avoids_overwrites(tmp_path: Path) -> None:
             (None, io.BytesIO(b"")),
         ],
     )
-    assert names == ["b.png", "a.png", "b_2.png", "upload"] and total == 6
+    assert names == ["b.png", "a.png", "b_2.png", "upload"] and total == 6 and skipped == []
     assert [path.name for path in service.list_import_files(tmp_path / "imp")] == names
     assert not (tmp_path / "evil").exists()

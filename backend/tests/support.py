@@ -158,3 +158,21 @@ def enqueue_job(settings: Settings, import_id: str, definition: JobDefinition | 
     raw["source"] = {"import_id": import_id}
     with session_scope(get_engine(settings)) as session:
         return controller.enqueue(session, settings, raw, **kwargs).id
+
+
+def make_video(path: Path, scenes: list[int], fps: int = 10, size: tuple[int, int] = (64, 48)) -> Path:
+    """Write a small MJPG video. `scenes` lists how many frames each flat-colour scene lasts.
+
+    Consecutive frames inside a scene are identical; scene colours differ strongly.
+    """
+    import cv2
+    import numpy as np
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter.fourcc(*"MJPG"), fps, size)
+    for scene, length in enumerate(scenes):
+        frame = np.full((size[1], size[0], 3), (scene * 90) % 256, dtype=np.uint8)
+        for _ in range(length):
+            writer.write(frame)
+    writer.release()
+    return path
