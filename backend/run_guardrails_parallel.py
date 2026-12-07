@@ -5,7 +5,7 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +18,6 @@ from app.image_normalizer import normalize_to_jpg
 from app.jobs import PipelineConfig
 from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 from app.yolo_writer import write_data_yaml, write_label_file
-
 
 WORKFLOW_ID = "find-guardrail"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".heic"}
@@ -44,7 +43,7 @@ def log(job_dir: Path, message: str, level: str = "info", **extra: Any) -> None:
     append_jsonl(
         job_dir / "logs.jsonl",
         {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "level": level,
             "message": message,
             **extra,

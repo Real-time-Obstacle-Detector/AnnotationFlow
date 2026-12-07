@@ -9,7 +9,6 @@ from app.config import Settings
 from app.jobs import PipelineConfig, process_image_paths
 from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 
-
 WORKFLOW_ID = "find-guardrail"
 
 

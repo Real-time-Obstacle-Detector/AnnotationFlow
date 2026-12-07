@@ -27,7 +27,7 @@ def test_write_split_dataset_copies_images_and_labels(tmp_path: Path) -> None:
     for index in range(3):
         image = source / f"image_{index}.jpg"
         label = source / f"image_{index}.txt"
-        image.write_bytes(f"image {index}".encode("utf-8"))
+        image.write_bytes(f"image {index}".encode())
         label.write_text(f"0 0.{index} 0.5 0.1 0.1\n", encoding="utf-8")
         items.append(DatasetItem(image_path=image, label_path=label))
 
