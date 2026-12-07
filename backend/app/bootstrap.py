@@ -1,1 +1,26 @@
-"""Composition root: loads models and stages and wires cross-service ports."""
+"""Composition root: loads every table model and stage module and wires cross-service ports.
+
+Services never import each other, so anything that needs several of them (the
+Alembic environment, the API factory, the worker) goes through this module.
+"""
+
+from __future__ import annotations
+
+import importlib
+
+MODEL_MODULES = (
+    "app.core.events",
+    "app.services.jobs.models",
+    "app.services.presets.models",
+    "app.services.imports.models",
+    "app.services.models.catalog.models",
+    "app.services.models.downloads.models",
+    "app.services.models.runtimes.models",
+    "app.services.system.models",
+)
+
+
+def load_models() -> None:
+    """Import every module that defines a SQLModel table so `SQLModel.metadata` is complete."""
+    for module in MODEL_MODULES:
+        importlib.import_module(module)
