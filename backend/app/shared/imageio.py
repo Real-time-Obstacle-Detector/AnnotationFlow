@@ -54,7 +54,7 @@ def normalize_to_jpg(source_path: Path, destination_path: Path, quality: int = 9
 
     with Image.open(source_path) as image:
         # EXIF transpose keeps phone images upright before training/export.
-        normalized = ImageOps.exif_transpose(image).convert("RGB")
+        normalized = (ImageOps.exif_transpose(image) or image).convert("RGB")
         normalized.save(
             destination_path,
             format="JPEG",
@@ -70,4 +70,4 @@ def normalize_to_jpg(source_path: Path, destination_path: Path, quality: int = 9
 def image_size(path: Path) -> tuple[int, int]:
     """Return `(width, height)` of an image after EXIF orientation is applied."""
     with Image.open(path) as image:
-        return ImageOps.exif_transpose(image).size
+        return (ImageOps.exif_transpose(image) or image).size

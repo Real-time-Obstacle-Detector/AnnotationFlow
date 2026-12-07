@@ -6,6 +6,7 @@ import shutil
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from app.shared.splitting import DatasetSplit, split_items
 
@@ -18,7 +19,7 @@ def _normalized(value: float, divisor: int) -> float:
 
 
 def prediction_to_yolo_row(
-    prediction: Mapping[str, object],
+    prediction: Mapping[str, Any],
     image_width: int,
     image_height: int,
 ) -> str:
@@ -39,7 +40,7 @@ def prediction_to_yolo_row(
 
 def write_label_file(
     label_path: Path,
-    predictions: Sequence[Mapping[str, object]],
+    predictions: Sequence[Mapping[str, Any]],
     image_width: int,
     image_height: int,
 ) -> Path:
