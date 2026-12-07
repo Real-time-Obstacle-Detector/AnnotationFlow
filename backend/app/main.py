@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse
 
 from app.core.config import Settings, get_settings
 from app.jobs import ImageWorkflowClient, PipelineConfig, process_image_paths
-from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
+from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 
 app = FastAPI(
     title="AnnotationFlow API",

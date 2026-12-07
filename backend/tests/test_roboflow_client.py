@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
+from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 
 
 class FakeInferenceClient:
@@ -42,4 +42,3 @@ def test_run_image_passes_configured_workflow_request(tmp_path: Path) -> None:
         "use_cache": True,
         "parameters": {"confidence": 0.4},
     }
-

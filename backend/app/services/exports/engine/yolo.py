@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from app.shared.bbox import normalize_cxcywh
 from app.shared.splitting import DatasetSplit, split_items
+from app.shared.types import Detection
 
 
 def _normalized(value: float, divisor: int) -> float:
@@ -69,11 +71,7 @@ def write_data_yaml(
     dataset_dir.mkdir(parents=True, exist_ok=True)
     names_literal = "[" + ", ".join(repr(name) for name in class_names) + "]"
     content = (
-        f"train: {train_ref}\n"
-        f"val: {val_ref}\n"
-        f"test: {test_ref}\n\n"
-        f"nc: {len(class_names)}\n"
-        f"names: {names_literal}\n"
+        f"train: {train_ref}\nval: {val_ref}\ntest: {test_ref}\n\nnc: {len(class_names)}\nnames: {names_literal}\n"
     )
     data_yaml_path = dataset_dir / "data.yaml"
     data_yaml_path.write_text(content, encoding="utf-8")
@@ -117,3 +115,22 @@ def write_split_dataset(
     copy_split_items(dataset_split.valid, output_dir, "valid")
     copy_split_items(dataset_split.test, output_dir, "test")
     return dataset_split
+
+
+def detection_to_yolo_row(detection: Detection, image_width: int, image_height: int) -> str:
+    """Convert a pixel `xyxy` detection into a YOLO label row (`class cx cy w h`, normalised, clipped)."""
+    cx, cy, w, h = normalize_cxcywh(detection.box, image_width, image_height)
+    return f"{detection.class_id} {cx:.6f} {cy:.6f} {w:.6f} {h:.6f}"
+
+
+def write_detection_label_file(
+    label_path: Path,
+    detections: Sequence[Detection],
+    image_width: int,
+    image_height: int,
+) -> Path:
+    """Write a YOLO `.txt` label file from `Detection` rows (an empty file when there are none)."""
+    label_path.parent.mkdir(parents=True, exist_ok=True)
+    rows = [detection_to_yolo_row(detection, image_width, image_height) for detection in detections]
+    label_path.write_text("".join(f"{row}\n" for row in rows), encoding="utf-8")
+    return label_path

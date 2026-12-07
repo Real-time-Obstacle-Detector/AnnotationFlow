@@ -173,9 +173,7 @@ def test_process_image_paths_continues_after_workflow_error(tmp_path: Path) -> N
     ) == "0 0.500000 0.500000 0.200000 0.200000\n"
     assert not (job_dir / "dataset" / "train" / "labels" / "fail.txt").exists()
     assert "Roboflow workflow failed" in (job_dir / "logs.jsonl").read_text(encoding="utf-8")
-    assert "Roboflow 502 Bad Gateway" in (job_dir / "roboflow" / "raw_results.jsonl").read_text(
-        encoding="utf-8"
-    )
+    assert "Roboflow 502 Bad Gateway" in (job_dir / "roboflow" / "raw_results.jsonl").read_text(encoding="utf-8")
 
 
 def test_process_image_paths_uses_image_size_when_workflow_metadata_is_null(tmp_path: Path) -> None:
@@ -230,11 +228,7 @@ def test_process_image_paths_counts_images_skipped_without_detections(tmp_path: 
     assert summary["skipped_images"] == 1
     assert "Skipped image with no detections" in (job_dir / "logs.jsonl").read_text(encoding="utf-8")
     assert (job_dir / "dataset" / "data.yaml").read_text(encoding="utf-8") == (
-        "train: ../train/images\n"
-        "val: ../valid/images\n"
-        "test: ../test/images\n\n"
-        "nc: 1\n"
-        "names: ['object']\n"
+        "train: ../train/images\nval: ../valid/images\ntest: ../test/images\n\nnc: 1\nnames: ['object']\n"
     )
     assert (job_dir / "logs.jsonl").exists()
     assert (job_dir / "roboflow" / "raw_results.jsonl").exists()

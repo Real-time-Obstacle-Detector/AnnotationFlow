@@ -17,4 +17,3 @@ def test_find_exact_duplicates_groups_files_with_same_content(tmp_path: Path) ->
     duplicate_groups = find_exact_duplicates([first, duplicate, unique])
 
     assert duplicate_groups == [[first, duplicate]]
-

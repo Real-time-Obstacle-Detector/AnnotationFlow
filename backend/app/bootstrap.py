@@ -24,3 +24,17 @@ def load_models() -> None:
     """Import every module that defines a SQLModel table so `SQLModel.metadata` is complete."""
     for module in MODEL_MODULES:
         importlib.import_module(module)
+
+STAGE_MODULES = (
+    "app.pipeline.stages.import_",
+    "app.pipeline.stages.validate",
+    "app.pipeline.stages.split",
+    "app.services.models.detect.stage",
+    "app.services.exports.stage",
+)
+
+
+def load_stages() -> None:
+    """Import every stage module so each registers itself in `app.pipeline.registry`."""
+    for module in STAGE_MODULES:
+        importlib.import_module(module)

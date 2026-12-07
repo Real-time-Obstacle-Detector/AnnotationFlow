@@ -30,4 +30,3 @@ def test_normalize_to_jpg_rejects_unsupported_extension(tmp_path: Path) -> None:
 
     with pytest.raises(UnsupportedImageFormatError):
         normalize_to_jpg(source, tmp_path / "notes.jpg")
-

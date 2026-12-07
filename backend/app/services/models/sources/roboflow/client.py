@@ -1,4 +1,4 @@
-"""Roboflow Workflow client wrapper."""
+"""Roboflow Workflow client wrapper (moved from v0.1 without logic changes). See docs: 02-roboflow-workflow."""
 
 from __future__ import annotations
 
@@ -46,7 +46,8 @@ class RoboflowWorkflowClient:
         """Create the official Roboflow inference HTTP client."""
         from inference_sdk import InferenceHTTPClient
 
-        return InferenceHTTPClient(api_url=config.api_url, api_key=config.api_key)
+        client: WorkflowRunner = InferenceHTTPClient(api_url=config.api_url, api_key=config.api_key)
+        return client
 
     def run_image(self, image_path: Path) -> Any:
         """Run the configured Roboflow Workflow on one image path."""

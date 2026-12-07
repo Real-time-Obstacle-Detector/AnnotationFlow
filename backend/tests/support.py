@@ -1,0 +1,124 @@
+"""Test helpers: fake Roboflow clients, an in-memory emitter and context/definition builders."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from PIL import Image
+
+from app.bootstrap import load_models, load_stages
+from app.core.config import Settings
+from app.core.logging import JobLogger
+from app.pipeline.definition import JobDefinition, StageSpec
+from app.pipeline.stage import JobContext
+from app.services.models.sources.roboflow.detector import RoboflowDetector
+from app.shared.types import Detector
+
+load_models()
+load_stages()
+
+
+def bus_result(width: int = 100, height: int = 50, key: str = "detections") -> list[dict[str, Any]]:
+    """A Roboflow-like response with one centred bus box covering 20 x 10 pixels at 100 x 50."""
+    return [
+        {
+            key: {
+                "image": {"width": width, "height": height},
+                "predictions": [{"class_id": 5, "class": "bus", "x": 50, "y": 25, "width": 20, "height": 10}],
+            }
+        }
+    ]
+
+
+class FakeClient:
+    """Workflow client that returns the same canned response for every image."""
+
+    def __init__(self, result: Any = None) -> None:
+        self.result = result if result is not None else bus_result()
+        self.calls: list[str] = []
+
+    def run_image(self, image_path: Path) -> Any:
+        """Record the call and return the canned response."""
+        self.calls.append(image_path.name)
+        return self.result
+
+
+class MemoryEmitter:
+    """Collects events in a list instead of writing to SQLite."""
+
+    def __init__(self) -> None:
+        self.events: list[tuple[str, dict[str, Any]]] = []
+
+    def emit(self, event_type: str, payload: dict[str, Any]) -> None:
+        """Store one event."""
+        self.events.append((event_type, payload))
+
+    def progress(self, stage: str, done: int, total: int, eta_s: float | None = None) -> None:
+        """Store one progress event."""
+        self.events.append(("progress", {"stage": stage, "done": done, "total": total, "eta_s": eta_s}))
+
+
+def make_images(directory: Path, names: list[str], size: tuple[int, int] = (100, 50)) -> list[Path]:
+    """Write distinct solid-colour PNG images and return their paths."""
+    directory.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for index, name in enumerate(names):
+        path = directory / name
+        Image.new("RGB", size, (index * 40 % 255, 100, 200 - index * 10)).save(path)
+        paths.append(path)
+    return paths
+
+
+def make_definition(
+    ratios: tuple[float, float, float] = (1.0, 0.0, 0.0),
+    detect: dict[str, Any] | None = None,
+    extra_split: dict[str, Any] | None = None,
+) -> JobDefinition:
+    """The four-stage definition used by the v0.1 flow: validate, detect, split, export."""
+    train, val, test = ratios
+    return JobDefinition(
+        stages=[
+            StageSpec(name="validate", config={}),
+            StageSpec(name="detect", config=detect or {}),
+            StageSpec(
+                name="split", config={"train": train, "val": val, "test": test, "seed": 42, **(extra_split or {})}
+            ),
+            StageSpec(name="export", config={}),
+        ]
+    )
+
+
+def make_ctx(
+    tmp_path: Path,
+    images: list[Path],
+    client: Any = None,
+    cancel_after: int | None = None,
+    detector: Detector | None = None,
+    settings: Settings | None = None,
+) -> tuple[JobContext, MemoryEmitter]:
+    """Build a `JobContext` whose detector factory wraps `client` in a `RoboflowDetector`."""
+    settings = settings or Settings(_env_file=None, annotationflow_home=tmp_path / "home")  # type: ignore[call-arg]
+    emitter = MemoryEmitter()
+    job_dir = tmp_path / "job"
+    logger = JobLogger("job_test", job_dir / "logs")
+    calls = {"n": 0}
+
+    def cancel_check() -> bool:
+        calls["n"] += 1
+        return cancel_after is not None and calls["n"] > cancel_after
+
+    def factory(_config: Any, _ctx: JobContext) -> Detector:
+        return detector or RoboflowDetector(client or FakeClient())
+
+    ctx = JobContext(
+        job_id="job_test",
+        job_dir=job_dir,
+        settings=settings,
+        logger=logger,
+        emitter=emitter,
+        input_files=images,
+        cancel_check=cancel_check,
+        detector_factory=factory,
+    )
+    return ctx, emitter
