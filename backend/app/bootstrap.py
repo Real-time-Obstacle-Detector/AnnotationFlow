@@ -25,6 +25,7 @@ def load_models() -> None:
     for module in MODEL_MODULES:
         importlib.import_module(module)
 
+
 STAGE_MODULES = (
     "app.pipeline.stages.import_",
     "app.pipeline.stages.validate",
@@ -38,3 +39,13 @@ def load_stages() -> None:
     """Import every stage module so each registers itself in `app.pipeline.registry`."""
     for module in STAGE_MODULES:
         importlib.import_module(module)
+
+
+def wire_ports() -> None:
+    """Install the real implementations of the cross-service ports."""
+    from app.core.ports import set_imports_port, set_presets_port
+    from app.services.imports.controller import ImportsAdapter
+    from app.services.presets.controller import PresetsAdapter
+
+    set_imports_port(ImportsAdapter())
+    set_presets_port(PresetsAdapter())

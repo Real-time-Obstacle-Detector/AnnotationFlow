@@ -122,3 +122,39 @@ def make_ctx(
         detector_factory=factory,
     )
     return ctx, emitter
+
+
+def wire() -> None:
+    """Install the real cross-service ports (idempotent)."""
+    from app.bootstrap import wire_ports
+
+    wire_ports()
+
+
+def create_import(settings: Settings, names: list[str], size: tuple[int, int] = (100, 50)) -> str:
+    """Create an upload import with distinct images and return its id."""
+    from app.core.db import get_engine, session_scope
+    from app.services.imports.controller import register_upload
+
+    wire()
+    source = settings.home / "src"
+    paths = make_images(source, names, size)
+    handles = [path.open("rb") for path in paths]
+    try:
+        with session_scope(get_engine(settings)) as session:
+            return register_upload(session, settings, [(p.name, h) for p, h in zip(paths, handles, strict=True)]).id
+    finally:
+        for handle in handles:
+            handle.close()
+
+
+def enqueue_job(settings: Settings, import_id: str, definition: JobDefinition | None = None, **kwargs: Any) -> str:
+    """Enqueue a job on `import_id` through the jobs controller and return its id."""
+    from app.core.db import get_engine, session_scope
+    from app.services.jobs import controller
+
+    wire()
+    raw = (definition or make_definition()).model_dump(mode="json")
+    raw["source"] = {"import_id": import_id}
+    with session_scope(get_engine(settings)) as session:
+        return controller.enqueue(session, settings, raw, **kwargs).id
