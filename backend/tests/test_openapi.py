@@ -1,0 +1,68 @@
+"""OpenAPI snapshot: the route list is pinned and every v1 operation is documented (BE-12)."""
+
+from __future__ import annotations
+
+from app.main import app
+
+EXPECTED_ROUTES = [
+    ("GET", "/api/v1/health"),
+    ("GET", "/api/v1/jobs"),
+    ("POST", "/api/v1/jobs"),
+    ("POST", "/api/v1/jobs/plan"),
+    ("DELETE", "/api/v1/jobs/{job_id}"),
+    ("GET", "/api/v1/jobs/{job_id}"),
+    ("POST", "/api/v1/jobs/{job_id}/cancel"),
+    ("GET", "/api/v1/jobs/{job_id}/events"),
+    ("POST", "/api/v1/jobs/{job_id}/retry"),
+    ("GET", "/api/v1/presets"),
+    ("POST", "/api/v1/presets"),
+    ("POST", "/api/v1/presets/import"),
+    ("DELETE", "/api/v1/presets/{preset_id}"),
+    ("GET", "/api/v1/presets/{preset_id}"),
+    ("PUT", "/api/v1/presets/{preset_id}"),
+    ("GET", "/api/v1/presets/{preset_id}/export"),
+    ("GET", "/api/v1/settings"),
+    ("PATCH", "/api/v1/settings"),
+    ("GET", "/api/v1/sources/roboflow/config"),
+    ("POST", "/api/v1/sources/roboflow/test"),
+    ("GET", "/api/v1/system/info"),
+    ("GET", "/health"),
+    ("POST", "/jobs"),
+    ("GET", "/jobs/{job_id}"),
+    ("GET", "/jobs/{job_id}/dataset"),
+    ("GET", "/jobs/{job_id}/logs"),
+]
+
+
+def test_route_list_snapshot() -> None:
+    """Adding or removing a route must be a deliberate change to this list."""
+    schema = app.openapi()
+    found = sorted((method.upper(), path) for path, operations in schema["paths"].items() for method in operations)
+    assert found == sorted(EXPECTED_ROUTES)
+
+
+def test_every_v1_operation_has_summary_description_and_success_response() -> None:
+    """Routes carry a summary, a description and at least one documented success response."""
+    for path, operations in app.openapi()["paths"].items():
+        if not path.startswith("/api/v1"):
+            continue
+        for method, operation in operations.items():
+            where = f"{method.upper()} {path}"
+            assert operation.get("summary"), where
+            assert operation.get("description"), where
+            assert any(code.startswith("2") for code in operation["responses"]), where
+
+
+def test_error_responses_use_the_standard_error_model() -> None:
+    """Documented 4xx responses point at the shared `ErrorResponse` model."""
+    operation = app.openapi()["paths"]["/api/v1/jobs/{job_id}"]["get"]
+    assert operation["responses"]["404"]["content"]["application/json"]["schema"]["$ref"].endswith("/ErrorResponse")
+
+
+def test_docs_live_under_the_api_prefix() -> None:
+    """OpenAPI and Swagger UI are served under `/api/v1`."""
+    from fastapi.testclient import TestClient
+
+    client = TestClient(app)
+    assert client.get("/api/v1/openapi.json").status_code == 200
+    assert client.get("/api/v1/docs").status_code == 200

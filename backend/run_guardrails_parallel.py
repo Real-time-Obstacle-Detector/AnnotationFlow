@@ -12,9 +12,9 @@ from typing import Any
 from PIL import Image
 
 from app.core.config import Settings
-from app.jobs import PipelineConfig
-from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
+from app.legacy.sync import PipelineConfig
 from app.services.exports.engine.yolo import DatasetItem, write_data_yaml, write_label_file, write_split_dataset
+from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 from app.shared.hashing import file_sha256
 from app.shared.imageio import normalize_to_jpg
 
