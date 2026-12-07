@@ -21,6 +21,16 @@ class ImportInfo:
     id: str
     file_count: int
     dir: Path
+    status: str = "ready"
+
+
+@dataclass(frozen=True)
+class JobRef:
+    """What the stats, logs and outputs services need to know about a job."""
+
+    id: str
+    status: str
+    job_dir: Path
 
 
 class ImportsPort(Protocol):
@@ -34,6 +44,10 @@ class ImportsPort(Protocol):
         """Return the image files of an import in stable order."""
         ...
 
+    def file_groups(self, settings: Settings, import_id: str) -> dict[str, str]:
+        """Return `{file path: group_id}` for files that belong to a group (video frames)."""
+        ...
+
 
 class PresetsPort(Protocol):
     """Read access to presets."""
@@ -43,8 +57,17 @@ class PresetsPort(Protocol):
         ...
 
 
+class JobsPort(Protocol):
+    """Read access to jobs (folder and status) for the services that report on them."""
+
+    def get(self, settings: Settings, job_id: str) -> JobRef | None:
+        """Return the job reference, or `None` if the id is unknown."""
+        ...
+
+
 _imports: ImportsPort | None = None
 _presets: PresetsPort | None = None
+_jobs: JobsPort | None = None
 
 
 def set_imports_port(port: ImportsPort) -> None:
@@ -57,6 +80,19 @@ def set_presets_port(port: PresetsPort) -> None:
     """Install the presets implementation."""
     global _presets
     _presets = port
+
+
+def set_jobs_port(port: JobsPort) -> None:
+    """Install the jobs implementation."""
+    global _jobs
+    _jobs = port
+
+
+def jobs_port() -> JobsPort:
+    """Return the installed jobs port."""
+    if _jobs is None:
+        raise RuntimeError("jobs port is not wired; call app.bootstrap.wire_ports()")
+    return _jobs
 
 
 def imports_port() -> ImportsPort:

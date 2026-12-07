@@ -1,8 +1,8 @@
 """`import` stage: turns the job's input files into the initial working set.
 
-Phase 0 reads the files of an upload import. Folder, archive, Google Drive and
-video sources arrive in Phase 1 and only change how `ctx.input_files` is filled.
-See docs: 11-image-importing.
+Every import kind (upload, folder, archive, Google Drive, video) is already a list
+of files, so this stage only reads `ctx.input_files` and copies the group ids of
+video frames onto the items. See docs: 11-image-importing.
 """
 
 from __future__ import annotations
@@ -42,7 +42,16 @@ class ImportStage(Stage):
             ctx.check_cancelled()
             item_id = new_id("itm")
             size = path.stat().st_size if path.exists() else None
-            created.append(Item(item_id=item_id, source_id=item_id, name=path.name, path=str(path), bytes=size))
+            created.append(
+                Item(
+                    item_id=item_id,
+                    source_id=item_id,
+                    group_id=ctx.input_groups.get(str(path)),
+                    name=path.name,
+                    path=str(path),
+                    bytes=size,
+                )
+            )
             log.info(
                 f"imported {path.name}", image=path.name, item_id=item_id, data={"event": "imported", "bytes": size}
             )

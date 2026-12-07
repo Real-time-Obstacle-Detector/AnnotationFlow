@@ -9,6 +9,12 @@ from pillow_heif import register_heif_opener
 
 # Register HEIC/HEIF support once when the module is imported.
 register_heif_opener()
+try:  # AVIF decoding comes from pillow-heif when it was built with libavif.
+    from pillow_heif import register_avif_opener
+
+    register_avif_opener()
+except ImportError:  # older pillow-heif builds register AVIF inside the HEIF opener
+    pass
 
 SUPPORTED_IMAGE_EXTENSIONS = {
     ".jpg",
@@ -16,9 +22,24 @@ SUPPORTED_IMAGE_EXTENSIONS = {
     ".png",
     ".webp",
     ".bmp",
+    ".tif",
+    ".tiff",
     ".heic",
     ".heif",
+    ".avif",
 }
+VIDEO_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv"}
+ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz")
+
+
+def is_supported_image(name: str) -> bool:
+    """Return whether a file name has an image extension the pipeline accepts."""
+    return Path(name).suffix.lower() in SUPPORTED_IMAGE_EXTENSIONS
+
+
+def is_archive(name: str) -> bool:
+    """Return whether a file name looks like a ZIP or TAR archive."""
+    return name.lower().endswith(ARCHIVE_SUFFIXES)
 
 
 class UnsupportedImageFormatError(ValueError):

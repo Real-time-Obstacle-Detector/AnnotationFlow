@@ -1,4 +1,4 @@
-"""`split` stage: assigns train/valid/test, keeping copies of one source together (D32)."""
+"""`split` stage: assigns train/valid/test, keeping copies of one source and frames of one video together."""
 
 from __future__ import annotations
 
@@ -33,6 +33,11 @@ class SplitConfig(BaseModel):
         return self
 
 
+def group_key(item: Item) -> str:
+    """Return the split group of an item: its video group, else its source image (D32)."""
+    return item.group_id or item.source_id
+
+
 @register_stage
 class SplitStage(Stage):
     """Assign every `ok` item to a split."""
@@ -60,7 +65,7 @@ class SplitStage(Stage):
         try:
             split = split_grouped(
                 ok_items,
-                (lambda item: item.source_id) if config.group_by_source else (lambda item: item.item_id),
+                group_key if config.group_by_source else (lambda item: item.item_id),
                 ratios[0] or 0.0,
                 ratios[1] or 0.0,
                 ratios[2] or 0.0,

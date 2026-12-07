@@ -84,6 +84,7 @@ class Item(BaseModel):
 
     item_id: str
     source_id: str
+    group_id: str | None = None
     variant: str = "original"
     name: str
     path: str

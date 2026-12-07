@@ -1,10 +1,10 @@
-"""Prefixed id factory (`job_`, `imp_`, `pre_`, `mdl_`, `dl_`, `rt_`) built from uuid4 hex."""
+"""Prefixed id factory (`job_`, `imp_`, `pre_`, `mdl_`, `dl_`, `rt_`, `itm_`, `grp_`) built from uuid4 hex."""
 
 from __future__ import annotations
 
 import uuid
 
-PREFIXES = {"job", "imp", "pre", "mdl", "dl", "rt", "itm"}
+PREFIXES = {"job", "imp", "pre", "mdl", "dl", "rt", "itm", "grp"}
 
 
 def new_id(prefix: str) -> str:

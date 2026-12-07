@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import shutil
+from pathlib import Path
 from typing import Any
 
 from sqlalchemy import Engine
@@ -20,7 +21,7 @@ from app.core.events import insert_event
 from app.core.ids import new_id
 from app.core.logging import register_secret
 from app.core.pagination import Page, make_page
-from app.core.ports import ImportInfo, imports_port, presets_port
+from app.core.ports import ImportInfo, JobRef, imports_port, presets_port
 from app.core.secrets import vault
 from app.core.timeutil import iso_z
 from app.pipeline.definition import ROBOFLOW_KEY, JobDefinition, extract_secrets
@@ -40,6 +41,13 @@ def _resolve_import(settings: Settings, definition: JobDefinition, required: boo
     info = imports_port().get(settings, import_id)
     if info is None:
         raise ApiError("import_not_found", f"Import '{import_id}' was not found.", 404, {"import_id": import_id})
+    if info.status != "ready":
+        raise ApiError(
+            "import_not_ready",
+            f"Import '{import_id}' is {info.status}; wait until it is ready.",
+            409,
+            {"import_id": import_id, "status": info.status},
+        )
     return info
 
 
@@ -220,3 +228,17 @@ def delete(session: Session, settings: Settings, job_id: str) -> None:
     folder = settings.jobs_dir / job_id
     if folder.is_dir():
         shutil.rmtree(folder, ignore_errors=True)
+
+
+class JobsAdapter:
+    """`JobsPort` backed by the `jobs` table: gives the stats, logs and outputs services a job's folder and status."""
+
+    def get(self, settings: Settings, job_id: str) -> JobRef | None:
+        """Return the job reference or `None`."""
+        from app.core.db import get_engine, session_scope
+
+        with session_scope(get_engine(settings)) as session:
+            job = repository.get_job(session, job_id)
+            if job is None:
+                return None
+            return JobRef(id=job.id, status=job.status, job_dir=Path(job.job_dir or settings.jobs_dir / job.id))

@@ -82,6 +82,13 @@ class Settings(BaseSettings):
     inline_worker: bool = False
     require_client_header: bool = True
 
+    # Import limits (docs: 01-system-design/06-security-and-privacy section 3).
+    import_max_files: int = 200_000
+    import_max_bytes: int = 50 * 1024**3
+    import_max_ratio: float = 100.0
+    import_max_request_bytes: int = 2 * 1024**3
+    gdrive_max_files: int = 5000
+
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), env_file_encoding="utf-8", extra="ignore")
 
     @property

@@ -156,7 +156,7 @@ class PipelineWorker:
         try:
             emitter.emit("job_status", {"status": "running", "attempt": attempt})
             monitor.start()
-            files = self._input_files(definition)
+            files, groups = self._input_files(definition)
             logger.info(
                 "#job",
                 f"job started with {len(files)} images",
@@ -174,6 +174,7 @@ class PipelineWorker:
                 emitter=emitter,
                 secrets=secrets,
                 input_files=files,
+                input_groups=groups,
                 cancel_check=lambda: monitor.cancel_flag.is_set() or monitor.lost.is_set(),
                 detector_factory=self.detector_factory,
             )
@@ -231,15 +232,15 @@ class PipelineWorker:
         assert isinstance(redacted, dict)
         return redacted
 
-    def _input_files(self, definition: JobDefinition) -> list[Path]:
-        """Resolve the import files of the job's `source`."""
+    def _input_files(self, definition: JobDefinition) -> tuple[list[Path], dict[str, str]]:
+        """Resolve the import files of the job's `source` and their group ids."""
         import_id = definition.source.import_id if definition.source else None
         if not import_id:
             raise StageFailure("source_required", "The job has no import to read.")
         port = imports_port()
         if port.get(self.settings, import_id) is None:
             raise StageFailure("import_not_found", f"Import '{import_id}' was not found.")
-        return port.list_files(self.settings, import_id)
+        return port.list_files(self.settings, import_id), port.file_groups(self.settings, import_id)
 
     @staticmethod
     def _job_items(job_id: str, result: RunResult) -> list[JobItem]:

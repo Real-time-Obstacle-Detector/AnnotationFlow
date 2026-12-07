@@ -73,6 +73,7 @@ class JobContext:
         emitter: Event emitter (may be `None` in unit tests).
         secrets: Run-time-only secrets such as `roboflow_api_key`. Never persisted.
         input_files: Image files of the job's import.
+        input_groups: `{file path: group_id}` for files that must stay in one split (video frames).
         cancel_check: Returns `True` when cancellation was requested.
         detector_factory: Optional override used by tests and the inline worker.
         state: Values stages share (for example the class list).
@@ -85,6 +86,7 @@ class JobContext:
     emitter: Emitter | None = None
     secrets: dict[str, str] = field(default_factory=dict)
     input_files: list[Path] = field(default_factory=list)
+    input_groups: dict[str, str] = field(default_factory=dict)
     cancel_check: Callable[[], bool] = lambda: False
     detector_factory: DetectorFactory | None = None
     state: dict[str, Any] = field(default_factory=dict)
