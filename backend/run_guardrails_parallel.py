@@ -178,7 +178,9 @@ def main() -> None:
         split_seed=settings.split_seed,
         include_empty_labels=settings.include_empty_labels,
     )
-    image_paths = sorted(path for path in image_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    image_paths = sorted(
+        path for path in image_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+    )
     job_dir = Path("output") / "jobs" / job_id
     for directory in ("normalized", "labels", "dataset", "roboflow"):
         (job_dir / directory).mkdir(parents=True, exist_ok=True)
@@ -204,8 +206,7 @@ def main() -> None:
     results: list[ImageResult] = []
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [
-            executor.submit(process_one, path, job_dir, settings, config, raw_results_lock)
-            for path in unique_paths
+            executor.submit(process_one, path, job_dir, settings, config, raw_results_lock) for path in unique_paths
         ]
         for index, future in enumerate(as_completed(futures), start=1):
             result = future.result()
