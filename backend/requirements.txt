@@ -1,9 +1,13 @@
-fastapi==0.115.6
+fastapi==0.135.0
 uvicorn[standard]==0.34.0
 python-multipart==0.0.20
 pydantic-settings==2.7.1
 Pillow==11.1.0
 pillow-heif==0.21.0
 inference-sdk>=0.33.0
+sqlmodel>=0.0.50
+alembic>=1.20.1
+psutil>=7.2.2
+numpy>=2.3.5
 httpx>=0.28.1
 pytest==8.3.4
