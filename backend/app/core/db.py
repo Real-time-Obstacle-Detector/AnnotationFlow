@@ -17,6 +17,7 @@ from typing import Any
 
 from alembic import command
 from alembic.config import Config
+from fastapi import Depends
 from sqlalchemy import Engine, event
 from sqlalchemy.exc import OperationalError
 from sqlmodel import Session, create_engine
@@ -121,7 +122,12 @@ def session_scope(engine: Engine) -> Iterator[Session]:
         session.close()
 
 
-def get_session() -> Iterator[Session]:
-    """FastAPI dependency that yields a session on the configured database."""
-    with session_scope(get_engine(get_settings())) as session:
+def get_engine_dependency(settings: Settings = Depends(get_settings)) -> Engine:
+    """FastAPI dependency returning the engine for the (possibly overridden) settings."""
+    return get_engine(settings)
+
+
+def get_session(engine: Engine = Depends(get_engine_dependency)) -> Iterator[Session]:
+    """FastAPI dependency that yields a session; commits on success, rolls back on error."""
+    with session_scope(engine) as session:
         yield session
