@@ -1,4 +1,4 @@
-"""Image validation and JPG normalization utilities."""
+"""Image validation, size probing and JPG normalization utilities (Pillow based)."""
 
 from __future__ import annotations
 
@@ -65,3 +65,9 @@ def normalize_to_jpg(source_path: Path, destination_path: Path, quality: int = 9
         )
 
     return destination_path
+
+
+def image_size(path: Path) -> tuple[int, int]:
+    """Return `(width, height)` of an image after EXIF orientation is applied."""
+    with Image.open(path) as image:
+        return ImageOps.exif_transpose(image).size

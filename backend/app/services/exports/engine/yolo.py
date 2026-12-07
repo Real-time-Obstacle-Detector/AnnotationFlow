@@ -1,9 +1,13 @@
-"""YOLO object-detection label and data.yaml writers."""
+"""YOLO label, data.yaml and train/valid/test folder writers. See docs: 13-dataset-output."""
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
+
+from app.shared.splitting import DatasetSplit, split_items
 
 
 def _normalized(value: float, divisor: int) -> float:
@@ -73,3 +77,42 @@ def write_data_yaml(
     data_yaml_path = dataset_dir / "data.yaml"
     data_yaml_path.write_text(content, encoding="utf-8")
     return data_yaml_path
+
+
+@dataclass(frozen=True)
+class DatasetItem:
+    """One image and its matching YOLO label file."""
+
+    image_path: Path
+    label_path: Path
+
+
+def ensure_yolo_split_dirs(output_dir: Path) -> None:
+    """Create YOLO train/valid/test image and label directories."""
+    for split_name in ("train", "valid", "test"):
+        (output_dir / split_name / "images").mkdir(parents=True, exist_ok=True)
+        (output_dir / split_name / "labels").mkdir(parents=True, exist_ok=True)
+
+
+def copy_split_items(items: Sequence[DatasetItem], output_dir: Path, split_name: str) -> None:
+    """Copy one split's images and labels into the YOLO directory layout."""
+    for item in items:
+        shutil.copy2(item.image_path, output_dir / split_name / "images" / item.image_path.name)
+        shutil.copy2(item.label_path, output_dir / split_name / "labels" / item.label_path.name)
+
+
+def write_split_dataset(
+    items: Sequence[DatasetItem],
+    output_dir: Path,
+    train_ratio: float,
+    val_ratio: float,
+    test_ratio: float,
+    seed: int,
+) -> DatasetSplit[DatasetItem]:
+    """Split items and copy them into a YOLO train/valid/test dataset."""
+    dataset_split = split_items(items, train_ratio, val_ratio, test_ratio, seed)
+    ensure_yolo_split_dirs(output_dir)
+    copy_split_items(dataset_split.train, output_dir, "train")
+    copy_split_items(dataset_split.valid, output_dir, "valid")
+    copy_split_items(dataset_split.test, output_dir, "test")
+    return dataset_split

@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from app.dataset_splitter import DatasetItem, split_items, write_split_dataset
+from app.services.exports.engine.yolo import DatasetItem, write_split_dataset
+from app.shared.splitting import split_items
 
 
 def test_split_items_uses_ratios_and_assigns_remainder_to_train(tmp_path: Path) -> None:

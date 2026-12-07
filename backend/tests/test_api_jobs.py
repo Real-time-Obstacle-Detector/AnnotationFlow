@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 import app.main as main_module
-from app.config import Settings
+from app.core.config import Settings
 from app.main import app, get_settings
 
 

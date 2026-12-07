@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from app.yolo_writer import prediction_to_yolo_row, write_data_yaml, write_label_file
+from app.services.exports.engine.yolo import prediction_to_yolo_row, write_data_yaml, write_label_file
 
 
 def test_prediction_to_yolo_row_normalizes_roboflow_detection() -> None:

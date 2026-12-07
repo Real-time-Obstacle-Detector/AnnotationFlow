@@ -12,10 +12,9 @@ from typing import Any, Protocol
 
 from PIL import Image
 
-from app.dataset_splitter import DatasetItem, write_split_dataset
-from app.duplicate_detector import file_sha256
-from app.image_normalizer import normalize_to_jpg
-from app.yolo_writer import write_data_yaml, write_label_file
+from app.services.exports.engine.yolo import DatasetItem, write_data_yaml, write_label_file, write_split_dataset
+from app.shared.hashing import file_sha256
+from app.shared.imageio import normalize_to_jpg
 
 
 class ImageWorkflowClient(Protocol):

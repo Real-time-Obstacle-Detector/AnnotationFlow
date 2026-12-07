@@ -5,7 +5,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from app.config import Settings
+from app.core.config import Settings
 from app.jobs import PipelineConfig, process_image_paths
 from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 
