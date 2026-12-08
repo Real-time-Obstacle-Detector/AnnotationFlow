@@ -1,5 +1,7 @@
 # Installing and running AnnotationFlow
 
+[Home](README.md) · [Installing](PACKAGING.md) · [Your own model](EXPORT-YOUR-MODEL.md) · [Changelog](CHANGELOG.md)
+
 AnnotationFlow runs on your own computer. The API and the web interface listen on `127.0.0.1` only.
 
 ## What you need
@@ -70,3 +72,7 @@ The app goes online only when you ask it to:
 - **Google Drive import** and the **privacy model** download.
 
 Models run offline. Access tokens are used for one download and never stored.
+
+---
+
+AnnotationFlow is developed by [Abtin Zandi](https://github.com/Abtinz).

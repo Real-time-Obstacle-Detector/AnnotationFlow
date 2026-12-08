@@ -1,5 +1,7 @@
 # How to export your model for AnnotationFlow
 
+[Home](README.md) · [Installing](PACKAGING.md) · [Your own model](EXPORT-YOUR-MODEL.md) · [Changelog](CHANGELOG.md)
+
 AnnotationFlow runs your model on your own computer. Add it on the **My models** tab: pick the framework, point
 at the file, check the detected details, then try it on one image.
 
@@ -93,3 +95,7 @@ file's sha256 and stops using a model whose file changed until you confirm it ag
 
 **Export model.yaml** saves the description of a model. **Import model.yaml** in the form fills it in again, for
 example on another computer.
+
+---
+
+AnnotationFlow is developed by [Abtin Zandi](https://github.com/Abtinz).
