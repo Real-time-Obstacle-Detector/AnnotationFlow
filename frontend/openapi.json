@@ -1,0 +1,4935 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AnnotationFlow API",
+  "description": "Dataset builder for object detection: imports, pre-processing, detection and export.",
+  "version": "0.2.0"
+ },
+ "paths": {
+  "/api/v1/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health check",
+    "description": "Reports the API version, database reachability and whether a worker supervisor is alive.",
+    "operationId": "get_health_api_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/system/info": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Machine and accelerator info",
+    "description": "OS, CPU cores, RAM, GPUs, available accelerators and runtime env state.",
+    "operationId": "get_system_info_api_v1_system_info_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SystemInfoOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/settings": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Read settings",
+    "description": "Models folder, worker count, default device and whether intermediates are kept.",
+    "operationId": "get_app_settings_api_v1_settings_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Change settings",
+    "description": "Changing `models_dir` does not move existing models.",
+    "operationId": "patch_app_settings_api_v1_settings_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsPatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SettingsOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/upload": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Upload image files",
+    "description": "Multipart form with `files` (one or more images), optional `import_id` to append to an existing upload import, and `name`. Files that are not supported images are listed in `skipped`.",
+    "operationId": "upload_files_api_v1_imports_upload_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_files_api_v1_imports_upload_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UploadOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/folder": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import a local folder",
+    "description": "Copies (default) or references the images of a folder, recursively. Reference imports of up to 500 images finish at once (201); everything else is queued (202): follow `GET /imports/{id}/events`.",
+    "operationId": "import_folder_api_v1_imports_folder_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FolderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportAccepted"
+        }
+       }
+      }
+     },
+     "201": {
+      "description": "Finished at once",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportAccepted"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/archive": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import a ZIP or TAR archive",
+    "description": "Multipart `file`, or JSON `{path}` for a local archive. The archive is checked for path traversal, links and size limits before it is queued, then extracted safely by the worker.",
+    "operationId": "import_archive_api_v1_imports_archive_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "type": "object"
+       }
+      },
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportAccepted"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/gdrive": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import a public Google Drive link",
+    "description": "File or folder shared as 'Anyone with the link'. Downloaded with gdown (resumable), extracted if it is an archive, then ingested. Failures such as `gdrive_not_public`, `gdrive_folder_too_large` and `gdrive_unreachable` appear as the import's `error`.",
+    "operationId": "import_gdrive_api_v1_imports_gdrive_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GdriveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportAccepted"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/video": {
+   "post": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Import frames of a video",
+    "description": "Multipart `file` or `path`, plus `every_n` or `frames_per_second`, `max_frames` and `dedupe_threshold`. Frames of one video share a group so the split keeps them together.",
+    "operationId": "import_video_api_v1_imports_video_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         }
+        },
+        "type": "object"
+       }
+      },
+      "application/json": {
+       "schema": {
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportAccepted"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "List imports",
+    "description": "Newest first.",
+    "operationId": "list_imports_api_v1_imports_get",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Page Size"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ImportOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/{import_id}": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Get an import",
+    "description": "Status, counts and the import report (skipped by reason, exact duplicates, sources, groups).",
+    "operationId": "get_import_api_v1_imports__import_id__get",
+    "parameters": [
+     {
+      "name": "import_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Import Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Delete an import",
+    "description": "Removes the import and its files. Refused while a job uses it.",
+    "operationId": "delete_import_api_v1_imports__import_id__delete",
+    "parameters": [
+     {
+      "name": "import_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Import Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/{import_id}/files": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "List the files of an import",
+    "description": "Paged, with an optional case-insensitive name filter `q` and a thumbnail URL per file.",
+    "operationId": "list_import_files_api_v1_imports__import_id__files_get",
+    "parameters": [
+     {
+      "name": "import_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Import Id"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_ImportFileOut_"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/{import_id}/files/{file_id}/thumb": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Get a thumbnail",
+    "description": "A 256 px WebP thumbnail of one image, created on first request.",
+    "operationId": "get_thumbnail_api_v1_imports__import_id__files__file_id__thumb_get",
+    "parameters": [
+     {
+      "name": "import_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Import Id"
+      }
+     },
+     {
+      "name": "file_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "File Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "WebP image",
+      "content": {
+       "image/webp": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/imports/{import_id}/events": {
+   "get": {
+    "tags": [
+     "imports"
+    ],
+    "summary": "Stream import events (SSE)",
+    "description": "Events: `import_status`, `progress`, `log`, `log_dropped`, `end`. Supports `Last-Event-ID`.",
+    "operationId": "import_events_api_v1_imports__import_id__events_get",
+    "parameters": [
+     {
+      "name": "import_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Import Id"
+      }
+     },
+     {
+      "name": "last-event-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Last-Event-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/event-stream": {
+        "itemSchema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "string"
+          },
+          "event": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "retry": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/plan": {
+   "post": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Validate a job definition and estimate the run",
+    "description": "Checks stage order and config, resolves the import and returns image counts, time, disk and RAM estimates and warnings. Has no side effects.",
+    "operationId": "plan_job_api_v1_jobs_plan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JobRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PlanResult"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs": {
+   "post": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Enqueue a job",
+    "description": "Validates the definition, keeps run-time secrets in memory only and queues the job. Follow progress on `GET /jobs/{id}/events`.",
+    "operationId": "create_job_api_v1_jobs_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/JobRequest"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobCreated"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "List jobs",
+    "description": "Newest first, optional status filter.",
+    "operationId": "list_jobs_api_v1_jobs_get",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 50,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_JobOut_"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}": {
+   "get": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Get a job",
+    "description": "Status, current stage and progress, definition, plan and summary.",
+    "operationId": "get_job_api_v1_jobs__job_id__get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Delete a job",
+    "description": "Removes the rows and the job folder.",
+    "operationId": "delete_job_api_v1_jobs__job_id__delete",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/events": {
+   "get": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Stream job events (SSE)",
+    "description": "Events: `job_status`, `stage_started`, `stage_finished`, `progress`, `log`, `log_dropped`, `resources`, `end`. Send `Last-Event-ID` to resume after a reconnect.",
+    "operationId": "job_events_api_v1_jobs__job_id__events_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "last-event-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Last-Event-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/event-stream": {
+        "itemSchema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "string"
+          },
+          "event": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "retry": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/cancel": {
+   "post": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Cancel a job",
+    "description": "Queued jobs end at once; running jobs stop between images.",
+    "operationId": "cancel_job_api_v1_jobs__job_id__cancel_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CancelOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/retry": {
+   "post": {
+    "tags": [
+     "jobs"
+    ],
+    "summary": "Retry a finished job",
+    "description": "Creates a new job with the same definition. Send `roboflow.api_key` again if the first run used one.",
+    "operationId": "retry_job_api_v1_jobs__job_id__retry_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/RetryRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Request"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JobCreated"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/logs": {
+   "get": {
+    "tags": [
+     "logs"
+    ],
+    "summary": "Search the logs of a job",
+    "description": "Filters: repeatable `tag` (for example `#compress`), minimum `level` (`warning` keeps warnings and errors), `q` (every word must occur in the message, image name or tag), `image` (substring), `stage`. Paged with `page` and `page_size` (at most 500); `order` is `asc` or `desc`.",
+    "operationId": "search_logs_api_v1_jobs__job_id__logs_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "tag",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tag"
+      }
+     },
+     {
+      "name": "level",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "debug",
+          "info",
+          "warning",
+          "error"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Level"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "image",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Image"
+      }
+     },
+     {
+      "name": "stage",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Stage"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 100,
+       "title": "Page Size"
+      }
+     },
+     {
+      "name": "order",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "asc",
+        "desc"
+       ],
+       "type": "string",
+       "default": "asc",
+       "title": "Order"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Page_LogRecord_"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/logs/tags": {
+   "get": {
+    "tags": [
+     "logs"
+    ],
+    "summary": "List log tags with counts",
+    "description": "Every `#tag` that occurred, with how many lines, warnings and errors it has.",
+    "operationId": "log_tags_api_v1_jobs__job_id__logs_tags_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TagsOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/logs/files": {
+   "get": {
+    "tags": [
+     "logs"
+    ],
+    "summary": "List the per-stage log files",
+    "description": "The TXT files of a job: `job.txt` plus one per tag.",
+    "operationId": "log_files_api_v1_jobs__job_id__logs_files_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LogFilesOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/logs/files/{stage}.txt": {
+   "get": {
+    "tags": [
+     "logs"
+    ],
+    "summary": "Download one stage log (TXT)",
+    "description": "`stage` is the file name without `.txt`, for example `compress` or `job`.",
+    "operationId": "download_stage_log_api_v1_jobs__job_id__logs_files__stage__txt_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     },
+     {
+      "name": "stage",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Stage"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Plain text",
+      "content": {
+       "text/plain": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/logs/archive": {
+   "get": {
+    "tags": [
+     "logs"
+    ],
+    "summary": "Download all logs as a ZIP",
+    "description": "The whole `logs/` folder: TXT files and `job.jsonl`.",
+    "operationId": "download_log_archive_api_v1_jobs__job_id__logs_archive_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "File",
+      "content": {
+       "application/octet-stream": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/stats": {
+   "get": {
+    "tags": [
+     "stats"
+    ],
+    "summary": "Dataset statistics of a job",
+    "description": "Split pie data (train, valid, test, not annotated), the duplicated, failed and skipped cards with reasons, boxes per class, images per source, and timings per stage. Partial while the job runs.",
+    "operationId": "get_job_stats_api_v1_jobs__job_id__stats_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StatsOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/outputs": {
+   "get": {
+    "tags": [
+     "outputs"
+    ],
+    "summary": "List the downloads of a job",
+    "description": "Which ZIPs are ready (with size and URL), which formats the dataset has and the state of a re-export.",
+    "operationId": "get_outputs_api_v1_jobs__job_id__outputs_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OutputsOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/outputs/dataset.zip": {
+   "get": {
+    "tags": [
+     "outputs"
+    ],
+    "summary": "Download the dataset ZIP",
+    "description": "Dataset, annotations in the chosen formats, stats and logs (and the drawn-box folder when requested). Built at export time.",
+    "operationId": "download_dataset_api_v1_jobs__job_id__outputs_dataset_zip_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ZIP archive",
+      "content": {
+       "application/zip": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/outputs/visualized.zip": {
+   "get": {
+    "tags": [
+     "outputs"
+    ],
+    "summary": "Download the drawn-box images ZIP",
+    "description": "The images with coloured boxes, labels and confidence, plus `LEGEND.md`.",
+    "operationId": "download_visualized_api_v1_jobs__job_id__outputs_visualized_zip_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ZIP archive",
+      "content": {
+       "application/zip": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/jobs/{job_id}/re-export": {
+   "post": {
+    "tags": [
+     "outputs"
+    ],
+    "summary": "Export a finished job again",
+    "description": "Writes other formats or the drawn-box folder without running detection again. Poll `GET /jobs/{id}/outputs` until `export_state` is `ready`.",
+    "operationId": "re_export_api_v1_jobs__job_id__re_export_post",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReExportIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReExportOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/presets": {
+   "get": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "List presets",
+    "description": "All presets ordered by name.",
+    "operationId": "list_presets_api_v1_presets_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PresetList"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Create a preset",
+    "description": "Stores a definition without source or secrets. The stage list is validated like a job.",
+    "operationId": "create_preset_api_v1_presets_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PresetIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PresetCreated"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/presets/import": {
+   "post": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Import a preset from JSON",
+    "description": "Multipart upload of a file produced by the export route.",
+    "operationId": "import_preset_api_v1_presets_import_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_import_preset_api_v1_presets_import_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PresetCreated"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/presets/{preset_id}": {
+   "get": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Get a preset",
+    "description": "Full preset with its definition.",
+    "operationId": "get_preset_api_v1_presets__preset_id__get",
+    "parameters": [
+     {
+      "name": "preset_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Preset Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PresetOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Replace a preset",
+    "description": "Full replace of name, description and definition.",
+    "operationId": "replace_preset_api_v1_presets__preset_id__put",
+    "parameters": [
+     {
+      "name": "preset_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Preset Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PresetIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PresetOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Delete a preset",
+    "description": "Removes the preset. Jobs created from it are not affected.",
+    "operationId": "delete_preset_api_v1_presets__preset_id__delete",
+    "parameters": [
+     {
+      "name": "preset_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Preset Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/presets/{preset_id}/export": {
+   "get": {
+    "tags": [
+     "presets"
+    ],
+    "summary": "Export a preset as a JSON file",
+    "description": "Downloads `preset-<name>.json`.",
+    "operationId": "export_preset_api_v1_presets__preset_id__export_get",
+    "parameters": [
+     {
+      "name": "preset_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Preset Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sources/roboflow/config": {
+   "get": {
+    "tags": [
+     "roboflow"
+    ],
+    "summary": "Effective Roboflow defaults",
+    "description": "Values from `.env` without the API key (`api_key_set` tells whether one exists).",
+    "operationId": "get_config_api_v1_sources_roboflow_config_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RoboflowConfigOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/sources/roboflow/test": {
+   "post": {
+    "tags": [
+     "roboflow"
+    ],
+    "summary": "Test Roboflow credentials",
+    "description": "Runs the workflow on one tiny generated image. Overrides in the body take precedence over `.env`.",
+    "operationId": "test_roboflow_api_v1_sources_roboflow_test_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RoboflowTestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RoboflowTestOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "bad_gateway",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "legacy"
+    ],
+    "summary": "v0.1 health check",
+    "description": "Legacy minimal health response.",
+    "operationId": "legacy_health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Legacy Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs": {
+   "post": {
+    "tags": [
+     "legacy"
+    ],
+    "summary": "v0.1 create job",
+    "description": "Multipart upload that queues a v0.2 job.",
+    "operationId": "legacy_create_job_jobs_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_legacy_create_job_jobs_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Legacy Create Job Jobs Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_id}": {
+   "get": {
+    "tags": [
+     "legacy"
+    ],
+    "summary": "v0.1 job status",
+    "description": "Status and summary in the v0.1 shape.",
+    "operationId": "legacy_get_job_jobs__job_id__get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Legacy Get Job Jobs  Job Id  Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_id}/logs": {
+   "get": {
+    "tags": [
+     "legacy"
+    ],
+    "summary": "v0.1 job logs",
+    "description": "Log records in the v0.1 shape.",
+    "operationId": "legacy_get_job_logs_jobs__job_id__logs_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Legacy Get Job Logs Jobs  Job Id  Logs Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/jobs/{job_id}/dataset": {
+   "get": {
+    "tags": [
+     "legacy"
+    ],
+    "summary": "v0.1 dataset ZIP",
+    "description": "The YOLO dataset of a job as a ZIP.",
+    "operationId": "legacy_download_dataset_jobs__job_id__dataset_get",
+    "parameters": [
+     {
+      "name": "job_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Job Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Body_import_preset_api_v1_presets_import_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_import_preset_api_v1_presets_import_post"
+   },
+   "Body_legacy_create_job_jobs_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "type": "string",
+       "contentMediaType": "application/octet-stream"
+      },
+      "type": "array",
+      "title": "Files"
+     },
+     "config": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Config"
+     }
+    },
+    "type": "object",
+    "required": [
+     "files"
+    ],
+    "title": "Body_legacy_create_job_jobs_post"
+   },
+   "Body_upload_files_api_v1_imports_upload_post": {
+    "properties": {
+     "files": {
+      "items": {
+       "type": "string",
+       "contentMediaType": "application/octet-stream"
+      },
+      "type": "array",
+      "title": "Files"
+     },
+     "import_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Import Id"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "files"
+    ],
+    "title": "Body_upload_files_api_v1_imports_upload_post"
+   },
+   "CancelOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "CancelOut",
+    "description": "Response of `POST /jobs/{id}/cancel`."
+   },
+   "CardsOut": {
+    "properties": {
+     "duplicated": {
+      "type": "integer",
+      "title": "Duplicated",
+      "default": 0
+     },
+     "failed": {
+      "type": "integer",
+      "title": "Failed",
+      "default": 0
+     },
+     "skipped": {
+      "type": "integer",
+      "title": "Skipped",
+      "default": 0
+     },
+     "skipped_reasons": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Skipped Reasons"
+     },
+     "failed_reasons": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Failed Reasons"
+     }
+    },
+    "type": "object",
+    "title": "CardsOut",
+    "description": "The three cards below the pie."
+   },
+   "ClassOut": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "boxes": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Boxes"
+     },
+     "images": {
+      "type": "integer",
+      "title": "Images"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "boxes",
+     "images"
+    ],
+    "title": "ClassOut",
+    "description": "Boxes of one class per split and the number of images that contain it."
+   },
+   "ErrorBody": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "details": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Details"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ErrorBody",
+    "description": "Inner object of the error response."
+   },
+   "ErrorResponse": {
+    "properties": {
+     "error": {
+      "$ref": "#/components/schemas/ErrorBody"
+     }
+    },
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "title": "ErrorResponse",
+    "description": "Error response model used in OpenAPI `responses=`."
+   },
+   "FolderIn": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Path"
+     },
+     "recursive": {
+      "type": "boolean",
+      "title": "Recursive",
+      "default": true
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "copy",
+       "reference"
+      ],
+      "title": "Mode",
+      "default": "copy"
+     },
+     "extensions": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Extensions"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "title": "FolderIn",
+    "description": "Body of `POST /imports/folder`."
+   },
+   "GdriveIn": {
+    "properties": {
+     "url": {
+      "type": "string",
+      "minLength": 1,
+      "title": "Url"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "title": "GdriveIn",
+    "description": "Body of `POST /imports/gdrive`."
+   },
+   "GpuInfo": {
+    "properties": {
+     "vendor": {
+      "type": "string",
+      "title": "Vendor"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "memory_mb": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Memory Mb"
+     }
+    },
+    "type": "object",
+    "required": [
+     "vendor",
+     "name"
+    ],
+    "title": "GpuInfo",
+    "description": "One GPU as far as it can be detected."
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "const": "ok",
+      "title": "Status",
+      "default": "ok"
+     },
+     "version": {
+      "type": "string",
+      "title": "Version"
+     },
+     "db": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "error"
+      ],
+      "title": "Db"
+     },
+     "worker": {
+      "type": "string",
+      "enum": [
+       "alive",
+       "down"
+      ],
+      "title": "Worker"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "db",
+     "worker"
+    ],
+    "title": "HealthOut",
+    "description": "Response of `GET /health`."
+   },
+   "ImportAccepted": {
+    "properties": {
+     "import_id": {
+      "type": "string",
+      "title": "Import Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "files_added": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Files Added"
+     },
+     "video": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/VideoInfoOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "drive_kind": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "file",
+         "folder"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Drive Kind"
+     }
+    },
+    "type": "object",
+    "required": [
+     "import_id",
+     "status",
+     "kind"
+    ],
+    "title": "ImportAccepted",
+    "description": "Response of the background import routes: follow `GET /imports/{id}/events`."
+   },
+   "ImportErrorOut": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ImportErrorOut",
+    "description": "Why a background import failed."
+   },
+   "ImportFileOut": {
+    "properties": {
+     "file_id": {
+      "type": "string",
+      "title": "File Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "width": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Width"
+     },
+     "height": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Height"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "thumb_url": {
+      "type": "string",
+      "title": "Thumb Url"
+     },
+     "group_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Group Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file_id",
+     "name",
+     "bytes",
+     "thumb_url"
+    ],
+    "title": "ImportFileOut",
+    "description": "One file of an import with its thumbnail address."
+   },
+   "ImportOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "source_label": {
+      "type": "string",
+      "title": "Source Label"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "queued",
+       "running",
+       "ready",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "file_count": {
+      "type": "integer",
+      "title": "File Count"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     },
+     "report": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ImportReport"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "error": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ImportErrorOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "name",
+     "source_label",
+     "status",
+     "file_count",
+     "bytes",
+     "created_at"
+    ],
+    "title": "ImportOut",
+    "description": "Response of `GET /imports/{id}` and list items."
+   },
+   "ImportReport": {
+    "properties": {
+     "files": {
+      "type": "integer",
+      "title": "Files",
+      "default": 0
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes",
+      "default": 0
+     },
+     "skipped": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Skipped"
+     },
+     "skipped_samples": {
+      "items": {
+       "$ref": "#/components/schemas/SkippedFile"
+      },
+      "type": "array",
+      "title": "Skipped Samples"
+     },
+     "duplicates_in_import": {
+      "type": "integer",
+      "title": "Duplicates In Import",
+      "default": 0
+     },
+     "sources": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Sources"
+     },
+     "groups": {
+      "type": "integer",
+      "title": "Groups",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "title": "ImportReport",
+    "description": "Counts shown in the import report."
+   },
+   "JobCreated": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "status"
+    ],
+    "title": "JobCreated",
+    "description": "Response of `POST /jobs` and `POST /jobs/{id}/retry`."
+   },
+   "JobOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "progress": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/JobProgress"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "attempt": {
+      "type": "integer",
+      "title": "Attempt",
+      "default": 0
+     },
+     "retry_of": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Retry Of"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Definition"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan"
+     },
+     "summary": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Summary"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "started_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Started At"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "status",
+     "definition",
+     "created_at"
+    ],
+    "title": "JobOut",
+    "description": "Response of `GET /jobs/{id}` and list items."
+   },
+   "JobProgress": {
+    "properties": {
+     "done": {
+      "type": "integer",
+      "title": "Done"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "done",
+     "total"
+    ],
+    "title": "JobProgress",
+    "description": "Latest progress of a running job."
+   },
+   "JobRequest": {
+    "properties": {
+     "version": {
+      "type": "integer",
+      "title": "Version",
+      "default": 1
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "source": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SourceRef"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "stages": {
+      "items": {
+       "$ref": "#/components/schemas/StageSpec"
+      },
+      "type": "array",
+      "title": "Stages"
+     },
+     "preset_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preset Id"
+     },
+     "roboflow": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RoboflowSecrets"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "JobRequest",
+    "description": "Body of `POST /jobs/plan` and `POST /jobs`: a definition, or a preset plus a source."
+   },
+   "LogFile": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "url": {
+      "type": "string",
+      "title": "Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "bytes",
+     "url"
+    ],
+    "title": "LogFile",
+    "description": "One downloadable log file."
+   },
+   "LogFilesOut": {
+    "properties": {
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/LogFile"
+      },
+      "type": "array",
+      "title": "Files"
+     }
+    },
+    "type": "object",
+    "title": "LogFilesOut",
+    "description": "Response of `GET /jobs/{id}/logs/files`."
+   },
+   "LogRecord": {
+    "properties": {
+     "ts": {
+      "type": "string",
+      "title": "Ts"
+     },
+     "seq": {
+      "type": "integer",
+      "title": "Seq"
+     },
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "level": {
+      "type": "string",
+      "title": "Level"
+     },
+     "tag": {
+      "type": "string",
+      "title": "Tag"
+     },
+     "stage": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Stage"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "item_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Item Id"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "data": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ts",
+     "seq",
+     "job_id",
+     "level",
+     "tag",
+     "message"
+    ],
+    "title": "LogRecord",
+    "description": "One JSONL log record."
+   },
+   "OutputFile": {
+    "properties": {
+     "ready": {
+      "type": "boolean",
+      "title": "Ready"
+     },
+     "requested": {
+      "type": "boolean",
+      "title": "Requested",
+      "default": true
+     },
+     "bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bytes"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ready"
+    ],
+    "title": "OutputFile",
+    "description": "One downloadable ZIP."
+   },
+   "OutputsOut": {
+    "properties": {
+     "dataset_zip": {
+      "$ref": "#/components/schemas/OutputFile"
+     },
+     "visualized_zip": {
+      "$ref": "#/components/schemas/OutputFile"
+     },
+     "formats": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "yolo",
+        "coco",
+        "voc"
+       ]
+      },
+      "type": "array",
+      "title": "Formats"
+     },
+     "export_state": {
+      "type": "string",
+      "enum": [
+       "idle",
+       "running",
+       "ready",
+       "failed"
+      ],
+      "title": "Export State",
+      "default": "idle"
+     },
+     "export_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Export Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "dataset_zip",
+     "visualized_zip"
+    ],
+    "title": "OutputsOut",
+    "description": "Response of `GET /jobs/{id}/outputs`."
+   },
+   "Page_ImportFileOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ImportFileOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "total_pages": {
+      "type": "integer",
+      "title": "Total Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "total",
+     "total_pages"
+    ],
+    "title": "Page[ImportFileOut]"
+   },
+   "Page_ImportOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ImportOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "total_pages": {
+      "type": "integer",
+      "title": "Total Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "total",
+     "total_pages"
+    ],
+    "title": "Page[ImportOut]"
+   },
+   "Page_JobOut_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/JobOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "total_pages": {
+      "type": "integer",
+      "title": "Total Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "total",
+     "total_pages"
+    ],
+    "title": "Page[JobOut]"
+   },
+   "Page_LogRecord_": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/LogRecord"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "total_pages": {
+      "type": "integer",
+      "title": "Total Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "total",
+     "total_pages"
+    ],
+    "title": "Page[LogRecord]"
+   },
+   "PlanResult": {
+    "properties": {
+     "valid": {
+      "type": "boolean",
+      "title": "Valid",
+      "default": true
+     },
+     "images_in": {
+      "type": "integer",
+      "title": "Images In"
+     },
+     "stages": {
+      "items": {
+       "$ref": "#/components/schemas/StagePlanOut"
+      },
+      "type": "array",
+      "title": "Stages"
+     },
+     "images_out": {
+      "type": "integer",
+      "title": "Images Out"
+     },
+     "est_seconds": {
+      "type": "number",
+      "title": "Est Seconds"
+     },
+     "est_disk_mb": {
+      "type": "number",
+      "title": "Est Disk Mb"
+     },
+     "est_ram_mb": {
+      "type": "number",
+      "title": "Est Ram Mb"
+     },
+     "warnings": {
+      "items": {
+       "$ref": "#/components/schemas/PlanWarning"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "images_in",
+     "stages",
+     "images_out",
+     "est_seconds",
+     "est_disk_mb",
+     "est_ram_mb"
+    ],
+    "title": "PlanResult",
+    "description": "Response of `POST /jobs/plan`."
+   },
+   "PlanWarning": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "PlanWarning",
+    "description": "A pre-run warning shown in the Run dialog (D11: warn only)."
+   },
+   "PresetCreated": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "title": "PresetCreated",
+    "description": "Response of the create and import routes."
+   },
+   "PresetDefinition": {
+    "properties": {
+     "version": {
+      "type": "integer",
+      "title": "Version",
+      "default": 1
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "stages": {
+      "items": {
+       "$ref": "#/components/schemas/StageSpec"
+      },
+      "type": "array",
+      "title": "Stages"
+     }
+    },
+    "type": "object",
+    "title": "PresetDefinition",
+    "description": "A job definition without source, secrets or import ids."
+   },
+   "PresetIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description",
+      "default": ""
+     },
+     "definition": {
+      "$ref": "#/components/schemas/PresetDefinition"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "definition"
+    ],
+    "title": "PresetIn",
+    "description": "Body of `POST /presets` and `PUT /presets/{id}`."
+   },
+   "PresetList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/PresetSummary"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "PresetList",
+    "description": "Response of `GET /presets`."
+   },
+   "PresetOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Definition"
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "description",
+     "updated_at",
+     "definition",
+     "created_at"
+    ],
+    "title": "PresetOut",
+    "description": "Full preset."
+   },
+   "PresetSummary": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "description",
+     "updated_at"
+    ],
+    "title": "PresetSummary",
+    "description": "List item."
+   },
+   "ReExportIn": {
+    "properties": {
+     "formats": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string",
+         "enum": [
+          "yolo",
+          "coco",
+          "voc"
+         ]
+        },
+        "type": "array",
+        "minItems": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Formats"
+     },
+     "visualize": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Visualize"
+     },
+     "zip": {
+      "type": "boolean",
+      "title": "Zip",
+      "default": true
+     },
+     "coco_include_scores": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Coco Include Scores"
+     },
+     "voc_one_based": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voc One Based"
+     }
+    },
+    "type": "object",
+    "title": "ReExportIn",
+    "description": "Body of `POST /jobs/{id}/re-export`. Omitted fields keep the earlier export's choice."
+   },
+   "ReExportOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "status"
+    ],
+    "title": "ReExportOut",
+    "description": "Response of `POST /jobs/{id}/re-export`: follow `GET /jobs/{id}/outputs` until `export_state` is `ready`."
+   },
+   "RetryRequest": {
+    "properties": {
+     "roboflow": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RoboflowSecrets"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "RetryRequest",
+    "description": "Optional body of `POST /jobs/{id}/retry` to supply a run-time key again."
+   },
+   "RoboflowConfigOut": {
+    "properties": {
+     "api_url": {
+      "type": "string",
+      "title": "Api Url"
+     },
+     "api_key_set": {
+      "type": "boolean",
+      "title": "Api Key Set"
+     },
+     "workspace_name": {
+      "type": "string",
+      "title": "Workspace Name"
+     },
+     "workflow_id": {
+      "type": "string",
+      "title": "Workflow Id"
+     },
+     "use_cache": {
+      "type": "boolean",
+      "title": "Use Cache"
+     },
+     "confidence": {
+      "type": "number",
+      "title": "Confidence"
+     }
+    },
+    "type": "object",
+    "required": [
+     "api_url",
+     "api_key_set",
+     "workspace_name",
+     "workflow_id",
+     "use_cache",
+     "confidence"
+    ],
+    "title": "RoboflowConfigOut",
+    "description": "Response of `GET /sources/roboflow/config`: `.env` defaults without the key."
+   },
+   "RoboflowSecrets": {
+    "properties": {
+     "api_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Api Key"
+     }
+    },
+    "type": "object",
+    "title": "RoboflowSecrets",
+    "description": "The optional secrets block of `POST /jobs`. The key is moved out before anything is stored."
+   },
+   "RoboflowTestIn": {
+    "properties": {
+     "api_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Api Key"
+     },
+     "workspace_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Workspace Name"
+     },
+     "workflow_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Workflow Id"
+     },
+     "use_cache": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Use Cache"
+     }
+    },
+    "type": "object",
+    "title": "RoboflowTestIn",
+    "description": "Body of `POST /sources/roboflow/test`. Empty fields fall back to `.env`."
+   },
+   "RoboflowTestOut": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "title": "Ok"
+     },
+     "latency_ms": {
+      "type": "integer",
+      "title": "Latency Ms"
+     },
+     "classes_seen": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes Seen"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok",
+     "latency_ms",
+     "classes_seen"
+    ],
+    "title": "RoboflowTestOut",
+    "description": "Result of a credentials check."
+   },
+   "RuntimeStatus": {
+    "properties": {
+     "installed": {
+      "type": "boolean",
+      "title": "Installed"
+     },
+     "providers": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Providers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "installed"
+    ],
+    "title": "RuntimeStatus",
+    "description": "Install state of one runtime env as reported by `/system/info`."
+   },
+   "SettingsOut": {
+    "properties": {
+     "models_dir": {
+      "type": "string",
+      "title": "Models Dir"
+     },
+     "max_pipeline_workers": {
+      "type": "integer",
+      "title": "Max Pipeline Workers"
+     },
+     "default_device": {
+      "type": "string",
+      "title": "Default Device"
+     },
+     "keep_intermediates": {
+      "type": "boolean",
+      "title": "Keep Intermediates"
+     }
+    },
+    "type": "object",
+    "required": [
+     "models_dir",
+     "max_pipeline_workers",
+     "default_device",
+     "keep_intermediates"
+    ],
+    "title": "SettingsOut",
+    "description": "Response of `GET /settings` and `PATCH /settings`."
+   },
+   "SettingsPatch": {
+    "properties": {
+     "models_dir": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Models Dir"
+     },
+     "max_pipeline_workers": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 16.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Pipeline Workers"
+     },
+     "default_device": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "auto",
+         "cpu",
+         "mps",
+         "cuda"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Default Device"
+     },
+     "keep_intermediates": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Keep Intermediates"
+     }
+    },
+    "type": "object",
+    "title": "SettingsPatch",
+    "description": "Body of `PATCH /settings`; every field is optional."
+   },
+   "SkippedFile": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "reason"
+    ],
+    "title": "SkippedFile",
+    "description": "A file that was not imported and why (`unsupported_type`, `hidden`, `symlink`, `near_duplicate`)."
+   },
+   "SourceRef": {
+    "properties": {
+     "import_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Import Id"
+     }
+    },
+    "type": "object",
+    "title": "SourceRef",
+    "description": "Where the job's images come from."
+   },
+   "SplitOut": {
+    "properties": {
+     "train": {
+      "type": "integer",
+      "title": "Train",
+      "default": 0
+     },
+     "valid": {
+      "type": "integer",
+      "title": "Valid",
+      "default": 0
+     },
+     "test": {
+      "type": "integer",
+      "title": "Test",
+      "default": 0
+     },
+     "not_annotated": {
+      "type": "integer",
+      "title": "Not Annotated",
+      "default": 0
+     },
+     "pending": {
+      "type": "integer",
+      "title": "Pending",
+      "description": "Images not yet assigned to a split (a job that is still running).",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "title": "SplitOut",
+    "description": "The slices of the pie: images per split and the images that could not be annotated."
+   },
+   "StagePlanOut": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "items_in": {
+      "type": "integer",
+      "title": "Items In"
+     },
+     "items_out": {
+      "type": "integer",
+      "title": "Items Out"
+     },
+     "est_seconds": {
+      "type": "number",
+      "title": "Est Seconds",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "items_in",
+     "items_out"
+    ],
+    "title": "StagePlanOut",
+    "description": "Per-stage line of the plan response."
+   },
+   "StageSpec": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "config": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Config"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "StageSpec",
+    "description": "One stage entry of a definition."
+   },
+   "StatsOut": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "partial": {
+      "type": "boolean",
+      "title": "Partial"
+     },
+     "split": {
+      "$ref": "#/components/schemas/SplitOut"
+     },
+     "cards": {
+      "$ref": "#/components/schemas/CardsOut"
+     },
+     "classes": {
+      "items": {
+       "$ref": "#/components/schemas/ClassOut"
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "sources": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Sources"
+     },
+     "privacy": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Privacy"
+     },
+     "compression": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Compression"
+     },
+     "timings_s": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Timings S"
+     },
+     "totals": {
+      "$ref": "#/components/schemas/TotalsOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "status",
+     "partial",
+     "split",
+     "cards"
+    ],
+    "title": "StatsOut",
+    "description": "Response of `GET /jobs/{id}/stats`; available while the job runs (`partial`) and after."
+   },
+   "SystemInfoOut": {
+    "properties": {
+     "os": {
+      "type": "string",
+      "title": "Os"
+     },
+     "arch": {
+      "type": "string",
+      "title": "Arch"
+     },
+     "cpu_cores": {
+      "type": "integer",
+      "title": "Cpu Cores"
+     },
+     "ram_total_mb": {
+      "type": "integer",
+      "title": "Ram Total Mb"
+     },
+     "ram_free_mb": {
+      "type": "integer",
+      "title": "Ram Free Mb"
+     },
+     "gpus": {
+      "items": {
+       "$ref": "#/components/schemas/GpuInfo"
+      },
+      "type": "array",
+      "title": "Gpus"
+     },
+     "accelerators": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Accelerators"
+     },
+     "runtimes": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/RuntimeStatus"
+      },
+      "type": "object",
+      "title": "Runtimes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "os",
+     "arch",
+     "cpu_cores",
+     "ram_total_mb",
+     "ram_free_mb",
+     "gpus",
+     "accelerators",
+     "runtimes"
+    ],
+    "title": "SystemInfoOut",
+    "description": "Response of `GET /system/info`."
+   },
+   "TagCount": {
+    "properties": {
+     "tag": {
+      "type": "string",
+      "title": "Tag"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "warnings": {
+      "type": "integer",
+      "title": "Warnings",
+      "default": 0
+     },
+     "errors": {
+      "type": "integer",
+      "title": "Errors",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "tag",
+     "count"
+    ],
+    "title": "TagCount",
+    "description": "A tag with how often it occurred (for the search chips)."
+   },
+   "TagsOut": {
+    "properties": {
+     "tags": {
+      "items": {
+       "$ref": "#/components/schemas/TagCount"
+      },
+      "type": "array",
+      "title": "Tags"
+     }
+    },
+    "type": "object",
+    "title": "TagsOut",
+    "description": "Response of `GET /jobs/{id}/logs/tags`."
+   },
+   "TotalsOut": {
+    "properties": {
+     "items": {
+      "type": "integer",
+      "title": "Items",
+      "default": 0
+     },
+     "ok": {
+      "type": "integer",
+      "title": "Ok",
+      "default": 0
+     },
+     "boxes": {
+      "type": "integer",
+      "title": "Boxes",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "title": "TotalsOut",
+    "description": "Overall counts."
+   },
+   "UploadOut": {
+    "properties": {
+     "import_id": {
+      "type": "string",
+      "title": "Import Id"
+     },
+     "files_added": {
+      "type": "integer",
+      "title": "Files Added"
+     },
+     "skipped": {
+      "items": {
+       "$ref": "#/components/schemas/SkippedFile"
+      },
+      "type": "array",
+      "title": "Skipped"
+     }
+    },
+    "type": "object",
+    "required": [
+     "import_id",
+     "files_added"
+    ],
+    "title": "UploadOut",
+    "description": "Response of `POST /imports/upload`."
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VideoInfoOut": {
+    "properties": {
+     "fps": {
+      "type": "number",
+      "title": "Fps"
+     },
+     "frames": {
+      "type": "integer",
+      "title": "Frames"
+     },
+     "duration_s": {
+      "type": "number",
+      "title": "Duration S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "fps",
+     "frames",
+     "duration_s"
+    ],
+    "title": "VideoInfoOut",
+    "description": "Video facts returned when a video import is accepted."
+   }
+  }
+ }
+}
