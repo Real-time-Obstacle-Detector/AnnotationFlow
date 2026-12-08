@@ -138,7 +138,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .tooltip { background: var(--ink); color: var(--paper); padding: 0.25rem 0.5rem; font-size: var(--text-xs); border-radius: var(--radius); }
 
 /* Tabs */
-.tabs-list { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--color-border-strong); margin-bottom: var(--space-4); overflow-x: auto; }
+.tabs-list { display: flex; flex-wrap: wrap; gap: var(--space-1); border-bottom: 1px solid var(--color-border-strong); margin-bottom: var(--space-4); overflow-x: auto; }
 .tabs-trigger { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.5rem 1rem; background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 600; color: var(--color-text-muted); cursor: pointer; }
 .tabs-trigger[data-state="active"] { color: var(--color-text); border-bottom-color: var(--color-accent); }
 .tabs-trigger:hover { color: var(--color-text); }

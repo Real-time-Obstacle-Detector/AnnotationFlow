@@ -1,5 +1,7 @@
 /** Run tab: plan, start/cancel/retry, stage stepper and the live log tail. */
+import { useQueryClient } from "@tanstack/react-query";
 import { Play, RotateCcw, Square, Wifi, WifiOff } from "lucide-react";
+import { useEffect } from "react";
 
 import { useCancelJob, useCreateJob, useJob, useRetryJob } from "../../api/hooks";
 import type { StreamState } from "../../api/sse";
@@ -36,6 +38,12 @@ export function RunPanel() {
   const cancel = useCancelJob();
   const retry = useRetryJob();
   const { live, connection } = useJobLive(jobId);
+  const client = useQueryClient();
+
+  // The stream is faster than polling: refresh the job, stats, logs and downloads whenever the status changes.
+  useEffect(() => {
+    if (jobId && live.status) void client.invalidateQueries({ queryKey: ["jobs", jobId] });
+  }, [client, jobId, live.status]);
 
   const status = live.status ?? job.data?.status ?? null;
   const running = status === "queued" || status === "running";
