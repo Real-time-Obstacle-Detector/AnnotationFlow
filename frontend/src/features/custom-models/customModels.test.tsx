@@ -77,7 +77,7 @@ describe("detector choice", () => {
       ...DEFAULT_SETTINGS,
       importId: "imp_1",
       roboflow: { apiKey: "secret", workspace: "ws", workflowId: "wf" },
-      detector: { source: "custom" as const, modelId: "mdl_1", catalogId: null, iou: 0.5, classes: ["person"], perClassConf: {} },
+      detector: { source: "custom" as const, modelId: "mdl_1", catalogId: null, iou: 0.5, classes: ["person"], perClassConf: {}, prompts: [], textConf: null, refine: null },
     };
     const request = buildJobRequest(settings);
     expect(request.stages?.find((s) => s.name === "detect")?.config).toEqual({ model_ref: "custom:mdl_1", conf: 0.4, iou: 0.5, classes: ["person"] });

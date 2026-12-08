@@ -33,7 +33,7 @@ export const DEFAULT_PREPROCESS: PreprocessSettings = {
 };
 
 export const DEFAULT_SETTINGS: JobSettings = {
-  detector: { source: "roboflow", modelId: null, catalogId: null, iou: 0.7, classes: [], perClassConf: {} },
+  detector: { source: "roboflow", modelId: null, catalogId: null, iou: 0.7, classes: [], perClassConf: {}, prompts: [], textConf: null, refine: null },
   importId: null,
   name: "",
   roboflow: { apiKey: "", workspace: "", workflowId: "" },

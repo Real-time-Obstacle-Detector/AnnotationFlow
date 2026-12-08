@@ -46,7 +46,39 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
+  --accent-text: #b03f06;
+  --overlay: rgba(31, 27, 23, 0.4);
+  --chart-train: var(--orange);
+  --chart-valid: var(--ink);
+  --chart-test: var(--stone-500);
+  --chart-not-annotated: #b9b0a4;
+  --chart-pending: var(--line);
+
   --radius: 2px;
   --sidebar-w: 300px;
   --topbar-h: 56px;
+}
+
+/* Dark: ink background, paper text. Only the raw colours change; the roles above follow. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #1f1b17;
+  --paper-200: #292420;
+  --paper-300: #332d28;
+  --paper-400: #3d3631;
+  --line: #453d36;
+  --stone-500: #a79d92;
+  --stone-600: #bdb3a8;
+  --ink: #fbf9f5;
+  --orange: #ff7a3d;
+
+  --success: #6fc48f;
+  --warning: #f0b252;
+  --error: #ff8a80;
+  --info: #8fb4f0;
+
+  --accent-text: #ff9a68;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --chart-not-annotated: #6b635b;
 }

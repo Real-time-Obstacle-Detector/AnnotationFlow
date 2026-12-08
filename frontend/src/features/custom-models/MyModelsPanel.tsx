@@ -7,6 +7,7 @@ import { useModels, useRemoveRuntime, useRuntimes } from "../../api/modelHooks";
 import type { ModelOut } from "../../api/types";
 import { Badge, Button, Card, EmptyState, IconButton } from "../../components/ui";
 import type { Tone } from "../../components/ui";
+import { EXPORTABLE_FORMATS, ExportOnnxButton } from "../catalog/ExportOnnxButton";
 import { useWorkspace } from "../shell/workspace";
 import { AddModelWizard } from "./AddModelWizard";
 import { FORMAT_LABEL, FrameworkLogo } from "./frameworks";
@@ -46,6 +47,7 @@ function ModelRow({ model, onAction }: { model: ModelOut; onAction: (action: Act
         {model.runtime_status !== "ready" && <RuntimeNotice runtime={model.runtime} />}
       </div>
       <div className="import-actions">
+        {model.state === "ready" && EXPORTABLE_FORMATS.includes(model.format ?? "") && <ExportOnnxButton modelId={model.id} compact />}
         {model.state === "broken" ? (
           <Button size="sm" onClick={() => onAction({ kind: "confirm", model })}>
             Review

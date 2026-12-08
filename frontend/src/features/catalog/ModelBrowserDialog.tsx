@@ -13,18 +13,20 @@ import { BrandLogo, FAMILY_LABEL, LicenseBadge } from "./shared";
 export interface Filters {
   q: string;
   family: string;
+  task: string;
   license: string;
   runtime: string;
   state: string;
 }
 
-export const NO_FILTERS: Filters = { q: "", family: "all", license: "all", runtime: "all", state: "all" };
+export const NO_FILTERS: Filters = { q: "", family: "all", task: "all", license: "all", runtime: "all", state: "all" };
 
 export function filterCatalog(items: CatalogItem[], filters: Filters): CatalogItem[] {
   const needle = filters.q.trim().toLowerCase();
   return items.filter(
     (m) =>
       (filters.family === "all" || m.family === filters.family) &&
+      (filters.task === "all" || m.task === filters.task) &&
       (filters.license === "all" || m.license.group === filters.license) &&
       (filters.runtime === "all" || m.runtime === filters.runtime) &&
       (filters.state === "all" || (filters.state === "ready" ? m.state === "ready" : m.state !== "ready")) &&
@@ -76,6 +78,7 @@ export function ModelBrowserDialog({ onClose }: { onClose: () => void }) {
         <div className="stack">
           <input type="search" aria-label="Search models" placeholder="Search models" value={filters.q} onChange={(e) => set({ q: e.target.value })} />
           {select("Family", "family", choices("All families", families.map((f) => [f, FAMILY_LABEL[f] ?? f])))}
+          {select("Task", "task", choices("All tasks", [["detect", "Fixed classes"], ["open_vocab_detect", "Type your own"], ["segment_assist", "Box refinement"]]))}
           {select("Licence", "license", choices("All licences", [["permissive", "Apache / MIT"], ["agpl", "AGPL"], ["other", "Other"]]))}
           {select("Runtime", "runtime", choices("All runtimes", runtimes.map((r) => [r, r])))}
           {select("State", "state", choices("Any state", [["ready", "Ready"], ["missing", "Not downloaded"]]))}

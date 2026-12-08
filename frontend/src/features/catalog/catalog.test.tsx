@@ -83,7 +83,7 @@ describe("object picker", () => {
   it("puts a catalog model into the detect stage", () => {
     const settings = {
       ...DEFAULT_SETTINGS,
-      detector: { source: "catalog" as const, modelId: null, catalogId: "yolo26-n", iou: 0.6, classes: ["person"], perClassConf: { person: 0.5, car: 0.9 } },
+      detector: { source: "catalog" as const, modelId: null, catalogId: "yolo26-n", iou: 0.6, classes: ["person"], perClassConf: { person: 0.5, car: 0.9 }, prompts: [], textConf: null, refine: null },
     };
     expect(buildJobRequest(settings).stages?.find((s) => s.name === "detect")?.config).toEqual({
       model_ref: "catalog:yolo26-n",

@@ -12,6 +12,8 @@ export const FAMILY_LABEL: Record<string, string> = {
   "d-fine": "D-FINE",
   "rt-detr": "RT-DETR",
   detr: "DETR",
+  "open-vocab": "Open vocabulary",
+  segment: "Segment assist",
 };
 
 export function LicenseBadge({ license }: { license: { spdx: string; group: string } }) {

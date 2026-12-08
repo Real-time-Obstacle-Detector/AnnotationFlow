@@ -44,23 +44,28 @@ export function preprocessStages(settings: JobSettings): StageSpec[] {
 /** The detect stage config of the chosen model source. */
 function detectConfig(settings: JobSettings): Record<string, unknown> {
   const { detector, roboflow, confidence } = settings;
+  const refine = detector.refine ? { refine: detector.refine } : {};
   if (detector.source !== "roboflow") {
     const id = detector.source === "custom" ? detector.modelId : detector.catalogId;
+    const prompts = detector.source === "catalog" ? detector.prompts : [];
+    const names = prompts.length ? prompts : detector.classes;
     const perClass = Object.fromEntries(
-      Object.entries(detector.perClassConf).filter(([name]) => !detector.classes.length || detector.classes.includes(name)),
+      Object.entries(detector.perClassConf).filter(([name]) => !names.length || names.includes(name)),
     );
     return {
       model_ref: `${detector.source}:${id ?? ""}`,
       conf: confidence,
       iou: detector.iou,
-      ...(detector.classes.length ? { classes: detector.classes } : {}),
+      ...(prompts.length ? { prompts } : detector.classes.length ? { classes: detector.classes } : {}),
+      ...(prompts.length && detector.textConf != null ? { text_conf: detector.textConf } : {}),
       ...(Object.keys(perClass).length ? { per_class_conf: perClass } : {}),
+      ...refine,
     };
   }
   const overrides: Record<string, string> = {};
   if (roboflow.workspace) overrides.workspace_name = roboflow.workspace;
   if (roboflow.workflowId) overrides.workflow_id = roboflow.workflowId;
-  return { model_ref: "roboflow:default", conf: confidence, ...(Object.keys(overrides).length ? { roboflow: overrides } : {}) };
+  return { model_ref: "roboflow:default", conf: confidence, ...(Object.keys(overrides).length ? { roboflow: overrides } : {}), ...refine };
 }
 
 /** Whether a model is chosen (Roboflow always is; the local sources need a pick). */

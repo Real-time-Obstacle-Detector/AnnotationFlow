@@ -4305,6 +4305,139 @@
     }
    }
   },
+  "/api/v1/models/exports/{export_id}": {
+   "get": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Read an ONNX export",
+    "description": "Poll until `completed` (with the new model's id) or `failed`.",
+    "operationId": "read_export_api_v1_models_exports__export_id__get",
+    "parameters": [
+     {
+      "name": "export_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Export Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportStatus"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/{model_id}/export-onnx": {
+   "post": {
+    "tags": [
+     "export"
+    ],
+    "summary": "Export a model to ONNX",
+    "description": "Creates a new model under My models. Ultralytics checkpoints, RT-DETR and D-FINE.",
+    "operationId": "export_onnx_api_v1_models__model_id__export_onnx_post",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ExportRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExportStarted"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/fs/list": {
    "get": {
     "tags": [
@@ -6390,6 +6523,10 @@
       "type": "string",
       "title": "Source Url"
      },
+     "format": {
+      "type": "string",
+      "title": "Format"
+     },
      "classes": {
       "items": {
        "type": "string"
@@ -6468,6 +6605,7 @@
      "tier",
      "state",
      "source_url",
+     "format",
      "classes",
      "metrics",
      "resources",
@@ -6668,7 +6806,10 @@
     "properties": {
      "kind": {
       "type": "string",
-      "const": "closed",
+      "enum": [
+       "closed",
+       "open"
+      ],
       "title": "Kind",
       "default": "closed"
      },
@@ -6678,6 +6819,17 @@
       },
       "type": "array",
       "title": "Names"
+     },
+     "suggestions": {
+      "additionalProperties": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "type": "object",
+      "title": "Suggestions",
+      "default": {}
      }
     },
     "type": "object",
@@ -6685,7 +6837,7 @@
      "names"
     ],
     "title": "ClassesOut",
-    "description": "Response of `GET /models/catalog/{id}/classes`."
+    "description": "Response of `GET /models/catalog/{id}/classes`.\n\n`open` models have no fixed names; `suggestions` offers lists to start from."
    },
    "CleanOut": {
     "properties": {
@@ -7022,6 +7174,44 @@
       "type": "string",
       "title": "Device",
       "default": "auto"
+     },
+     "prompts": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Prompts"
+     },
+     "text_conf": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Text Conf"
+     },
+     "refine": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Refine"
      }
     },
     "type": "object",
@@ -7415,6 +7605,100 @@
     ],
     "title": "ErrorResponse",
     "description": "Error response model used in OpenAPI `responses=`."
+   },
+   "ExportRequest": {
+    "properties": {
+     "opset": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 20.0,
+        "minimum": 11.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Opset"
+     },
+     "imgsz": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 1536.0,
+        "minimum": 64.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Imgsz"
+     }
+    },
+    "type": "object",
+    "title": "ExportRequest",
+    "description": "Body of `POST /models/{id}/export-onnx`."
+   },
+   "ExportStarted": {
+    "properties": {
+     "export_id": {
+      "type": "string",
+      "title": "Export Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "export_id"
+    ],
+    "title": "ExportStarted",
+    "description": "Response of `POST /models/{id}/export-onnx`."
+   },
+   "ExportStatus": {
+    "properties": {
+     "export_id": {
+      "type": "string",
+      "title": "Export Id"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "running",
+       "completed",
+       "failed"
+      ],
+      "title": "Status"
+     },
+     "model_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Id",
+      "description": "The new model once completed."
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     }
+    },
+    "type": "object",
+    "required": [
+     "export_id",
+     "status"
+    ],
+    "title": "ExportStatus",
+    "description": "Response of `GET /models/exports/{id}`."
    },
    "FaceParams": {
     "properties": {

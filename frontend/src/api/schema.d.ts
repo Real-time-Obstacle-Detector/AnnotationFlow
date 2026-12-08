@@ -1356,6 +1356,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/models/exports/{export_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read an ONNX export
+         * @description Poll until `completed` (with the new model's id) or `failed`.
+         */
+        get: operations["read_export_api_v1_models_exports__export_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}/export-onnx": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Export a model to ONNX
+         * @description Creates a new model under My models. Ultralytics checkpoints, RT-DETR and D-FINE.
+         */
+        post: operations["export_onnx_api_v1_models__model_id__export_onnx_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/fs/list": {
         parameters: {
             query?: never;
@@ -2152,6 +2192,8 @@ export interface components {
             model_id?: string | null;
             /** Source Url */
             source_url: string;
+            /** Format */
+            format: string;
             /** Classes */
             classes: string[];
             /** Metrics */
@@ -2239,16 +2281,25 @@ export interface components {
         /**
          * ClassesOut
          * @description Response of `GET /models/catalog/{id}/classes`.
+         *
+         *     `open` models have no fixed names; `suggestions` offers lists to start from.
          */
         ClassesOut: {
             /**
              * Kind
              * @default closed
-             * @constant
+             * @enum {string}
              */
-            kind: "closed";
+            kind: "closed" | "open";
             /** Names */
             names: string[];
+            /**
+             * Suggestions
+             * @default {}
+             */
+            suggestions: {
+                [key: string]: string[];
+            };
         };
         /**
          * CleanOut
@@ -2391,6 +2442,12 @@ export interface components {
              * @default auto
              */
             device: string;
+            /** Prompts */
+            prompts?: string[] | null;
+            /** Text Conf */
+            text_conf?: number | null;
+            /** Refine */
+            refine?: string | null;
         };
         /**
          * DetectOneRequest
@@ -2572,6 +2629,44 @@ export interface components {
          */
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
+        };
+        /**
+         * ExportRequest
+         * @description Body of `POST /models/{id}/export-onnx`.
+         */
+        ExportRequest: {
+            /** Opset */
+            opset?: number | null;
+            /** Imgsz */
+            imgsz?: number | null;
+        };
+        /**
+         * ExportStarted
+         * @description Response of `POST /models/{id}/export-onnx`.
+         */
+        ExportStarted: {
+            /** Export Id */
+            export_id: string;
+        };
+        /**
+         * ExportStatus
+         * @description Response of `GET /models/exports/{id}`.
+         */
+        ExportStatus: {
+            /** Export Id */
+            export_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "running" | "completed" | "failed";
+            /**
+             * Model Id
+             * @description The new model once completed.
+             */
+            model_id?: string | null;
+            /** Error */
+            error?: string | null;
         };
         /**
          * FaceParams
@@ -7428,6 +7523,99 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_export_api_v1_models_exports__export_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                export_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportStatus"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_onnx_api_v1_models__model_id__export_onnx_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ExportRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExportStarted"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

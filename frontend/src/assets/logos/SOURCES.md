@@ -2,7 +2,7 @@
 
 | File | Source | Status |
 |---|---|---|
-| `walksentry-mark.svg`, `walksentry-logo.svg` | `ROD/Brand/walksentry-mark-on-light.svg` and `walksentry-logo-on-light.svg` (own brand) | Final |
+| `walksentry-mark.svg`, `walksentry-mark-on-dark.svg`, `walksentry-logo.svg` | `ROD/Brand/walksentry-mark-on-light.svg` and `walksentry-logo-on-light.svg` (own brand) | Final |
 | `roboflow.svg` | Simple wordmark drawn as a placeholder: a rounded square with the letter R | PLACEHOLDER. Replace with the official Roboflow asset (OWNER O7). |
 | `googledrive.svg` | Simple triangle mark drawn as a placeholder | PLACEHOLDER. Replace with the official Google Drive asset (OWNER O7). |
 | `pytorch.svg`, `ultralytics.svg`, `onnx.svg`, `tensorflow.svg`, `keras.svg`, `huggingface.svg`, `kaggle.svg`, `github.svg` | Simple Icons (`simple-icons` 16.40.0, CC0-1.0 icon files; the marks remain trademarks of their owners), fetched 2026-12-07 | Unmodified apart from a source comment. Brand rules still apply (OWNER O7). |

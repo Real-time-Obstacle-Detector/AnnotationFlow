@@ -16,6 +16,14 @@ export function useModelCard(id: string | null) {
   return useQuery({ queryKey: catalogKeys.card(id ?? ""), queryFn: () => api.get<CatalogCard>(`/models/catalog/${id}`), enabled: !!id });
 }
 
+export function useModelClasses(id: string | null) {
+  return useQuery({
+    queryKey: ["catalog", id, "classes"],
+    queryFn: () => api.get<{ kind: string; names: string[]; suggestions: Record<string, string[]> }>(`/models/catalog/${id}/classes`),
+    enabled: !!id,
+  });
+}
+
 export function useDownloads() {
   return useQuery({
     queryKey: catalogKeys.downloads,

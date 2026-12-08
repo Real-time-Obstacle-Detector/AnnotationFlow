@@ -4,6 +4,7 @@ import type { Tone } from "../../components/ui";
 import { WalksentryMark } from "../../assets/logos";
 import { useJob } from "../../api/hooks";
 import { DownloadsMenu } from "../catalog/DownloadsMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import { useWorkspace } from "./workspace";
 
 const TONE: Record<string, Tone> = { queued: "neutral", running: "accent", completed: "success", failed: "error", cancelled: "warning" };
@@ -25,6 +26,7 @@ export function TopBar() {
           </div>
         )}
         <DownloadsMenu />
+        <ThemeToggle />
       </div>
     </header>
   );

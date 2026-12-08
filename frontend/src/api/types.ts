@@ -47,6 +47,11 @@ export type DownloadOut = S["ModelDownloadOut"];
 export type DownloadList = S["DownloadList"];
 export type StartOut = S["StartOut"];
 
+export type PresetList = S["PresetList"];
+export type PresetOut = S["PresetOut"];
+export type ExportStarted = S["ExportStarted"];
+export type ExportStatus = S["ExportStatus"];
+
 export type Page<T> = { items: T[]; page: number; page_size: number; total: number; total_pages: number };
 
 export type ExportFormat = "yolo" | "coco" | "voc";
@@ -102,6 +107,12 @@ export interface DetectorChoice {
   catalogId: string | null;
   /** Higher threshold per class name; classes without one use the global confidence. */
   perClassConf: Record<string, number>;
+  /** Objects typed for an open-vocabulary model; empty for closed-set models. */
+  prompts: string[];
+  /** Grounding DINO's text threshold. */
+  textConf: number | null;
+  /** Catalog id of a SAM model that tightens the boxes, or null. */
+  refine: string | null;
   iou: number;
   /** Empty keeps every class of the model. */
   classes: string[];

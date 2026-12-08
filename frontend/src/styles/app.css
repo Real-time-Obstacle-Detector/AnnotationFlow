@@ -91,7 +91,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 /* Badges */
 .badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.5rem; font-size: var(--text-xs); font-weight: 600; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
 .badge-neutral { color: var(--stone-600); }
-.badge-accent { color: #b03f06; }
+.badge-accent { color: var(--accent-text); }
 .badge-success { color: var(--success); }
 .badge-warning { color: var(--warning); }
 .badge-error { color: var(--error); }
@@ -129,7 +129,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .select-item[data-highlighted] { background: var(--paper-300); }
 
 /* Dialog */
-.dialog-overlay { position: fixed; inset: 0; background: rgba(31, 27, 23, 0.4); z-index: 40; }
+.dialog-overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 40; }
 .dialog { position: fixed; z-index: 41; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(720px, 92vw); max-height: 86vh; overflow: auto; background: var(--paper); border: 1px solid var(--color-border-strong); padding: var(--space-5); }
 .dialog-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
 .dialog-title { font-size: var(--text-lg); }
@@ -196,7 +196,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .log-tail ul { margin: 0; padding: 0; }
 .log-line { display: flex; gap: var(--space-2); align-items: baseline; white-space: nowrap; overflow: hidden; font-size: 0.8125rem; line-height: 26px; }
 .log-line time { color: var(--stone-500); }
-.log-tag { color: #b03f06; font-weight: 600; }
+.log-tag { color: var(--accent-text); font-weight: 600; }
 .log-image { color: var(--info); }
 .log-level { color: var(--stone-600); width: 4.5rem; }
 .log-msg { overflow: hidden; text-overflow: ellipsis; }
@@ -216,7 +216,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .chip-flag { font-size: var(--text-xs); font-weight: 600; }
 .chip-error { color: var(--error); }
 .chip-warn { color: var(--warning); }
-.chip.is-active .chip-error, .chip.is-active .chip-warn { color: #ffd2b8; }
+.chip.is-active .chip-error, .chip.is-active .chip-warn { color: var(--paper); text-decoration: underline; }
 .log-tools { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
 .downloads { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
 
@@ -316,3 +316,20 @@ label.source { cursor: pointer; }
 .download-text { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .browser-layout { grid-template-columns: 1fr; } }
 .dialog input[type="search"] { width: 100%; padding: 0.375rem 0.625rem; background: var(--paper-200); border: 1px solid var(--color-border); border-radius: var(--radius); font: inherit; color: inherit; }
+
+/* Prompts, presets, export */
+.prompt-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
+.prompt-chips li { display: inline-flex; align-items: center; gap: var(--space-2); border: 1px solid var(--color-border-strong); border-radius: 999px; padding: 0.125rem 0.5rem; font-size: var(--text-sm); }
+.dialog .prompt-chips input[type="number"] { width: 4.5rem; padding: 0.125rem 0.25rem; }
+.chip-remove { display: inline-flex; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.object-chips button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.object-chips button:disabled { color: var(--color-text-muted); text-decoration: line-through; cursor: default; }
+.preset-actions { flex-wrap: wrap; }
+.export { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* Dark theme: monochrome logos are drawn light, the Walksentry mark swaps to its on-dark file. */
+img.on-dark { display: none; }
+[data-theme="dark"] img.on-dark { display: inline-block; }
+[data-theme="dark"] img.on-light { display: none; }
+[data-theme="dark"] img.logo-mono { filter: invert(0.92); }
+@media (max-width: 1100px) { :root { --sidebar-w: 260px; } }

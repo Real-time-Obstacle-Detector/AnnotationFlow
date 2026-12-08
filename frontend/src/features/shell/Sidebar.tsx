@@ -10,6 +10,7 @@ import { RoboflowLogo, WalksentryMark } from "../../assets/logos";
 import { CatalogSource } from "../catalog/CatalogSource";
 import { CustomSource } from "../custom-models/CustomSource";
 import { PreprocessSection } from "../preprocess/PreprocessSection";
+import { PresetsSection } from "../presets/PresetsSection";
 import { useWorkspace } from "./workspace";
 
 const FORMATS: { id: ExportFormat; label: string }[] = [
@@ -24,6 +25,7 @@ export function Sidebar() {
       <ModelSource />
       <PreprocessSection />
       <DatasetSettings />
+      <PresetsSection />
     </aside>
   );
 }

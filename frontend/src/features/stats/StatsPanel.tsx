@@ -9,11 +9,11 @@ import { Card, EmptyState } from "../../components/ui";
 import { formatSeconds, titleCase } from "../../lib/format";
 
 export const SPLIT_COLORS: Record<string, string> = {
-  train: "#f25914",
-  valid: "#1f1b17",
-  test: "#8a8178",
-  not_annotated: "#b9b0a4",
-  pending: "#e4ddd3",
+  train: "var(--chart-train)",
+  valid: "var(--chart-valid)",
+  test: "var(--chart-test)",
+  not_annotated: "var(--chart-not-annotated)",
+  pending: "var(--chart-pending)",
 };
 const SPLIT_LABELS: Record<string, string> = {
   train: "Train",
@@ -32,9 +32,9 @@ export function SplitPie({ split }: { split: StatsOut["split"] }) {
   return (
     <figure className="pie" aria-label="Images per split">
       <PieChart width={320} height={260} role="img" aria-label="Split pie chart">
-        <Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={1} isAnimationActive={false} stroke="#fbf9f5">
+        <Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={1} isAnimationActive={false} stroke="var(--color-bg)">
           {data.map((d) => (
-            <Cell key={d.key} fill={SPLIT_COLORS[d.key] ?? "#6b635b"} />
+            <Cell key={d.key} fill={SPLIT_COLORS[d.key] ?? "var(--color-text-muted)"} />
           ))}
         </Pie>
         <ChartTooltip />
@@ -42,7 +42,7 @@ export function SplitPie({ split }: { split: StatsOut["split"] }) {
       <ul className="legend">
         {data.map((d) => (
           <li key={d.key}>
-            <span className="swatch" style={{ background: SPLIT_COLORS[d.key] ?? "#6b635b" }} aria-hidden />
+            <span className="swatch" style={{ background: SPLIT_COLORS[d.key] ?? "var(--color-text-muted)" }} aria-hidden />
             {d.name}: <strong>{d.value}</strong> ({Math.round((d.value / total) * 100)}%)
           </li>
         ))}

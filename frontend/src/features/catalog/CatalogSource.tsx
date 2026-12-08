@@ -7,6 +7,7 @@ import { Button, Slider } from "../../components/ui";
 import { RuntimeNotice } from "../custom-models/RuntimeInstall";
 import { useWorkspace } from "../shell/workspace";
 import { ModelBrowserDialog } from "./ModelBrowserDialog";
+import { RefineSetting } from "./RefineSetting";
 import { LicenseBadge } from "./shared";
 
 export function CatalogSource() {
@@ -23,7 +24,7 @@ export function CatalogSource() {
           <strong>{model.name}</strong>
           <span className="inline">
             <LicenseBadge license={model.license} />
-            <span className="small muted">{detector.classes.length || model.classes.length} objects</span>
+            <span className="small muted">{detector.prompts.length || detector.classes.length || model.classes.length} objects</span>
           </span>
           {model.state !== "ready" && <p className="warn">This model is not downloaded.</p>}
         </div>
@@ -36,6 +37,7 @@ export function CatalogSource() {
       {model && <RuntimeNotice runtime={model.runtime} />}
       <Slider label="Confidence" value={settings.confidence} onValueChange={(confidence) => update({ confidence })} format={(v) => v.toFixed(2)} />
       <Slider label="NMS IoU" value={detector.iou} onValueChange={(iou) => update({ detector: { ...detector, iou } })} format={(v) => v.toFixed(2)} />
+      <RefineSetting onBrowse={() => setBrowsing(true)} />
       {browsing && <ModelBrowserDialog onClose={() => setBrowsing(false)} />}
     </div>
   );
