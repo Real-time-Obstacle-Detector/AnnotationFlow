@@ -125,7 +125,7 @@ class HFDetectorRunner(FrameworkRunner):
                 input_names=["pixel_values"],
                 output_names=["logits", "pred_boxes"],
                 opset_version=opset or 17,
-                external_data=False,
+                dynamo=False,  # the graph-capture exporter has no ONNX form for an op these models use
             )
         except Exception as error:
             raise ModelLoadError(f"the model could not be exported: {error}") from error
