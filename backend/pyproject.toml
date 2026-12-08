@@ -18,6 +18,7 @@ dependencies = [
   "gdown>=6.5.2",
   "opencv-python>=4.10.0",
   "pyyaml>=6.0.3",
+  "kagglehub>=0.3",
 ]
 
 [dependency-groups]
@@ -64,6 +65,7 @@ files = ["app", "runtimes"]
 module = [
   "inference_sdk.*", "pillow_heif.*", "psutil.*", "alembic.*", "onnxruntime.*", "torch.*", "ultralytics.*",
   "tensorflow.*", "keras.*", "ai_edge_litert.*", "transformers.*", "rfdetr.*", "onnx.*", "torchvision.*",
+  "kagglehub.*",
 ]
 ignore_missing_imports = true
 
