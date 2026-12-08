@@ -7,6 +7,7 @@ import type { ExportFormat } from "../../api/types";
 import { Badge, Button, Field, Slider, Switch } from "../../components/ui";
 import { splitSum } from "../../lib/jobRequest";
 import { RoboflowLogo, WalksentryMark } from "../../assets/logos";
+import { PreprocessSection } from "../preprocess/PreprocessSection";
 import { useWorkspace } from "./workspace";
 
 const FORMATS: { id: ExportFormat; label: string }[] = [
@@ -19,6 +20,7 @@ export function Sidebar() {
   return (
     <aside className="sidebar" aria-label="Job settings">
       <ModelSource />
+      <PreprocessSection />
       <DatasetSettings />
     </aside>
   );
