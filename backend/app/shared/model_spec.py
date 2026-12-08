@@ -111,6 +111,7 @@ class ModelSpec(BaseModel):
     classes: list[str] | Literal["open"]
     input: InputSpec | None = None
     output: OutputSpec | None = None
+    variant: str | None = Field(default=None, description="Model size of formats that need it (RF-DETR).")
     defaults: DefaultsSpec = Field(default_factory=DefaultsSpec)
     notes: str = ""
 
