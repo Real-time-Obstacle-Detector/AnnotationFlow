@@ -29,6 +29,17 @@ export type AugmentOpOut = S["AugmentOpOut"];
 export type AugmentPreviewOut = S["AugmentPreviewOut"];
 export type AugmentPlanOut = S["AugmentPlanOut"];
 
+export type ModelOut = S["ModelOut"];
+export type ModelList = S["ModelList"];
+export type InspectOut = S["InspectOut"];
+export type RegisterOut = S["RegisterOut"];
+export type AdapterSummary = S["AdapterSummary"];
+export type FsListing = S["FsListing"];
+export type RuntimeOut = S["RuntimeOut"];
+export type RuntimeList = S["RuntimeList"];
+export type InstallAccepted = S["InstallAccepted"];
+export type DetectPreviewOut = S["DetectOneOut"];
+
 export type Page<T> = { items: T[]; page: number; page_size: number; total: number; total_pages: number };
 
 export type ExportFormat = "yolo" | "coco" | "voc";
@@ -76,7 +87,17 @@ export interface SplitRatios {
   seed: number;
 }
 
+/** Which model annotates the images. The custom fields are ignored while Roboflow is selected. */
+export interface DetectorChoice {
+  source: "roboflow" | "custom";
+  modelId: string | null;
+  iou: number;
+  /** Empty keeps every class of the model. */
+  classes: string[];
+}
+
 export interface JobSettings {
+  detector: DetectorChoice;
   importId: string | null;
   name: string;
   roboflow: { apiKey: string; workspace: string; workflowId: string };

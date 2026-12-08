@@ -1,4 +1,4 @@
-/** Left sidebar: model source (Roboflow) and dataset settings (split, seed, formats). */
+/** Left sidebar: model source (Roboflow or your own model) and dataset settings (split, seed, formats). */
 import { CircleCheck, Cpu, KeyRound, Plug, TriangleAlert, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -7,6 +7,7 @@ import type { ExportFormat } from "../../api/types";
 import { Badge, Button, Field, Slider, Switch } from "../../components/ui";
 import { splitSum } from "../../lib/jobRequest";
 import { RoboflowLogo, WalksentryMark } from "../../assets/logos";
+import { CustomSource } from "../custom-models/CustomSource";
 import { PreprocessSection } from "../preprocess/PreprocessSection";
 import { useWorkspace } from "./workspace";
 
@@ -30,7 +31,8 @@ function ModelSource() {
   const { settings, update } = useWorkspace();
   const config = useRoboflowConfig();
   const test = useRoboflowTest();
-  const { roboflow } = settings;
+  const { roboflow, detector } = settings;
+  const select = (source: "roboflow" | "custom") => update({ detector: { ...detector, source } });
 
   useEffect(() => {
     if (config.data && !settings.roboflow.workspace && !settings.roboflow.workflowId) {
@@ -48,24 +50,28 @@ function ModelSource() {
       <h2 id="model-source-h" className="side-title">
         Model source
       </h2>
-      <ul className="source-list">
-        <li className="source source-active" aria-current="true">
+      <div className="source-list" role="radiogroup" aria-label="Model source">
+        <label className={`source ${detector.source === "roboflow" ? "source-active" : ""}`}>
+          <input type="radio" name="model-source" checked={detector.source === "roboflow"} onChange={() => select("roboflow")} />
           <RoboflowLogo height={18} />
           <span className="source-name">Roboflow online</span>
-          <Badge tone="accent">Selected</Badge>
-        </li>
-        <li className="source source-disabled">
+        </label>
+        <label className={`source ${detector.source === "custom" ? "source-active" : ""}`}>
+          <input type="radio" name="model-source" checked={detector.source === "custom"} onChange={() => select("custom")} />
+          <Cpu size={18} aria-hidden />
+          <span className="source-name">Your own model</span>
+        </label>
+        <div className="source source-disabled">
           <WalksentryMark height={18} />
           <span className="source-name">Walksentry and open models</span>
           <Badge>Later</Badge>
-        </li>
-        <li className="source source-disabled">
-          <Cpu size={18} aria-hidden />
-          <span className="source-name">Your own model</span>
-          <Badge>Later</Badge>
-        </li>
-      </ul>
+        </div>
+      </div>
+      <p className="muted small source-note">
+        {detector.source === "roboflow" ? "Your images are uploaded to Roboflow for annotation." : "Your images stay on this computer."}
+      </p>
 
+      {detector.source === "custom" ? <CustomSource /> : (
       <div className="stack">
         <Field label="API key" hint={config.data?.api_key_set ? "A key is set in .env; leave empty to use it." : "Used for this run only."}>
           {(props) => (
@@ -120,6 +126,7 @@ function ModelSource() {
           )}
         </div>
       </div>
+      )}
     </section>
   );
 }

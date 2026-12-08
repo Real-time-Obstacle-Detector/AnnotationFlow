@@ -41,11 +41,30 @@ export function preprocessStages(settings: JobSettings): StageSpec[] {
   return stages;
 }
 
+/** The detect stage config of the chosen model source. */
+function detectConfig(settings: JobSettings): Record<string, unknown> {
+  const { detector, roboflow, confidence } = settings;
+  if (detector.source === "custom") {
+    return {
+      model_ref: `custom:${detector.modelId ?? ""}`,
+      conf: confidence,
+      iou: detector.iou,
+      ...(detector.classes.length ? { classes: detector.classes } : {}),
+    };
+  }
+  const overrides: Record<string, string> = {};
+  if (roboflow.workspace) overrides.workspace_name = roboflow.workspace;
+  if (roboflow.workflowId) overrides.workflow_id = roboflow.workflowId;
+  return { model_ref: "roboflow:default", conf: confidence, ...(Object.keys(overrides).length ? { roboflow: overrides } : {}) };
+}
+
+/** Whether a model is chosen (Roboflow always is; your own model needs a pick). */
+export function detectorChosen(settings: JobSettings): boolean {
+  return settings.detector.source === "roboflow" || !!settings.detector.modelId;
+}
+
 export function buildJobRequest(settings: JobSettings): JobRequest {
   const { roboflow, split } = settings;
-  const detectRoboflow: Record<string, string> = {};
-  if (roboflow.workspace) detectRoboflow.workspace_name = roboflow.workspace;
-  if (roboflow.workflowId) detectRoboflow.workflow_id = roboflow.workflowId;
   const request: JobRequest = {
     version: 1,
     name: settings.name || null,
@@ -53,19 +72,12 @@ export function buildJobRequest(settings: JobSettings): JobRequest {
     stages: [
       { name: "validate", config: {} },
       ...preprocessStages(settings),
-      {
-        name: "detect",
-        config: {
-          model_ref: "roboflow:default",
-          conf: settings.confidence,
-          ...(Object.keys(detectRoboflow).length ? { roboflow: detectRoboflow } : {}),
-        },
-      },
+      { name: "detect", config: detectConfig(settings) },
       { name: "split", config: { train: split.train, val: split.val, test: split.test, seed: split.seed } },
       { name: "export", config: { formats: settings.formats, visualize: settings.visualize, zip: settings.zip } },
     ],
   };
-  if (roboflow.apiKey) request.roboflow = { api_key: roboflow.apiKey };
+  if (roboflow.apiKey && settings.detector.source === "roboflow") request.roboflow = { api_key: roboflow.apiKey };
   return request;
 }
 

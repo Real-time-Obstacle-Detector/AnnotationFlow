@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { usePlan } from "../../api/hooks";
 import { Card, EmptyState } from "../../components/ui";
 import { formatSeconds } from "../../lib/format";
-import { buildJobRequest, splitSum } from "../../lib/jobRequest";
+import { buildJobRequest, detectorChosen, splitSum } from "../../lib/jobRequest";
 import { useWorkspace } from "../shell/workspace";
 
 export function PlanSummary() {
@@ -15,11 +15,13 @@ export function PlanSummary() {
   const request = JSON.stringify(buildJobRequest({ ...settings, roboflow: { ...settings.roboflow, apiKey: "" } }));
   const ratiosOk = splitSum(settings) === 1;
 
+  const chosen = detectorChosen(settings);
+
   useEffect(() => {
-    if (!settings.importId || !ratiosOk) return;
+    if (!settings.importId || !ratiosOk || !chosen) return;
     const timer = setTimeout(() => mutate(JSON.parse(request)), 250);
     return () => clearTimeout(timer);
-  }, [settings.importId, request, ratiosOk, mutate]);
+  }, [settings.importId, request, ratiosOk, chosen, mutate]);
 
   if (!settings.importId) {
     return (
@@ -36,6 +38,7 @@ export function PlanSummary() {
           The split ratios must add up to 100%.
         </p>
       )}
+      {!chosen && <p className="warn">Pick one of your models in the sidebar to plan the run.</p>}
       {plan.error && (
         <p className="field-error" role="alert">
           {plan.error.message}

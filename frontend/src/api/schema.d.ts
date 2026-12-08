@@ -1012,6 +1012,394 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runtimes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List runtime envs
+         * @description The four runtime envs (`rt-onnx`, `rt-torch`, `rt-tf`, `rt-transformers`) with their state: `missing`, `installing`, `ready` or `broken`.
+         */
+        get: operations["list_runtimes_api_v1_runtimes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runtimes/hosts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List loaded model hosts
+         * @description Running runtime host processes (one per loaded model), across the API and the workers.
+         */
+        get: operations["list_hosts_api_v1_runtimes_hosts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runtimes/hosts/{host_id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unload a model host
+         * @description Stops the host process and frees its memory.
+         */
+        post: operations["stop_host_api_v1_runtimes_hosts__host_id__stop_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runtimes/installs/{install_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stream the progress of a runtime install (SSE)
+         * @description Events: `job_status` (`running`, `completed`, `failed`), `stage_started`, `progress`, `log`, `end`. Send `Last-Event-ID` to resume.
+         */
+        get: operations["install_events_api_v1_runtimes_installs__install_id__events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runtimes/{name}/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Install a runtime env
+         * @description Creates the env with `uv` in the background. Calling this endpoint is the user's confirmation; the UI shows the estimated size first. Follow `events_url`.
+         */
+        post: operations["install_runtime_api_v1_runtimes__name__install_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runtimes/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a runtime env
+         * @description Deletes the env folder.
+         */
+        delete: operations["remove_runtime_api_v1_runtimes__name__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/fs/list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a folder for the model picker
+         * @description Read-only listing limited to the user's home, mounted volumes and the app home.
+         */
+        get: operations["list_folder_api_v1_fs_list_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/inspect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Detect a model's format and suggest a spec
+         * @description Nothing from the file is executed unless `deep` is true, which means the user agreed to load it.
+         */
+        post: operations["inspect_model_api_v1_models_custom_inspect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload a model file from the browser
+         * @description Browsers cannot pass real paths, so a dropped file is staged in the app home and then registered in copy mode.
+         */
+        post: operations["upload_model_api_v1_models_custom_upload_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/spec/parse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Validate an uploaded model.yaml
+         * @description Errors list the yaml line of each problem.
+         */
+        post: operations["parse_spec_api_v1_models_custom_spec_parse_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register your own model
+         * @description Copies or links the files and pins their sha256. Adapters and pickled checkpoints need an explicit opt-in. Copies over 200 MB answer 202 and finish in the background (state `copying`).
+         */
+        post: operations["register_model_api_v1_models_custom_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/{model_id}/spec": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a model's spec
+         * @description Return the spec.
+         */
+        get: operations["read_spec_api_v1_models_custom__model_id__spec_get"];
+        /**
+         * Replace a model's spec
+         * @description Name, classes, input, output and defaults can change; the files and the format cannot.
+         */
+        put: operations["replace_spec_api_v1_models_custom__model_id__spec_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/{model_id}/model.yaml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export a model's spec as model.yaml
+         * @description Download the yaml.
+         */
+        get: operations["export_spec_api_v1_models_custom__model_id__model_yaml_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/custom/{model_id}/adapter": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Show the adapter code of a model
+         * @description Hash and first 40 lines, for re-confirming a changed adapter.
+         */
+        get: operations["read_adapter_api_v1_models_custom__model_id__adapter_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/installed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List your registered models
+         * @description List models.
+         */
+        get: operations["list_installed_api_v1_models_installed_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one model
+         * @description Return one model.
+         */
+        get: operations["read_model_api_v1_models__model_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove a model
+         * @description Deletes the copy made by the app. Linked original files are never touched.
+         */
+        delete: operations["delete_model_api_v1_models__model_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Re-hash a model's files
+         * @description With `accept_changes` the new hashes are pinned, after the same opt-ins as registration.
+         */
+        post: operations["verify_model_api_v1_models__model_id__verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/detect/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run a model source on one image
+         * @description Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.
+         */
+        post: operations["detect_preview_api_v1_detect_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/{model_id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Try a registered model on one image
+         * @description Send JSON with an import image, or multipart with a `file` and optional `params` (JSON text).
+         */
+        post: operations["test_model_api_v1_models__model_id__test_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -1116,6 +1504,32 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AdapterSummary
+         * @description What the trust dialog shows about an `adapter.py`.
+         */
+        AdapterSummary: {
+            /** Path */
+            path: string;
+            /** Sha256 */
+            sha256: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** First Lines */
+            first_lines: string[];
+            /** Total Lines */
+            total_lines: number;
+        };
+        /**
+         * AdapterTrust
+         * @description The user's confirmation of an adapter: its hash and the ticked box.
+         */
+        AdapterTrust: {
+            /** Sha256 */
+            sha256: string;
+            /** Confirmed */
+            confirmed: boolean;
+        };
         /**
          * AlgoPreviewIn
          * @description Body of `POST /preprocess/compress/algorithms/{algo}/preview`.
@@ -1342,6 +1756,11 @@ export interface components {
             /** Config */
             config?: string | null;
         };
+        /** Body_parse_spec_api_v1_models_custom_spec_parse_post */
+        Body_parse_spec_api_v1_models_custom_spec_parse_post: {
+            /** File */
+            file: string;
+        };
         /** Body_upload_files_api_v1_imports_upload_post */
         Body_upload_files_api_v1_imports_upload_post: {
             /** Files */
@@ -1350,6 +1769,11 @@ export interface components {
             import_id?: string | null;
             /** Name */
             name?: string | null;
+        };
+        /** Body_upload_model_api_v1_models_custom_upload_post */
+        Body_upload_model_api_v1_models_custom_upload_post: {
+            /** File */
+            file: string;
         };
         /**
          * BoxOut
@@ -1491,6 +1915,22 @@ export interface components {
             steps?: components["schemas"]["StepBytes"][];
         };
         /**
+         * Confidence
+         * @description How sure the detection is.
+         */
+        Confidence: {
+            /**
+             * Format
+             * @enum {string}
+             */
+            format: "certain" | "likely";
+            /**
+             * Layout
+             * @enum {string}
+             */
+            layout: "certain" | "likely" | "unknown";
+        };
+        /**
          * DetectIn
          * @description Body of `POST /preprocess/privacy/detect`.
          */
@@ -1500,6 +1940,47 @@ export interface components {
             targets?: ("face" | "plate")[];
             face?: components["schemas"]["FaceParams"];
             plate?: components["schemas"]["PlateParams"];
+        };
+        /**
+         * DetectOneOut
+         * @description Detections of one image with an overlay picture.
+         */
+        DetectOneOut: {
+            /** Detections */
+            detections: components["schemas"]["DetectionOut"][];
+            image: components["schemas"]["ImageSize"];
+            /** Overlay Url */
+            overlay_url: string;
+            timing_ms: components["schemas"]["Timing"];
+            /** Device */
+            device: string;
+        };
+        /**
+         * DetectOneParams
+         * @description Detection parameters of a test run.
+         */
+        DetectOneParams: {
+            /** Conf */
+            conf?: number | null;
+            /** Iou */
+            iou?: number | null;
+            /** Classes */
+            classes?: string[] | null;
+            /**
+             * Device
+             * @default auto
+             */
+            device: string;
+        };
+        /**
+         * DetectOneRequest
+         * @description Body of `POST /detect/preview`.
+         */
+        DetectOneRequest: {
+            /** Model Ref */
+            model_ref: string;
+            image: components["schemas"]["ImageRef"];
+            params?: components["schemas"]["DetectOneParams"];
         };
         /**
          * DetectOut
@@ -1512,6 +1993,20 @@ export interface components {
             plates: components["schemas"]["BoxOut"][];
             /** Ms */
             ms: number;
+        };
+        /**
+         * DetectionOut
+         * @description One detection in pixels of the tested image; `box` is `[x1, y1, x2, y2]`.
+         */
+        DetectionOut: {
+            /** Class Name */
+            class_name: string;
+            /** Class Id */
+            class_id: number;
+            /** Score */
+            score: number;
+            /** Box */
+            box: number[];
         };
         /**
          * DownloadIn
@@ -1685,6 +2180,22 @@ export interface components {
             tile: boolean;
         };
         /**
+         * Facts
+         * @description What could be read from the file.
+         */
+        Facts: {
+            /** Inputs */
+            inputs?: components["schemas"]["TensorFact"][];
+            /** Outputs */
+            outputs?: components["schemas"]["TensorFact"][];
+            /** Metadata */
+            metadata?: {
+                [key: string]: string;
+            };
+            /** Classes */
+            classes?: string[];
+        };
+        /**
          * FolderIn
          * @description Body of `POST /imports/folder`.
          */
@@ -1706,6 +2217,35 @@ export interface components {
             extensions?: string[] | null;
             /** Name */
             name?: string | null;
+        };
+        /**
+         * FsEntry
+         * @description One entry of a folder listing.
+         */
+        FsEntry: {
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "file" | "dir";
+            /** Size */
+            size?: number | null;
+            /** Looks Like */
+            looks_like?: string | null;
+        };
+        /**
+         * FsListing
+         * @description Response of `GET /fs/list`.
+         */
+        FsListing: {
+            /** Path */
+            path: string;
+            /** Parent */
+            parent: string | null;
+            /** Entries */
+            entries: components["schemas"]["FsEntry"][];
         };
         /**
          * GdriveIn
@@ -1759,6 +2299,34 @@ export interface components {
             worker: "alive" | "down";
         };
         /**
+         * HostList
+         * @description Response of `GET /runtimes/hosts`.
+         */
+        HostList: {
+            /** Items */
+            items: components["schemas"]["HostOut"][];
+        };
+        /**
+         * HostOut
+         * @description One running model host.
+         */
+        HostOut: {
+            /** Host Id */
+            host_id: string;
+            /** Runtime */
+            runtime: string;
+            /** Model Id */
+            model_id: string;
+            /** Pid */
+            pid: number;
+            /** Device */
+            device?: string | null;
+            /** Rss Mb */
+            rss_mb?: number | null;
+            /** Idle S */
+            idle_s?: number | null;
+        };
+        /**
          * ImageRef
          * @description One file of an import, as used by every preview body.
          */
@@ -1767,6 +2335,16 @@ export interface components {
             import_id: string;
             /** File Id */
             file_id: string;
+        };
+        /**
+         * ImageSize
+         * @description Size of the tested image.
+         */
+        ImageSize: {
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
         };
         /**
          * ImportAccepted
@@ -1879,6 +2457,93 @@ export interface components {
              * @default 0
              */
             groups: number;
+        };
+        /**
+         * InspectOut
+         * @description Response of `POST /models/custom/inspect`.
+         */
+        InspectOut: {
+            /** Format */
+            format: string;
+            /** Runtime */
+            runtime: string;
+            /**
+             * Runtime Status
+             * @enum {string}
+             */
+            runtime_status: "missing" | "installing" | "ready" | "broken";
+            facts: components["schemas"]["Facts"];
+            /** Suggested Spec */
+            suggested_spec: {
+                [key: string]: unknown;
+            };
+            confidence: components["schemas"]["Confidence"];
+            /**
+             * Layout Reason
+             * @default
+             */
+            layout_reason: string;
+            /** Warnings */
+            warnings?: string[];
+            adapter?: components["schemas"]["AdapterSummary"] | null;
+            /**
+             * Can Probe
+             * @description Class names can be read if the user agrees (`deep`).
+             * @default false
+             */
+            can_probe: boolean;
+            /**
+             * Needs Code Trust
+             * @description Registering needs `trust_code`.
+             * @default false
+             */
+            needs_code_trust: boolean;
+        };
+        /**
+         * InspectRequest
+         * @description Body of `POST /models/custom/inspect`.
+         */
+        InspectRequest: {
+            /** Path */
+            path: string;
+            /**
+             * Framework Hint
+             * @description Framework tile the user picked, or null to detect.
+             */
+            framework_hint?: string | null;
+            /**
+             * Adapter Path
+             * @description `adapter.py` of a PyTorch (custom code) model.
+             */
+            adapter_path?: string | null;
+            /**
+             * Deep
+             * @description The user agreed to load pickled checkpoints in the runtime to read class names.
+             * @default false
+             */
+            deep: boolean;
+        };
+        /**
+         * InstallAccepted
+         * @description Response of `POST /runtimes/{name}/install`.
+         */
+        InstallAccepted: {
+            /** Job Id */
+            job_id: string;
+            /** Events Url */
+            events_url: string;
+        };
+        /**
+         * InstallRequest
+         * @description Body of `POST /runtimes/{name}/install`: the user's confirmation, plus the accelerator to install for.
+         */
+        InstallRequest: {
+            /**
+             * Accelerator
+             * @default auto
+             * @enum {string}
+             */
+            accelerator: "auto" | "cpu" | "cuda";
         };
         /**
          * JobCreated
@@ -2004,6 +2669,71 @@ export interface components {
             data?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /**
+         * ModelList
+         * @description Response of `GET /models/installed`.
+         */
+        ModelList: {
+            /** Items */
+            items: components["schemas"]["ModelOut"][];
+        };
+        /**
+         * ModelOut
+         * @description One registered model, as listed under "My models".
+         */
+        ModelOut: {
+            /** Id */
+            id: string;
+            /** Origin */
+            origin: string;
+            /** Name */
+            name: string;
+            /** Format */
+            format: string | null;
+            /** Runtime */
+            runtime: string | null;
+            /** Runtime Status */
+            runtime_status?: ("missing" | "installing" | "ready" | "broken") | null;
+            /** Classes */
+            classes: string[];
+            /** Storage */
+            storage: ("copy" | "link") | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "ready" | "broken" | "missing" | "copying";
+            /** State Reason */
+            state_reason?: string | null;
+            /** Path */
+            path: string | null;
+            /** Size Bytes */
+            size_bytes: number | null;
+            /**
+             * Has Adapter
+             * @default false
+             */
+            has_adapter: boolean;
+            /**
+             * Notes
+             * @default
+             */
+            notes: string;
+            /** Added At */
+            added_at: string;
+            /** Last Used At */
+            last_used_at?: string | null;
+        };
+        /**
+         * ModelUploadOut
+         * @description Where an uploaded model file was staged.
+         */
+        ModelUploadOut: {
+            /** Path */
+            path: string;
+            /** Size Bytes */
+            size_bytes: number;
         };
         /**
          * OpPreviewIn
@@ -2327,6 +3057,49 @@ export interface components {
             status: string;
         };
         /**
+         * RegisterOut
+         * @description Response of `POST /models/custom`.
+         */
+        RegisterOut: {
+            /** Model Id */
+            model_id: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "ready" | "broken" | "missing" | "copying";
+        };
+        /**
+         * RegisterRequest
+         * @description Body of `POST /models/custom`.
+         */
+        RegisterRequest: {
+            /** Path */
+            path: string;
+            /**
+             * Link Mode
+             * @default copy
+             * @enum {string}
+             */
+            link_mode: "copy" | "link";
+            /**
+             * Spec
+             * @description A `ModelSpec` (model.yaml v1) as JSON.
+             */
+            spec: {
+                [key: string]: unknown;
+            };
+            /** Adapter Path */
+            adapter_path?: string | null;
+            adapter_trust?: components["schemas"]["AdapterTrust"] | null;
+            /**
+             * Trust Code
+             * @description The user trusts a file whose loading can run code.
+             * @default false
+             */
+            trust_code: boolean;
+        };
+        /**
          * RetryRequest
          * @description Optional body of `POST /jobs/{id}/retry` to supply a run-time key again.
          */
@@ -2386,6 +3159,49 @@ export interface components {
             classes_seen: string[];
         };
         /**
+         * RuntimeList
+         * @description Response of `GET /runtimes`.
+         */
+        RuntimeList: {
+            /** Items */
+            items: components["schemas"]["RuntimeOut"][];
+        };
+        /**
+         * RuntimeOut
+         * @description One runtime env and its state.
+         */
+        RuntimeOut: {
+            /** Name */
+            name: string;
+            /** Title */
+            title: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "missing" | "installing" | "ready" | "broken";
+            /** Formats */
+            formats: string[];
+            /** Python */
+            python?: string | null;
+            /** Size Bytes */
+            size_bytes?: number | null;
+            /** Packages */
+            packages?: {
+                [key: string]: string;
+            } | null;
+            /** Devices */
+            devices?: string[] | null;
+            /** Install Size Estimate Mb */
+            install_size_estimate_mb?: number | null;
+            /** Accelerator */
+            accelerator?: string | null;
+            /** Error */
+            error?: string | null;
+            /** Install Id */
+            install_id?: string | null;
+        };
+        /**
          * RuntimeStatus
          * @description Install state of one runtime env as reported by `/system/info`.
          */
@@ -2440,6 +3256,26 @@ export interface components {
         SourceRef: {
             /** Import Id */
             import_id?: string | null;
+        };
+        /**
+         * SpecBody
+         * @description A `ModelSpec` as JSON, read or replaced.
+         */
+        SpecBody: {
+            /** Spec */
+            spec: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * SpecParseOut
+         * @description Response of `POST /models/custom/spec/parse`.
+         */
+        SpecParseOut: {
+            /** Spec */
+            spec: {
+                [key: string]: unknown;
+            };
         };
         /**
          * SplitOut
@@ -2658,6 +3494,30 @@ export interface components {
             note: string;
         };
         /**
+         * TensorFact
+         * @description One input or output tensor of a model file.
+         */
+        TensorFact: {
+            /** Name */
+            name: string;
+            /** Shape */
+            shape?: (number | string | null)[];
+            /** Dtype */
+            dtype?: string | null;
+            /** Quantization */
+            quantization?: number[] | null;
+        };
+        /**
+         * Timing
+         * @description Milliseconds spent loading the model (0 when it was already loaded) and predicting.
+         */
+        Timing: {
+            /** Load */
+            load: number;
+            /** Predict */
+            predict: number;
+        };
+        /**
          * TotalsOut
          * @description Overall counts.
          */
@@ -2702,6 +3562,24 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * VerifyRequest
+         * @description Body of `POST /models/{id}/verify`.
+         */
+        VerifyRequest: {
+            /**
+             * Accept Changes
+             * @description Re-pin the hashes of files that changed on disk.
+             * @default false
+             */
+            accept_changes: boolean;
+            adapter_trust?: components["schemas"]["AdapterTrust"] | null;
+            /**
+             * Trust Code
+             * @default false
+             */
+            trust_code: boolean;
         };
         /**
          * VideoInfoOut
@@ -5242,6 +6120,954 @@ export interface operations {
             };
             /** @description bad_gateway */
             502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_runtimes_api_v1_runtimes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RuntimeList"];
+                };
+            };
+        };
+    };
+    list_hosts_api_v1_runtimes_hosts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostList"];
+                };
+            };
+        };
+    };
+    stop_host_api_v1_runtimes_hosts__host_id__stop_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                host_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    install_events_api_v1_runtimes_installs__install_id__events_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "last-event-id"?: string | null;
+            };
+            path: {
+                install_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    install_runtime_api_v1_runtimes__name__install_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["InstallRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallAccepted"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description internal_error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            507: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    remove_runtime_api_v1_runtimes__name__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_folder_api_v1_fs_list_get: {
+        parameters: {
+            query?: {
+                path?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FsListing"];
+                };
+            };
+            /** @description forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    inspect_model_api_v1_models_custom_inspect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InspectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InspectOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    upload_model_api_v1_models_custom_upload_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_upload_model_api_v1_models_custom_upload_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelUploadOut"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    parse_spec_api_v1_models_custom_spec_parse_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_parse_spec_api_v1_models_custom_spec_parse_post"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecParseOut"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    register_model_api_v1_models_custom_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegisterRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegisterOut"];
+                };
+            };
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegisterOut"];
+                };
+            };
+            /** @description bad_request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            415: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_spec_api_v1_models_custom__model_id__spec_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecBody"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    replace_spec_api_v1_models_custom__model_id__spec_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpecBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpecBody"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    export_spec_api_v1_models_custom__model_id__model_yaml_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/yaml": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_adapter_api_v1_models_custom__model_id__adapter_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdapterSummary"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_installed_api_v1_models_installed_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelList"];
+                };
+            };
+        };
+    };
+    read_model_api_v1_models__model_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_model_api_v1_models__model_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    verify_model_api_v1_models__model_id__verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["VerifyRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelOut"];
+                };
+            };
+            /** @description bad_request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    detect_preview_api_v1_detect_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DetectOneRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetectOneOut"];
+                };
+            };
+            /** @description bad_request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description internal_error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    test_model_api_v1_models__model_id__test_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Import Id */
+                    import_id: string;
+                    /** File Id */
+                    file_id: string;
+                    params?: components["schemas"]["DetectOneParams"];
+                };
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                    params?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetectOneOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description internal_error */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };

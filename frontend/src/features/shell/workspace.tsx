@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import type { JobSettings, PreprocessSettings } from "../../api/types";
 
-export type MainTab = "import" | "run" | "results";
+export type MainTab = "import" | "run" | "results" | "models";
 
 interface Workspace {
   settings: JobSettings;
@@ -33,6 +33,7 @@ export const DEFAULT_PREPROCESS: PreprocessSettings = {
 };
 
 export const DEFAULT_SETTINGS: JobSettings = {
+  detector: { source: "roboflow", modelId: null, iou: 0.7, classes: [] },
   importId: null,
   name: "",
   roboflow: { apiKey: "", workspace: "", workflowId: "" },
@@ -53,6 +54,7 @@ function load(): { settings: JobSettings; jobId: string | null } {
         settings: {
           ...DEFAULT_SETTINGS,
           ...saved.settings,
+          detector: { ...DEFAULT_SETTINGS.detector, ...saved.settings?.detector },
           // The API key is never stored.
           roboflow: { ...DEFAULT_SETTINGS.roboflow, ...saved.settings?.roboflow, apiKey: "" },
           preprocess: {

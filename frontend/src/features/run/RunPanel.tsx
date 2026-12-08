@@ -9,7 +9,7 @@ import { isJobTerminal, PRE_STAGES, STAGES } from "../../api/types";
 import { Badge, Button, Card, EmptyState, Progress, Stepper } from "../../components/ui";
 import type { Step } from "../../components/ui";
 import { formatSeconds, titleCase } from "../../lib/format";
-import { buildJobRequest, preprocessStages, splitSum } from "../../lib/jobRequest";
+import { buildJobRequest, detectorChosen, preprocessStages, splitSum } from "../../lib/jobRequest";
 import { useJobLive } from "../job/useJobLive";
 import type { JobLive } from "../job/jobState";
 import { useWorkspace } from "../shell/workspace";
@@ -50,7 +50,7 @@ export function RunPanel() {
   const running = status === "queued" || status === "running";
   const finished = isJobTerminal(status ?? undefined);
   const ratiosOk = splitSum(settings) === 1;
-  const canStart = !!settings.importId && ratiosOk && !running;
+  const canStart = !!settings.importId && ratiosOk && detectorChosen(settings) && !running;
   const current = live.stage ? live.stages[live.stage] : undefined;
 
   const start = () =>

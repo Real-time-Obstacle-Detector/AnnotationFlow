@@ -3204,6 +3204,1270 @@
     }
    }
   },
+  "/api/v1/runtimes": {
+   "get": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "List runtime envs",
+    "description": "The four runtime envs (`rt-onnx`, `rt-torch`, `rt-tf`, `rt-transformers`) with their state: `missing`, `installing`, `ready` or `broken`.",
+    "operationId": "list_runtimes_api_v1_runtimes_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RuntimeList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runtimes/hosts": {
+   "get": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "List loaded model hosts",
+    "description": "Running runtime host processes (one per loaded model), across the API and the workers.",
+    "operationId": "list_hosts_api_v1_runtimes_hosts_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HostList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runtimes/hosts/{host_id}/stop": {
+   "post": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "Unload a model host",
+    "description": "Stops the host process and frees its memory.",
+    "operationId": "stop_host_api_v1_runtimes_hosts__host_id__stop_post",
+    "parameters": [
+     {
+      "name": "host_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Host Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runtimes/installs/{install_id}/events": {
+   "get": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "Stream the progress of a runtime install (SSE)",
+    "description": "Events: `job_status` (`running`, `completed`, `failed`), `stage_started`, `progress`, `log`, `end`. Send `Last-Event-ID` to resume.",
+    "operationId": "install_events_api_v1_runtimes_installs__install_id__events_get",
+    "parameters": [
+     {
+      "name": "install_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Install Id"
+      }
+     },
+     {
+      "name": "last-event-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Last-Event-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/event-stream": {
+        "itemSchema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "string"
+          },
+          "event": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "retry": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runtimes/{name}/install": {
+   "post": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "Install a runtime env",
+    "description": "Creates the env with `uv` in the background. Calling this endpoint is the user's confirmation; the UI shows the estimated size first. Follow `events_url`.",
+    "operationId": "install_runtime_api_v1_runtimes__name__install_post",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/InstallRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InstallAccepted"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "internal_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "507": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/runtimes/{name}": {
+   "delete": {
+    "tags": [
+     "runtimes"
+    ],
+    "summary": "Remove a runtime env",
+    "description": "Deletes the env folder.",
+    "operationId": "remove_runtime_api_v1_runtimes__name__delete",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/fs/list": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "List a folder for the model picker",
+    "description": "Read-only listing limited to the user's home, mounted volumes and the app home.",
+    "operationId": "list_folder_api_v1_fs_list_get",
+    "parameters": [
+     {
+      "name": "path",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Path"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FsListing"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/inspect": {
+   "post": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Detect a model's format and suggest a spec",
+    "description": "Nothing from the file is executed unless `deep` is true, which means the user agreed to load it.",
+    "operationId": "inspect_model_api_v1_models_custom_inspect_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InspectRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InspectOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/upload": {
+   "post": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Upload a model file from the browser",
+    "description": "Browsers cannot pass real paths, so a dropped file is staged in the app home and then registered in copy mode.",
+    "operationId": "upload_model_api_v1_models_custom_upload_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_model_api_v1_models_custom_upload_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelUploadOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/spec/parse": {
+   "post": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Validate an uploaded model.yaml",
+    "description": "Errors list the yaml line of each problem.",
+    "operationId": "parse_spec_api_v1_models_custom_spec_parse_post",
+    "requestBody": {
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_parse_spec_api_v1_models_custom_spec_parse_post"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SpecParseOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom": {
+   "post": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Register your own model",
+    "description": "Copies or links the files and pins their sha256. Adapters and pickled checkpoints need an explicit opt-in. Copies over 200 MB answer 202 and finish in the background (state `copying`).",
+    "operationId": "register_model_api_v1_models_custom_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegisterOut"
+        }
+       }
+      }
+     },
+     "202": {
+      "description": "Accepted",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RegisterOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "415": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/{model_id}/spec": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Read a model's spec",
+    "description": "Return the spec.",
+    "operationId": "read_spec_api_v1_models_custom__model_id__spec_get",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SpecBody"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Replace a model's spec",
+    "description": "Name, classes, input, output and defaults can change; the files and the format cannot.",
+    "operationId": "replace_spec_api_v1_models_custom__model_id__spec_put",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SpecBody"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SpecBody"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/{model_id}/model.yaml": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Export a model's spec as model.yaml",
+    "description": "Download the yaml.",
+    "operationId": "export_spec_api_v1_models_custom__model_id__model_yaml_get",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/yaml": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/custom/{model_id}/adapter": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Show the adapter code of a model",
+    "description": "Hash and first 40 lines, for re-confirming a changed adapter.",
+    "operationId": "read_adapter_api_v1_models_custom__model_id__adapter_get",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdapterSummary"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/installed": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "List your registered models",
+    "description": "List models.",
+    "operationId": "list_installed_api_v1_models_installed_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelList"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/{model_id}": {
+   "get": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Read one model",
+    "description": "Return one model.",
+    "operationId": "read_model_api_v1_models__model_id__get",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Remove a model",
+    "description": "Deletes the copy made by the app. Linked original files are never touched.",
+    "operationId": "delete_model_api_v1_models__model_id__delete",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/{model_id}/verify": {
+   "post": {
+    "tags": [
+     "models"
+    ],
+    "summary": "Re-hash a model's files",
+    "description": "With `accept_changes` the new hashes are pinned, after the same opt-ins as registration.",
+    "operationId": "verify_model_api_v1_models__model_id__verify_post",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/VerifyRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/detect/preview": {
+   "post": {
+    "tags": [
+     "detect"
+    ],
+    "summary": "Run a model source on one image",
+    "description": "Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.",
+    "operationId": "detect_preview_api_v1_detect_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DetectOneRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DetectOneOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "internal_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/{model_id}/test": {
+   "post": {
+    "tags": [
+     "detect"
+    ],
+    "summary": "Try a registered model on one image",
+    "description": "Send JSON with an import image, or multipart with a `file` and optional `params` (JSON text).",
+    "operationId": "test_model_api_v1_models__model_id__test_post",
+    "parameters": [
+     {
+      "name": "model_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Model Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DetectOneOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "internal_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "JSON body of `POST /models/{id}/test`.",
+        "properties": {
+         "import_id": {
+          "title": "Import Id",
+          "type": "string"
+         },
+         "file_id": {
+          "title": "File Id",
+          "type": "string"
+         },
+         "params": {
+          "$ref": "#/components/schemas/DetectOneParams"
+         }
+        },
+        "required": [
+         "import_id",
+         "file_id"
+        ],
+        "title": "ModelTestRequest",
+        "type": "object"
+       }
+      },
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "file"
+        ],
+        "properties": {
+         "file": {
+          "type": "string",
+          "format": "binary"
+         },
+         "params": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/health": {
    "get": {
     "tags": [
@@ -3408,6 +4672,62 @@
  },
  "components": {
   "schemas": {
+   "AdapterSummary": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "first_lines": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "First Lines"
+     },
+     "total_lines": {
+      "type": "integer",
+      "title": "Total Lines"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "sha256",
+     "size_bytes",
+     "first_lines",
+     "total_lines"
+    ],
+    "title": "AdapterSummary",
+    "description": "What the trust dialog shows about an `adapter.py`."
+   },
+   "AdapterTrust": {
+    "properties": {
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     },
+     "confirmed": {
+      "type": "boolean",
+      "title": "Confirmed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "sha256",
+     "confirmed"
+    ],
+    "title": "AdapterTrust",
+    "description": "The user's confirmation of an adapter: its hash and the ticked box."
+   },
    "AlgoPreviewIn": {
     "properties": {
      "image": {
@@ -3901,6 +5221,20 @@
     ],
     "title": "Body_legacy_create_job_jobs_post"
    },
+   "Body_parse_spec_api_v1_models_custom_spec_parse_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_parse_spec_api_v1_models_custom_spec_parse_post"
+   },
    "Body_upload_files_api_v1_imports_upload_post": {
     "properties": {
      "files": {
@@ -3939,6 +5273,20 @@
      "files"
     ],
     "title": "Body_upload_files_api_v1_imports_upload_post"
+   },
+   "Body_upload_model_api_v1_models_custom_upload_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_model_api_v1_models_custom_upload_post"
    },
    "BoxOut": {
     "properties": {
@@ -4237,6 +5585,34 @@
     "title": "CompressStats",
     "description": "Numbers under the before/after slider."
    },
+   "Confidence": {
+    "properties": {
+     "format": {
+      "type": "string",
+      "enum": [
+       "certain",
+       "likely"
+      ],
+      "title": "Format"
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "certain",
+       "likely",
+       "unknown"
+      ],
+      "title": "Layout"
+     }
+    },
+    "type": "object",
+    "required": [
+     "format",
+     "layout"
+    ],
+    "title": "Confidence",
+    "description": "How sure the detection is."
+   },
    "DetectIn": {
     "properties": {
      "image": {
@@ -4268,6 +5644,114 @@
     "title": "DetectIn",
     "description": "Body of `POST /preprocess/privacy/detect`."
    },
+   "DetectOneOut": {
+    "properties": {
+     "detections": {
+      "items": {
+       "$ref": "#/components/schemas/DetectionOut"
+      },
+      "type": "array",
+      "title": "Detections"
+     },
+     "image": {
+      "$ref": "#/components/schemas/ImageSize"
+     },
+     "overlay_url": {
+      "type": "string",
+      "title": "Overlay Url"
+     },
+     "timing_ms": {
+      "$ref": "#/components/schemas/Timing"
+     },
+     "device": {
+      "type": "string",
+      "title": "Device"
+     }
+    },
+    "type": "object",
+    "required": [
+     "detections",
+     "image",
+     "overlay_url",
+     "timing_ms",
+     "device"
+    ],
+    "title": "DetectOneOut",
+    "description": "Detections of one image with an overlay picture."
+   },
+   "DetectOneParams": {
+    "properties": {
+     "conf": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Conf"
+     },
+     "iou": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Iou"
+     },
+     "classes": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Classes"
+     },
+     "device": {
+      "type": "string",
+      "title": "Device",
+      "default": "auto"
+     }
+    },
+    "type": "object",
+    "title": "DetectOneParams",
+    "description": "Detection parameters of a test run."
+   },
+   "DetectOneRequest": {
+    "properties": {
+     "model_ref": {
+      "type": "string",
+      "title": "Model Ref"
+     },
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "params": {
+      "$ref": "#/components/schemas/DetectOneParams"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model_ref",
+     "image"
+    ],
+    "title": "DetectOneRequest",
+    "description": "Body of `POST /detect/preview`."
+   },
    "DetectOut": {
     "properties": {
      "faces": {
@@ -4297,6 +5781,38 @@
     ],
     "title": "DetectOut",
     "description": "Boxes only, nothing blurred."
+   },
+   "DetectionOut": {
+    "properties": {
+     "class_name": {
+      "type": "string",
+      "title": "Class Name"
+     },
+     "class_id": {
+      "type": "integer",
+      "title": "Class Id"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "box": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Box"
+     }
+    },
+    "type": "object",
+    "required": [
+     "class_name",
+     "class_id",
+     "score",
+     "box"
+    ],
+    "title": "DetectionOut",
+    "description": "One detection in pixels of the tested image; `box` is `[x1, y1, x2, y2]`."
    },
    "DownloadIn": {
     "properties": {
@@ -4629,6 +6145,41 @@
     "title": "FaceParams",
     "description": "Face detector parameters."
    },
+   "Facts": {
+    "properties": {
+     "inputs": {
+      "items": {
+       "$ref": "#/components/schemas/TensorFact"
+      },
+      "type": "array",
+      "title": "Inputs"
+     },
+     "outputs": {
+      "items": {
+       "$ref": "#/components/schemas/TensorFact"
+      },
+      "type": "array",
+      "title": "Outputs"
+     },
+     "metadata": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Metadata"
+     },
+     "classes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes"
+     }
+    },
+    "type": "object",
+    "title": "Facts",
+    "description": "What could be read from the file."
+   },
    "FolderIn": {
     "properties": {
      "path": {
@@ -4682,6 +6233,85 @@
     ],
     "title": "FolderIn",
     "description": "Body of `POST /imports/folder`."
+   },
+   "FsEntry": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "file",
+       "dir"
+      ],
+      "title": "Kind"
+     },
+     "size": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Size"
+     },
+     "looks_like": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Looks Like"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "kind"
+    ],
+    "title": "FsEntry",
+    "description": "One entry of a folder listing."
+   },
+   "FsListing": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "parent": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent"
+     },
+     "entries": {
+      "items": {
+       "$ref": "#/components/schemas/FsEntry"
+      },
+      "type": "array",
+      "title": "Entries"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "parent",
+     "entries"
+    ],
+    "title": "FsListing",
+    "description": "Response of `GET /fs/list`."
    },
    "GdriveIn": {
     "properties": {
@@ -4790,6 +6420,85 @@
     "title": "HealthOut",
     "description": "Response of `GET /health`."
    },
+   "HostList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/HostOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "HostList",
+    "description": "Response of `GET /runtimes/hosts`."
+   },
+   "HostOut": {
+    "properties": {
+     "host_id": {
+      "type": "string",
+      "title": "Host Id"
+     },
+     "runtime": {
+      "type": "string",
+      "title": "Runtime"
+     },
+     "model_id": {
+      "type": "string",
+      "title": "Model Id"
+     },
+     "pid": {
+      "type": "integer",
+      "title": "Pid"
+     },
+     "device": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Device"
+     },
+     "rss_mb": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rss Mb"
+     },
+     "idle_s": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idle S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "host_id",
+     "runtime",
+     "model_id",
+     "pid"
+    ],
+    "title": "HostOut",
+    "description": "One running model host."
+   },
    "ImageRef": {
     "properties": {
      "import_id": {
@@ -4808,6 +6517,25 @@
     ],
     "title": "ImageRef",
     "description": "One file of an import, as used by every preview body."
+   },
+   "ImageSize": {
+    "properties": {
+     "width": {
+      "type": "integer",
+      "title": "Width"
+     },
+     "height": {
+      "type": "integer",
+      "title": "Height"
+     }
+    },
+    "type": "object",
+    "required": [
+     "width",
+     "height"
+    ],
+    "title": "ImageSize",
+    "description": "Size of the tested image."
    },
    "ImportAccepted": {
     "properties": {
@@ -5083,6 +6811,164 @@
     "type": "object",
     "title": "ImportReport",
     "description": "Counts shown in the import report."
+   },
+   "InspectOut": {
+    "properties": {
+     "format": {
+      "type": "string",
+      "title": "Format"
+     },
+     "runtime": {
+      "type": "string",
+      "title": "Runtime"
+     },
+     "runtime_status": {
+      "type": "string",
+      "enum": [
+       "missing",
+       "installing",
+       "ready",
+       "broken"
+      ],
+      "title": "Runtime Status"
+     },
+     "facts": {
+      "$ref": "#/components/schemas/Facts"
+     },
+     "suggested_spec": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Suggested Spec"
+     },
+     "confidence": {
+      "$ref": "#/components/schemas/Confidence"
+     },
+     "layout_reason": {
+      "type": "string",
+      "title": "Layout Reason",
+      "default": ""
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     },
+     "adapter": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AdapterSummary"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "can_probe": {
+      "type": "boolean",
+      "title": "Can Probe",
+      "description": "Class names can be read if the user agrees (`deep`).",
+      "default": false
+     },
+     "needs_code_trust": {
+      "type": "boolean",
+      "title": "Needs Code Trust",
+      "description": "Registering needs `trust_code`.",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "format",
+     "runtime",
+     "runtime_status",
+     "facts",
+     "suggested_spec",
+     "confidence"
+    ],
+    "title": "InspectOut",
+    "description": "Response of `POST /models/custom/inspect`."
+   },
+   "InspectRequest": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "framework_hint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Framework Hint",
+      "description": "Framework tile the user picked, or null to detect."
+     },
+     "adapter_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter Path",
+      "description": "`adapter.py` of a PyTorch (custom code) model."
+     },
+     "deep": {
+      "type": "boolean",
+      "title": "Deep",
+      "description": "The user agreed to load pickled checkpoints in the runtime to read class names.",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "path"
+    ],
+    "title": "InspectRequest",
+    "description": "Body of `POST /models/custom/inspect`."
+   },
+   "InstallAccepted": {
+    "properties": {
+     "job_id": {
+      "type": "string",
+      "title": "Job Id"
+     },
+     "events_url": {
+      "type": "string",
+      "title": "Events Url"
+     }
+    },
+    "type": "object",
+    "required": [
+     "job_id",
+     "events_url"
+    ],
+    "title": "InstallAccepted",
+    "description": "Response of `POST /runtimes/{name}/install`."
+   },
+   "InstallRequest": {
+    "properties": {
+     "accelerator": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "cpu",
+       "cuda"
+      ],
+      "title": "Accelerator",
+      "default": "auto"
+     }
+    },
+    "type": "object",
+    "title": "InstallRequest",
+    "description": "Body of `POST /runtimes/{name}/install`: the user's confirmation, plus the accelerator to install for."
    },
    "JobCreated": {
     "properties": {
@@ -5417,6 +7303,203 @@
     ],
     "title": "LogRecord",
     "description": "One JSONL log record."
+   },
+   "ModelList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ModelOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "ModelList",
+    "description": "Response of `GET /models/installed`."
+   },
+   "ModelOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "origin": {
+      "type": "string",
+      "title": "Origin"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "format": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Format"
+     },
+     "runtime": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Runtime"
+     },
+     "runtime_status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "missing",
+         "installing",
+         "ready",
+         "broken"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Runtime Status"
+     },
+     "classes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "storage": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "copy",
+         "link"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Storage"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "broken",
+       "missing",
+       "copying"
+      ],
+      "title": "State"
+     },
+     "state_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State Reason"
+     },
+     "path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Path"
+     },
+     "size_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Size Bytes"
+     },
+     "has_adapter": {
+      "type": "boolean",
+      "title": "Has Adapter",
+      "default": false
+     },
+     "notes": {
+      "type": "string",
+      "title": "Notes",
+      "default": ""
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "last_used_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "origin",
+     "name",
+     "format",
+     "runtime",
+     "classes",
+     "storage",
+     "state",
+     "path",
+     "size_bytes",
+     "added_at"
+    ],
+    "title": "ModelOut",
+    "description": "One registered model, as listed under \"My models\"."
+   },
+   "ModelUploadOut": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "size_bytes"
+    ],
+    "title": "ModelUploadOut",
+    "description": "Where an uploaded model file was staged."
    },
    "OpPreviewIn": {
     "properties": {
@@ -6134,6 +8217,88 @@
     "title": "ReExportOut",
     "description": "Response of `POST /jobs/{id}/re-export`: follow `GET /jobs/{id}/outputs` until `export_state` is `ready`."
    },
+   "RegisterOut": {
+    "properties": {
+     "model_id": {
+      "type": "string",
+      "title": "Model Id"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "broken",
+       "missing",
+       "copying"
+      ],
+      "title": "State"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model_id",
+     "state"
+    ],
+    "title": "RegisterOut",
+    "description": "Response of `POST /models/custom`."
+   },
+   "RegisterRequest": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "link_mode": {
+      "type": "string",
+      "enum": [
+       "copy",
+       "link"
+      ],
+      "title": "Link Mode",
+      "default": "copy"
+     },
+     "spec": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Spec",
+      "description": "A `ModelSpec` (model.yaml v1) as JSON."
+     },
+     "adapter_path": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Adapter Path"
+     },
+     "adapter_trust": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AdapterTrust"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "trust_code": {
+      "type": "boolean",
+      "title": "Trust Code",
+      "description": "The user trusts a file whose loading can run code.",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "spec"
+    ],
+    "title": "RegisterRequest",
+    "description": "Body of `POST /models/custom`."
+   },
    "RetryRequest": {
     "properties": {
      "roboflow": {
@@ -6285,6 +8450,155 @@
     ],
     "title": "RoboflowTestOut",
     "description": "Result of a credentials check."
+   },
+   "RuntimeList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RuntimeOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "RuntimeList",
+    "description": "Response of `GET /runtimes`."
+   },
+   "RuntimeOut": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "missing",
+       "installing",
+       "ready",
+       "broken"
+      ],
+      "title": "Status"
+     },
+     "formats": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Formats"
+     },
+     "python": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Python"
+     },
+     "size_bytes": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Size Bytes"
+     },
+     "packages": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "string"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Packages"
+     },
+     "devices": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Devices"
+     },
+     "install_size_estimate_mb": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Install Size Estimate Mb"
+     },
+     "accelerator": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Accelerator"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "install_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Install Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "title",
+     "status",
+     "formats"
+    ],
+    "title": "RuntimeOut",
+    "description": "One runtime env and its state."
    },
    "RuntimeStatus": {
     "properties": {
@@ -6438,6 +8752,36 @@
     "type": "object",
     "title": "SourceRef",
     "description": "Where the job's images come from."
+   },
+   "SpecBody": {
+    "properties": {
+     "spec": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Spec"
+     }
+    },
+    "type": "object",
+    "required": [
+     "spec"
+    ],
+    "title": "SpecBody",
+    "description": "A `ModelSpec` as JSON, read or replaced."
+   },
+   "SpecParseOut": {
+    "properties": {
+     "spec": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Spec"
+     }
+    },
+    "type": "object",
+    "required": [
+     "spec"
+    ],
+    "title": "SpecParseOut",
+    "description": "Response of `POST /models/custom/spec/parse`."
    },
    "SplitOut": {
     "properties": {
@@ -6871,6 +9215,81 @@
     "title": "TargetsOut",
     "description": "Response of the targets route, with the limits note the UI shows."
    },
+   "TensorFact": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "shape": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Shape"
+     },
+     "dtype": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dtype"
+     },
+     "quantization": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "number"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quantization"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "TensorFact",
+    "description": "One input or output tensor of a model file."
+   },
+   "Timing": {
+    "properties": {
+     "load": {
+      "type": "number",
+      "title": "Load"
+     },
+     "predict": {
+      "type": "number",
+      "title": "Predict"
+     }
+    },
+    "type": "object",
+    "required": [
+     "load",
+     "predict"
+    ],
+    "title": "Timing",
+    "description": "Milliseconds spent loading the model (0 when it was already loaded) and predicting."
+   },
    "TotalsOut": {
     "properties": {
      "items": {
@@ -6958,6 +9377,34 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "VerifyRequest": {
+    "properties": {
+     "accept_changes": {
+      "type": "boolean",
+      "title": "Accept Changes",
+      "description": "Re-pin the hashes of files that changed on disk.",
+      "default": false
+     },
+     "adapter_trust": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/AdapterTrust"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "trust_code": {
+      "type": "boolean",
+      "title": "Trust Code",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "VerifyRequest",
+    "description": "Body of `POST /models/{id}/verify`."
    },
    "VideoInfoOut": {
     "properties": {
