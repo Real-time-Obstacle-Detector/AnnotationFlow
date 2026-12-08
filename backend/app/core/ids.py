@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-PREFIXES = {"job", "imp", "pre", "mdl", "dl", "rt", "itm", "grp", "h"}
+PREFIXES = {"job", "imp", "pre", "mdl", "dl", "rt", "itm", "grp", "h", "exp"}
 
 
 def new_id(prefix: str) -> str:

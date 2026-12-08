@@ -16,6 +16,7 @@ from app.core.logging import redact, register_secret
 from app.core.preprocess import PreviewStore
 from app.pipeline.errors import StageFailure
 from app.services.models.detect import refs
+from app.services.models.detect.refine import RefiningDetector
 from app.services.models.detect.remote import RemoteDetector
 from app.services.models.detect.schemas import DetectionOut, DetectOneOut, DetectOneParams, ImageSize, Timing
 from app.services.models.runtimes.host_client import HostError
@@ -56,11 +57,14 @@ def run_preview(
         if model_ref.startswith("roboflow:"):
             detector = _roboflow(settings, params.conf)
         else:
-            model = refs.resolve(settings, engine, model_ref)
+            model = refs.resolve(settings, engine, model_ref, params.prompts, params.text_conf)
             unknown = sorted(set(params.classes or []) - set(model.spec.class_list))
             if unknown:
                 raise ApiError("classes_unknown", "The model has no such classes.", 422, {"unknown": unknown})
             detector = RemoteDetector(settings, model, params.device)
+        if params.refine:
+            sam = refs.resolve_refiner(settings, engine, params.refine)
+            detector = RefiningDetector(detector, settings, sam, params.device)
         loaded = time.perf_counter()
         try:
             found = detector.predict(

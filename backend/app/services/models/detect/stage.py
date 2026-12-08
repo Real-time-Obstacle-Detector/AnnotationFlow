@@ -36,6 +36,9 @@ class DetectConfig(BaseModel):
     iou: float | None = Field(default=None, ge=0, le=1)
     device: str = "auto"
     include_empty: bool | None = None
+    prompts: list[str] | None = None  # open-vocabulary models: the objects to find
+    text_conf: float | None = Field(default=None, ge=0, le=1)  # Grounding DINO text threshold
+    refine: str | None = None  # catalog id of a SAM model that tightens the boxes
     roboflow: dict[str, Any] | None = None
 
 

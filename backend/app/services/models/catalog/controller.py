@@ -145,4 +145,8 @@ def card(settings: Settings, engine: Engine, catalog_id: str) -> CatalogCard:
 
 def classes(catalog_id: str) -> ClassesOut:
     """`GET /models/catalog/{id}/classes`."""
-    return ClassesOut(names=list(require(catalog_id).classes))
+    entry = require(catalog_id)
+    if entry.task != "open_vocab_detect":
+        return ClassesOut(names=list(entry.classes))
+    lists = {"coco": loader.find("yolo26-n"), "rod": loader.find("rod-yolo26n")}
+    return ClassesOut(kind="open", names=[], suggestions={k: list(v.classes) for k, v in lists.items() if v})

@@ -80,10 +80,10 @@ class RuntimesPort(Protocol):
 
 
 class ModelsPort(Protocol):
-    """What the jobs service needs to know about a model reference before it queues a run."""
+    """What the jobs service needs to know about the models of a run before it queues it."""
 
-    def check_ref(self, settings: Settings, model_ref: str) -> None:
-        """Raise an `ApiError` if the model reference cannot run (unknown, not ready, runtime missing)."""
+    def check_detect(self, settings: Settings, config: dict[str, Any]) -> None:
+        """Raise an `ApiError` if the models of a detect stage cannot run (unknown, not ready, runtime missing)."""
         ...
 
 

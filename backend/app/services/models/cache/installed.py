@@ -90,15 +90,32 @@ def to_out(settings: Settings, engine: Engine, record: ModelRecord) -> ModelOut:
     )
 
 
-def spec_for(settings: Settings, entry: CatalogEntry) -> tuple[ModelSpec, dict[str, object]]:
-    """The `ModelSpec` of a catalog entry and the host's `load` payload."""
+def clean_prompts(prompts: list[str] | None) -> list[str]:
+    """Trimmed, non-empty prompts without repeats (ignoring case), in the user's order."""
+    seen: dict[str, str] = {}
+    for prompt in prompts or []:
+        text = " ".join(prompt.split())
+        if text:
+            seen.setdefault(text.lower(), text)
+    return list(seen.values())
+
+
+def spec_for(
+    settings: Settings, entry: CatalogEntry, prompts: list[str] | None = None, text_conf: float | None = None
+) -> tuple[ModelSpec, dict[str, object]]:
+    """The `ModelSpec` of a catalog entry and the host's `load` payload.
+
+    Open-vocabulary models take the user's `prompts` as their classes.
+    """
+    opened = entry.task == "open_vocab_detect"
+    classes = clean_prompts(prompts) if opened else list(entry.classes)
     folder = store.model_dir(settings, entry)
     path = folder if entry.primary == "." else folder / entry.primary
     spec = ModelSpec(
         name=entry.name,
         format=entry.format,
         files=FilesSpec(model=str(path)),
-        classes=list(entry.classes),
+        classes=classes or "open",
         input=entry.input,
         output=entry.output,
         variant=entry.variant,
@@ -106,25 +123,41 @@ def spec_for(settings: Settings, entry: CatalogEntry) -> tuple[ModelSpec, dict[s
     payload: dict[str, object] = {
         "format": entry.format,
         "path": str(path),
-        "classes": None if entry.format in LIBRARY_NAMES else list(entry.classes),
+        "classes": None if entry.format in LIBRARY_NAMES or not classes else classes,
         "input": spec.input.model_dump(mode="json") if spec.input else None,
         "output": spec.output.model_dump(mode="json") if spec.output else None,
     }
-    if entry.variant:
-        payload["extra"] = {"variant": entry.variant}
+    extra: dict[str, object] = {}
+    if opened and entry.format == "ultralytics_pt":
+        extra["open_vocab"] = entry.variant
+    elif entry.variant:
+        extra["variant"] = entry.variant
+    if text_conf is not None:
+        extra["text_threshold"] = text_conf
+    if extra:
+        payload["extra"] = extra
     return spec, payload
 
 
-def resolve(settings: Settings, engine: Engine, model_ref: str) -> ResolvedModel:
+def resolve(
+    settings: Settings,
+    engine: Engine,
+    model_ref: str,
+    prompts: list[str] | None = None,
+    text_conf: float | None = None,
+) -> ResolvedModel:
     """Check a `catalog:<id>` reference.
 
     Raises:
-        ApiError: `404 model_not_found`, `409 model_not_ready` (not downloaded or damaged) or `409 runtime_missing`.
+        ApiError: `404 model_not_found`, `409 model_not_ready` (not downloaded or damaged), `409 runtime_missing`
+            or `422 prompts_required` (an open-vocabulary model without text prompts).
     """
     catalog_id = model_ref.removeprefix(CATALOG_PREFIX)
     entry = loader.find(catalog_id)
     if entry is None:
         raise ApiError("model_not_found", f"'{catalog_id}' is not in the catalog.", 404, {"model_ref": model_ref})
+    if entry.task == "open_vocab_detect" and not clean_prompts(prompts):
+        raise ApiError("prompts_required", f"Type the objects '{entry.name}' should find.", 422)
     with session_scope(engine) as session:
         record = store.row_for(session, catalog_id)
     if record is not None:
@@ -148,7 +181,7 @@ def resolve(settings: Settings, engine: Engine, model_ref: str) -> ResolvedModel
         if stored is not None:
             stored.last_used_at = utcnow()
             session.add(stored)
-    spec, payload = spec_for(settings, entry)
+    spec, payload = spec_for(settings, entry, prompts, text_conf)
     return ResolvedModel(record.id, entry.name, entry.runtime, spec, payload)
 
 

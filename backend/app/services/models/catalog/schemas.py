@@ -81,7 +81,11 @@ class CatalogCard(CatalogItem):
 
 
 class ClassesOut(BaseModel):
-    """Response of `GET /models/catalog/{id}/classes`."""
+    """Response of `GET /models/catalog/{id}/classes`.
 
-    kind: Literal["closed"] = "closed"
+    `open` models have no fixed names; `suggestions` offers lists to start from.
+    """
+
+    kind: Literal["closed", "open"] = "closed"
     names: list[str]
+    suggestions: dict[str, list[str]] = {}

@@ -14,6 +14,9 @@ class DetectOneParams(BaseModel):
     iou: float | None = Field(default=None, ge=0, le=1)
     classes: list[str] | None = None
     device: str = "auto"
+    prompts: list[str] | None = None
+    text_conf: float | None = Field(default=None, ge=0, le=1)
+    refine: str | None = None
 
 
 class DetectOneRequest(BaseModel):

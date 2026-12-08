@@ -32,6 +32,7 @@ from app.services.models.catalog.api import router as catalog_router
 from app.services.models.custom.api import router as custom_models_router
 from app.services.models.detect.api import router as detect_router
 from app.services.models.downloads.api import router as downloads_router
+from app.services.models.export.api import router as export_router
 from app.services.models.runtimes import hosts
 from app.services.models.runtimes.api import router as runtimes_router
 from app.services.models.sources.roboflow.api import router as roboflow_router
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
         runtimes_router,
         catalog_router,
         downloads_router,
+        export_router,
         custom_models_router,
         detect_router,
     ):

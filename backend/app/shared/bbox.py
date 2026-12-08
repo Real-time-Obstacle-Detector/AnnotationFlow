@@ -45,3 +45,10 @@ def normalize_cxcywh(box: BBox, width: int, height: int) -> tuple[float, float, 
 def scale(box: BBox, sx: float, sy: float) -> BBox:
     """Scale a box by independent factors."""
     return BBox(box.x1 * sx, box.y1 * sy, box.x2 * sx, box.y2 * sy)
+
+
+def iou(a: BBox, b: BBox) -> float:
+    """Intersection over union of two boxes (0 when either is empty)."""
+    inter = area(BBox(max(a.x1, b.x1), max(a.y1, b.y1), min(a.x2, b.x2), min(a.y2, b.y2)))
+    union = area(a) + area(b) - inter
+    return inter / union if union > 0 else 0.0

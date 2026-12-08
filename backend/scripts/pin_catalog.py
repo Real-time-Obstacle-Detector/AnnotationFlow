@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -42,6 +43,22 @@ def github_assets(entry: CatalogEntry) -> dict[str, tuple[int, str | None]]:
     return {a["name"]: (a["size"], (a.get("digest") or "").removeprefix("sha256:") or None) for a in assets}
 
 
+def published_by_url(url: str) -> tuple[int | None, str | None]:
+    """Checksum a plain URL still publishes: GitHub release digests and OpenAI CLIP's checksum-named folders."""
+    release = re.match(r"https://github\.com/([^/]+)/([^/]+)/releases/download/([^/]+)/(.+)$", url)
+    if release:
+        owner, repo, tag, asset = release.groups()
+        api = f"https://api.github.com/repos/{owner}/{repo}/releases/tags/{tag}"
+        for item in httpx.get(api, timeout=30).raise_for_status().json()["assets"]:
+            if item["name"] == asset:
+                return item["size"], (item.get("digest") or "").removeprefix("sha256:") or None
+    named = re.match(r"https://openaipublic\.azureedge\.net/clip/models/([0-9a-f]{64})/", url)
+    if named:
+        head = httpx.head(url, timeout=30, follow_redirects=True).raise_for_status()
+        return int(head.headers["content-length"]), named.group(1)
+    return None, None
+
+
 def pin_entry(raw: dict[str, object], work: Path) -> None:
     """Pin the files (and, for Hub models, the class names) of one raw entry in place."""
     entry = CatalogEntry.model_validate(raw)
@@ -53,11 +70,15 @@ def pin_entry(raw: dict[str, object], work: Path) -> None:
     elif entry.source.provider == "github":
         assets = github_assets(entry)
         known = {f.path: assets[f.remote] for f in files}
+    elif entry.source.provider == "url":
+        known = {f.path: published_by_url(f.remote) for f in files}
 
     config: dict[str, object] = {}
     for pinned, file in zip(raw["files"], files, strict=True):  # type: ignore[call-overload]
         size, sha = known.get(file.path, (None, None))
-        needs_content = file.path == "config.json" and entry.source.provider == "huggingface" and not entry.classes
+        closed = entry.task == "detect"
+        needs_content = closed and file.path == "config.json" and entry.source.provider == "huggingface"
+        needs_content = needs_content and not entry.classes
         if pinned.get("sha256", TO_PIN) != TO_PIN and not needs_content:
             continue
         if sha is None or needs_content:

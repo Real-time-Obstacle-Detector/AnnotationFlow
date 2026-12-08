@@ -67,6 +67,8 @@ EXPECTED_ROUTES = [
     ("POST", "/api/v1/downloads/{download_id}/pause"),
     ("POST", "/api/v1/downloads/{download_id}/resume"),
     ("GET", "/api/v1/models/cache"),
+    ("GET", "/api/v1/models/exports/{export_id}"),
+    ("POST", "/api/v1/models/{model_id}/export-onnx"),
     ("POST", "/api/v1/models/cache/clean-partials"),
     ("GET", "/api/v1/models/catalog"),
     ("GET", "/api/v1/models/catalog/{catalog_id}"),

@@ -71,9 +71,7 @@ def _check_model_sources(settings: Settings, definition: JobDefinition) -> None:
     """Reject detect stages whose local model cannot run (unknown, changed, or its runtime is not installed)."""
     for spec in definition.stages:
         if spec.name == "detect":
-            ref = str(spec.config.get("model_ref", "roboflow:default"))
-            if not ref.startswith("roboflow:"):
-                models_port().check_ref(settings, ref)
+            models_port().check_detect(settings, spec.config)
 
 
 def _uses_roboflow(definition: JobDefinition) -> bool:

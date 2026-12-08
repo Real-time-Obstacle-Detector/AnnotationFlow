@@ -14,6 +14,7 @@ from app.pipeline.definition import ROBOFLOW_KEY
 from app.pipeline.errors import StageFailure
 from app.pipeline.stage import JobContext
 from app.services.models.detect import refs
+from app.services.models.detect.refine import RefiningDetector
 from app.services.models.detect.remote import RemoteDetector
 from app.services.models.sources.roboflow.client import RoboflowWorkflowClient
 from app.services.models.sources.roboflow.config import RoboflowOverrides, RoboflowSourceConfig
@@ -22,6 +23,16 @@ from app.shared.types import Detector
 
 
 def build_detector(config: Any, ctx: JobContext) -> Detector:
+    """The detector of a detect stage, with SAM box refinement around it when `config.refine` names a model."""
+    detector = _base_detector(config, ctx)
+    if not config.refine:
+        return detector
+    sam = refs.resolve_refiner(ctx.settings, get_engine(ctx.settings), config.refine)
+    log = ctx.stage_logger("detect", "#runtime")
+    return RefiningDetector(detector, ctx.settings, sam, config.device, on_log=lambda line: log.info(line))
+
+
+def _base_detector(config: Any, ctx: JobContext) -> Detector:
     """Create the detector for a detect stage config.
 
     Raises:
@@ -30,7 +41,9 @@ def build_detector(config: Any, ctx: JobContext) -> Detector:
     """
     kind, _, _ref = str(config.model_ref).partition(":")
     if kind in ("custom", "catalog"):
-        model = refs.resolve(ctx.settings, get_engine(ctx.settings), str(config.model_ref))
+        model = refs.resolve(
+            ctx.settings, get_engine(ctx.settings), str(config.model_ref), config.prompts, config.text_conf
+        )
         runtime_log = ctx.stage_logger("detect", "#runtime")
         return RemoteDetector(ctx.settings, model, config.device, on_log=lambda line: runtime_log.info(line))
     if kind != "roboflow":

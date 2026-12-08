@@ -77,7 +77,7 @@ class CatalogEntry(_Strict):
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9.-]*$")
     name: str
     family: str
-    task: Literal["detect"] = "detect"
+    task: Literal["detect", "open_vocab_detect", "segment_assist"] = "detect"
     summary: str
     publisher: Publisher
     license: License
@@ -114,8 +114,9 @@ class CatalogEntry(_Strict):
 
     @property
     def pinned(self) -> bool:
-        """Whether every file has a size, a checksum and there are class names."""
-        return bool(self.classes) and all(f.sha256 != TO_PIN and f.size > 0 for f in self.files)
+        """Whether every file has a size and checksum, and a closed-set detector has its class names."""
+        named = bool(self.classes) or self.task != "detect"
+        return named and all(f.sha256 != TO_PIN and f.size > 0 for f in self.files)
 
     @property
     def visible(self) -> bool:

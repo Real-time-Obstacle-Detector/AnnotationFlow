@@ -90,7 +90,8 @@ def test_shipped_catalog_is_valid_and_every_visible_entry_is_pinned() -> None:
     assert len(entries) == len(raw) >= 38
     for found in loader.visible_entries():
         assert all(len(f.sha256) == 64 and f.size > 0 for f in found.files), found.id
-        assert found.classes and found.source_url.startswith("https://"), found.id
+        assert found.classes or found.task != "detect", found.id
+        assert found.source_url.startswith("https://"), found.id
         assert all(f.remote.startswith("https://") for f in found.files if found.source.provider == "url"), found.id
 
 
