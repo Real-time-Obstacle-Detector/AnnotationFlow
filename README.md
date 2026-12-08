@@ -24,6 +24,16 @@ raw images
 
 The application includes a FastAPI backend and a React/Vite frontend. Jobs run in the background, while the UI shows live command-style logs and a four-step progress roadmap.
 
+## Your Own Model
+
+Besides Roboflow, you can annotate with a model you already have: ONNX, PyTorch (Ultralytics, TorchScript,
+RF-DETR or custom code), TensorFlow (SavedModel, Keras, TFLite) or a Hugging Face detector. Add it on the
+**My models** tab and pick **Your own model** as the model source. Your images then stay on your computer.
+
+Each model family runs in its own `uv` environment under `~/.annotationflow/runtimes/`, installed only after you
+confirm. Files that can run code when loaded need an explicit opt-in. See
+[How to export your model](EXPORT-YOUR-MODEL.md).
+
 <h2>
   <img src="https://app.roboflow.com/images/wordmark-purboflow.svg" alt="Roboflow" height="28" style="vertical-align: middle; margin-right: 10px;" />
   <span style="vertical-align: middle;">Roboflow Workflow Integration</span>
@@ -99,7 +109,7 @@ names: ['stair']
 - Node.js compatible with Vite `7.x`
 - `uv` for backend dependency management
 - npm for frontend dependency management
-- A Roboflow API key with access to the selected workspace and workflow
+- A Roboflow API key with access to the selected workspace and workflow (only for the Roboflow source)
 
 Backend runtime dependencies:
 
