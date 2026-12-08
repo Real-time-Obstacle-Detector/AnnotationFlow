@@ -35,12 +35,6 @@ Developed by **[Abtin Zandi](https://github.com/Abtinz)**
 
 [Screenshots](#screenshots) · [Features](#features) · [Models](#models) · [Quick start](#quick-start) · [Principles](#principles) · [Versioning](#versioning)
 
-<br>
-
-<img src="assets/readme/detections.jpg" alt="A portrait with boxes around the person, the tie and a hat badge, each with a class name and score" width="420">
-
-<sub>Real output of YOLOX-s on a public-domain portrait (Grace Hopper, U.S. Navy).</sub>
-
 </div>
 
 ---
@@ -157,7 +151,6 @@ See [How to export your model](EXPORT-YOUR-MODEL.md).
 ```bash
 git clone https://github.com/Real-time-Obstacle-Detector/AnnotationFlow.git
 cd AnnotationFlow
-git checkout feat/v0.2   # until 0.2.0 is merged into main
 ./setup.sh
 ./run.sh
 ```
