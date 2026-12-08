@@ -24,6 +24,18 @@ raw images
 
 The application includes a FastAPI backend and a React/Vite frontend. Jobs run in the background, while the UI shows live command-style logs and a four-step progress roadmap.
 
+## Ready-Made Models
+
+Pick **Walksentry and open models** as the model source to use a model without bringing your own: the Walksentry
+ROD obstacle detectors, Ultralytics YOLO26 and YOLO11, YOLOX, RF-DETR, D-FINE, RT-DETRv2 and DETR. Each download
+asks you to accept the licence, can be paused and resumed, and is checked against a pinned sha256. The model then
+runs on your computer.
+
+**Licences differ.** YOLOX, RF-DETR (Nano to Large), D-FINE, RT-DETRv2 and DETR are Apache-2.0. The Ultralytics
+models and the ROD weights trained with them are **AGPL-3.0**: if you distribute a product or offer a service
+that uses them, you must meet the AGPL-3.0 terms or hold an Ultralytics Enterprise licence. The app shows the
+licence before every download and warns in the run plan. This is a summary, not legal advice.
+
 ## Your Own Model
 
 Besides Roboflow, you can annotate with a model you already have: ONNX, PyTorch (Ultralytics, TorchScript,
