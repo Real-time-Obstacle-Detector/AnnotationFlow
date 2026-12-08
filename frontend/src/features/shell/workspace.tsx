@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
-import type { JobSettings } from "../../api/types";
+import type { JobSettings, PreprocessSettings } from "../../api/types";
 
 export type MainTab = "import" | "run" | "results";
 
@@ -17,6 +17,21 @@ interface Workspace {
 
 const STORAGE_KEY = "annotationflow.workspace.v1";
 
+export const DEFAULT_PREPROCESS: PreprocessSettings = {
+  privacy: { enabled: false, targets: ["face", "plate"], faceScore: 0.6, plateScore: 0.8, strength: 1 },
+  enhance: { enabled: false, ops: [], onlyIfDark: false },
+  compress: {
+    enabled: false,
+    geometry: "none",
+    geometryParams: {},
+    format: "jpg",
+    formatParams: {},
+    quantize: false,
+    quantizeParams: {},
+  },
+  augment: { enabled: false, seed: 42, ops: [] },
+};
+
 export const DEFAULT_SETTINGS: JobSettings = {
   importId: null,
   name: "",
@@ -26,6 +41,7 @@ export const DEFAULT_SETTINGS: JobSettings = {
   formats: ["yolo"],
   visualize: false,
   zip: true,
+  preprocess: DEFAULT_PREPROCESS,
 };
 
 function load(): { settings: JobSettings; jobId: string | null } {
@@ -39,6 +55,12 @@ function load(): { settings: JobSettings; jobId: string | null } {
           ...saved.settings,
           // The API key is never stored.
           roboflow: { ...DEFAULT_SETTINGS.roboflow, ...saved.settings?.roboflow, apiKey: "" },
+          preprocess: {
+            privacy: { ...DEFAULT_PREPROCESS.privacy, ...saved.settings?.preprocess?.privacy },
+            enhance: { ...DEFAULT_PREPROCESS.enhance, ...saved.settings?.preprocess?.enhance },
+            compress: { ...DEFAULT_PREPROCESS.compress, ...saved.settings?.preprocess?.compress },
+            augment: { ...DEFAULT_PREPROCESS.augment, ...saved.settings?.preprocess?.augment },
+          },
         },
         jobId: saved.jobId ?? null,
       };

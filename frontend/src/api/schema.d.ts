@@ -692,6 +692,286 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/previews/{preview_id}/{kind}.webp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a preview image
+         * @description `kind` is `before`, `after` or `overlay`. Previews are kept for one hour.
+         */
+        get: operations["get_preview_api_v1_previews__preview_id___kind__webp_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/enhance/ops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the enhancement ops
+         * @description Every op with the JSON schema of its parameters (defaults and ranges), in suggested chain order.
+         */
+        get: operations["list_ops_api_v1_preprocess_enhance_ops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/enhance/ops/{op}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview one enhancement op on one image
+         * @description `op` is one of `white_balance, gamma, clahe, denoise_nlm, bilateral, unsharp, detail_enhance`. Processing uses at most 1600 px on the long side; the stats compare mean lightness, contrast, PSNR and SSIM.
+         */
+        post: operations["preview_op_api_v1_preprocess_enhance_ops__op__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/enhance/chain/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview an ordered chain of ops on one image
+         * @description Same response as the single-op preview; `stats.steps` lists each step and `stats.skipped` is true when `auto.only_if_dark` left a bright image untouched.
+         */
+        post: operations["preview_chain_api_v1_preprocess_enhance_chain_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/compress/algorithms": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the compression algorithms
+         * @description Every algorithm with the JSON schema of its parameters and whether this OpenCV build can run it (AVIF reports `available: false` when libavif is missing).
+         */
+        get: operations["list_algorithms_api_v1_preprocess_compress_algorithms_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/compress/algorithms/{algo}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview one compression algorithm on one image
+         * @description `algo` is one of `resize, letterbox, jpeg, webp, avif, png, chroma_subsampling, color_quantization`. Runs on the full-size image and reports real encoded bytes, PSNR and SSIM.
+         */
+        post: operations["preview_algorithm_api_v1_preprocess_compress_algorithms__algo__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/compress/chain/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview a resize plus codec chain on one image
+         * @description Runs the whole `compress` stage config; `stats.steps` lists the bytes after each step.
+         */
+        post: operations["preview_chain_api_v1_preprocess_compress_chain_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/privacy/targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the privacy detectors and their model state
+         * @description Face and plate detectors with state (`ready`, `not_downloaded`, `downloading`, `corrupt`, `error`), licence, source and the sha256 recorded at first download.
+         */
+        get: operations["list_targets_api_v1_preprocess_privacy_targets_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/privacy/models/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Download the privacy model files
+         * @description Fetches the YuNet and LPD-YuNet weights (under 1 MB each) from Hugging Face into the models folder. Requires `confirm: true`; poll `GET /preprocess/privacy/targets` for the state. The sha256 is recorded at the first download.
+         */
+        post: operations["download_models_api_v1_preprocess_privacy_models_download_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/privacy/detect": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Detect faces and plates on one image
+         * @description Returns boxes only (plates also carry their four corners); nothing is blurred.
+         */
+        post: operations["detect_api_v1_preprocess_privacy_detect_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/privacy/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview the blur on one image
+         * @description Before and after images plus an overlay with the detected boxes drawn (not blurred).
+         */
+        post: operations["preview_api_v1_preprocess_privacy_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/augment/ops": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the augmentation ops
+         * @description Every op with the JSON schema of its parameters, its variants (each variant is its own copy set) and UI hints.
+         */
+        get: operations["list_ops_api_v1_preprocess_augment_ops_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/augment/ops/{op}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview one augmentation op on one image
+         * @description `op` is one of `flip, rotate, noise, brightness_contrast, gamma, hsv_shift, gaussian_blur, motion_blur, median_blur`. Send fixed `params` or `random` ranges plus a `seed`; the response lists the sampled parameters.
+         */
+        post: operations["preview_op_api_v1_preprocess_augment_ops__op__preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/preprocess/augment/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Predict the image count of an augmentation
+         * @description Every op entry makes one full copy set, so `images_out = images_in x (1 + ops)`.
+         */
+        post: operations["plan_api_v1_preprocess_augment_plan_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sources/roboflow/config": {
         parameters: {
             query?: never;
@@ -836,6 +1116,220 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AlgoPreviewIn
+         * @description Body of `POST /preprocess/compress/algorithms/{algo}/preview`.
+         */
+        AlgoPreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+        };
+        /**
+         * AlgorithmOut
+         * @description One algorithm in `GET /preprocess/compress/algorithms`.
+         */
+        AlgorithmOut: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Group */
+            group: string;
+            /** Available */
+            available: boolean;
+            /** Reason */
+            reason?: string | null;
+            /** Lossy */
+            lossy: boolean;
+            /** Cost */
+            cost: string;
+            /** Hint */
+            hint?: string | null;
+            /** Params Schema */
+            params_schema: {
+                [key: string]: unknown;
+            };
+            /** Doc */
+            doc: string;
+        };
+        /**
+         * AlgorithmsOut
+         * @description Response of the listing.
+         */
+        AlgorithmsOut: {
+            /** Items */
+            items: components["schemas"]["AlgorithmOut"][];
+        };
+        /**
+         * AugmentOp
+         * @description One op entry: fixed `params`, optional `random` ranges (`{"sigma": [5, 15]}`) sampled per image.
+         */
+        AugmentOp: {
+            /** Op */
+            op: string;
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+            /** Random */
+            random?: {
+                [key: string]: number[];
+            } | null;
+        };
+        /**
+         * AugmentOpOut
+         * @description One op in `GET /preprocess/augment/ops`.
+         */
+        AugmentOpOut: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Group */
+            group: string;
+            /** Variants */
+            variants?: (string | number)[] | null;
+            /** Hint */
+            hint?: string | null;
+            /** Variant Hints */
+            variant_hints?: {
+                [key: string]: string;
+            };
+            /** Geometric */
+            geometric: boolean;
+            /** Params Schema */
+            params_schema: {
+                [key: string]: unknown;
+            };
+            /** Doc */
+            doc: string;
+        };
+        /**
+         * AugmentOpsOut
+         * @description Response of the listing.
+         */
+        AugmentOpsOut: {
+            /** Items */
+            items: components["schemas"]["AugmentOpOut"][];
+        };
+        /**
+         * AugmentPlanIn
+         * @description Body of `POST /preprocess/augment/plan`.
+         */
+        AugmentPlanIn: {
+            /** Import Id */
+            import_id: string;
+            /** Ops */
+            ops: components["schemas"]["AugmentOp"][];
+        };
+        /**
+         * AugmentPlanOut
+         * @description How many images the augmentation makes (D28, D31).
+         */
+        AugmentPlanOut: {
+            /** Images In */
+            images_in: number;
+            /** Images Out */
+            images_out: number;
+            /** Per Op */
+            per_op: {
+                [key: string]: number;
+            };
+            /** Warnings */
+            warnings?: string[];
+        };
+        /**
+         * AugmentPreviewIn
+         * @description Body of `POST /preprocess/augment/ops/{op}/preview`.
+         */
+        AugmentPreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            } | null;
+            /** Random */
+            random?: {
+                [key: string]: number[];
+            } | null;
+            /**
+             * Seed
+             * @default 42
+             */
+            seed: number;
+        };
+        /**
+         * AugmentPreviewOut
+         * @description Response of the preview route.
+         */
+        AugmentPreviewOut: {
+            /** Preview Id */
+            preview_id: string;
+            /** Before Url */
+            before_url: string;
+            /** After Url */
+            after_url: string;
+            stats: components["schemas"]["AugmentPreviewStats"];
+        };
+        /**
+         * AugmentPreviewStats
+         * @description What the preview did.
+         */
+        AugmentPreviewStats: {
+            /** Ms */
+            ms: number;
+            /** Sampled Params */
+            sampled_params: {
+                [key: string]: unknown;
+            };
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+        };
+        /**
+         * AutoConfig
+         * @description Apply the chain only to dark images (mean L below the threshold).
+         */
+        AutoConfig: {
+            /**
+             * Only If Dark
+             * @default false
+             */
+            only_if_dark: boolean;
+            /**
+             * Dark Threshold
+             * @default 70
+             */
+            dark_threshold: number;
+        };
+        /**
+         * BlurParams
+         * @description Blur parameters.
+         */
+        BlurParams: {
+            /**
+             * Strength
+             * @description Scales the kernel; higher is stronger.
+             * @default 1
+             */
+            strength: number;
+            /**
+             * Margin
+             * @description Grow each box by this fraction per side.
+             * @default 0.15
+             */
+            margin: number;
+            /**
+             * Passes
+             * @description Blur passes.
+             * @default 2
+             */
+            passes: number;
+        };
         /** Body_import_preset_api_v1_presets_import_post */
         Body_import_preset_api_v1_presets_import_post: {
             /** File */
@@ -856,6 +1350,18 @@ export interface components {
             import_id?: string | null;
             /** Name */
             name?: string | null;
+        };
+        /**
+         * BoxOut
+         * @description One detected region.
+         */
+        BoxOut: {
+            /** Box */
+            box: number[];
+            /** Score */
+            score: number;
+            /** Quad */
+            quad?: number[][] | null;
         };
         /**
          * CancelOut
@@ -909,6 +1415,221 @@ export interface components {
             images: number;
         };
         /**
+         * CompressConfig
+         * @description Config of the `compress` stage.
+         *
+         *     Order inside the stage: resize or letterbox, then quantise, then encode with `format`.
+         *     `skip_if_larger` keeps the input file when nothing changed its size and the new
+         *     encoding came out bigger (common for PNG of photos).
+         */
+        CompressConfig: {
+            resize?: components["schemas"]["app__services__preprocess__compress__engine__resize__Params"] | null;
+            letterbox?: components["schemas"]["app__services__preprocess__compress__engine__letterbox__Params"] | null;
+            /**
+             * Format
+             * @default jpg
+             * @enum {string}
+             */
+            format: "jpg" | "webp" | "avif" | "png";
+            jpeg?: components["schemas"]["app__services__preprocess__compress__engine__jpeg__Params"];
+            webp?: components["schemas"]["app__services__preprocess__compress__engine__webp__Params"];
+            avif?: components["schemas"]["app__services__preprocess__compress__engine__avif__Params"];
+            png?: components["schemas"]["app__services__preprocess__compress__engine__png__Params"];
+            quantize?: components["schemas"]["app__services__preprocess__compress__engine__color_quantization__Params"] | null;
+            /**
+             * Skip If Larger
+             * @default true
+             */
+            skip_if_larger: boolean;
+        };
+        /**
+         * CompressPreviewOut
+         * @description Response of the preview routes.
+         */
+        CompressPreviewOut: {
+            /** Preview Id */
+            preview_id: string;
+            /** Before Url */
+            before_url: string;
+            /** After Url */
+            after_url: string;
+            stats: components["schemas"]["CompressStats"];
+        };
+        /**
+         * CompressStats
+         * @description Numbers under the before/after slider.
+         */
+        CompressStats: {
+            /** Bytes Before */
+            bytes_before: number;
+            /** Bytes After */
+            bytes_after: number;
+            /** Ratio */
+            ratio: number;
+            /** Width Before */
+            width_before: number;
+            /** Height Before */
+            height_before: number;
+            /** Width After */
+            width_after: number;
+            /** Height After */
+            height_after: number;
+            /** Psnr Db */
+            psnr_db?: number | null;
+            /**
+             * Psnr Approx
+             * @default false
+             */
+            psnr_approx: boolean;
+            /** Ssim */
+            ssim?: number | null;
+            /** Encode Ms */
+            encode_ms: number;
+            /** Encoded As */
+            encoded_as: string;
+            /** Steps */
+            steps?: components["schemas"]["StepBytes"][];
+        };
+        /**
+         * DetectIn
+         * @description Body of `POST /preprocess/privacy/detect`.
+         */
+        DetectIn: {
+            image: components["schemas"]["ImageRef"];
+            /** Targets */
+            targets?: ("face" | "plate")[];
+            face?: components["schemas"]["FaceParams"];
+            plate?: components["schemas"]["PlateParams"];
+        };
+        /**
+         * DetectOut
+         * @description Boxes only, nothing blurred.
+         */
+        DetectOut: {
+            /** Faces */
+            faces: components["schemas"]["BoxOut"][];
+            /** Plates */
+            plates: components["schemas"]["BoxOut"][];
+            /** Ms */
+            ms: number;
+        };
+        /**
+         * DownloadIn
+         * @description Body of `POST /preprocess/privacy/models/download`; `confirm` must be true.
+         */
+        DownloadIn: {
+            /** Targets */
+            targets?: ("face" | "plate")[];
+            /**
+             * Confirm
+             * @default false
+             */
+            confirm: boolean;
+        };
+        /**
+         * DownloadOut
+         * @description Response of the download route (the work continues in the background).
+         */
+        DownloadOut: {
+            /** Targets */
+            targets: ("face" | "plate")[];
+            /**
+             * State
+             * @default downloading
+             * @constant
+             */
+            state: "downloading";
+        };
+        /**
+         * EnhanceConfig
+         * @description Config of the `enhance` stage: an ordered op list and the optional dark-only rule.
+         */
+        EnhanceConfig: {
+            /** Ops */
+            ops: components["schemas"]["EnhanceStep"][];
+            auto?: components["schemas"]["AutoConfig"];
+        };
+        /**
+         * EnhanceOpOut
+         * @description One op in `GET /preprocess/enhance/ops`.
+         */
+        EnhanceOpOut: {
+            /** Id */
+            id: string;
+            /** Title */
+            title: string;
+            /** Group */
+            group: string;
+            /** Cost */
+            cost: string;
+            /** Params Schema */
+            params_schema: {
+                [key: string]: unknown;
+            };
+            /** Doc */
+            doc: string;
+        };
+        /**
+         * EnhanceOpsOut
+         * @description Response of `GET /preprocess/enhance/ops`.
+         */
+        EnhanceOpsOut: {
+            /** Items */
+            items: components["schemas"]["EnhanceOpOut"][];
+        };
+        /**
+         * EnhancePreviewOut
+         * @description Response of the preview routes.
+         */
+        EnhancePreviewOut: {
+            /** Preview Id */
+            preview_id: string;
+            /** Before Url */
+            before_url: string;
+            /** After Url */
+            after_url: string;
+            stats: components["schemas"]["EnhanceStats"];
+        };
+        /**
+         * EnhanceStats
+         * @description Numbers shown under the before/after slider (`contrast` is the std of L).
+         */
+        EnhanceStats: {
+            /** Mean L Before */
+            mean_l_before: number;
+            /** Mean L After */
+            mean_l_after: number;
+            /** Contrast Before */
+            contrast_before: number;
+            /** Contrast After */
+            contrast_after: number;
+            /** Psnr Db */
+            psnr_db?: number | null;
+            /** Ssim */
+            ssim?: number | null;
+            /** Ms */
+            ms: number;
+            /**
+             * Skipped
+             * @default false
+             */
+            skipped: boolean;
+            /** Steps */
+            steps?: components["schemas"]["StepStats"][];
+        };
+        /**
+         * EnhanceStep
+         * @description One op of the chain with its (validated and completed) parameters.
+         */
+        EnhanceStep: {
+            /** Op */
+            op: string;
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+        };
+        /**
          * ErrorBody
          * @description Inner object of the error response.
          */
@@ -928,6 +1649,40 @@ export interface components {
          */
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
+        };
+        /**
+         * FaceParams
+         * @description Face detector parameters.
+         */
+        FaceParams: {
+            /**
+             * Score Threshold
+             * @description Lower finds more faces.
+             * @default 0.6
+             */
+            score_threshold: number;
+            /**
+             * Nms Threshold
+             * @default 0.3
+             */
+            nms_threshold: number;
+            /**
+             * Top K
+             * @default 5000
+             */
+            top_k: number;
+            /**
+             * Detect Max Side
+             * @description Longest side the detector sees.
+             * @default 1600
+             */
+            detect_max_side: number;
+            /**
+             * Tile
+             * @description Also search 2x2 overlapping tiles (slower, finds small faces).
+             * @default false
+             */
+            tile: boolean;
         };
         /**
          * FolderIn
@@ -1002,6 +1757,16 @@ export interface components {
              * @enum {string}
              */
             worker: "alive" | "down";
+        };
+        /**
+         * ImageRef
+         * @description One file of an import, as used by every preview body.
+         */
+        ImageRef: {
+            /** Import Id */
+            import_id: string;
+            /** File Id */
+            file_id: string;
         };
         /**
          * ImportAccepted
@@ -1241,6 +2006,17 @@ export interface components {
             } | null;
         };
         /**
+         * OpPreviewIn
+         * @description Body of `POST /preprocess/enhance/ops/{op}/preview`.
+         */
+        OpPreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            /** Params */
+            params?: {
+                [key: string]: unknown;
+            };
+        };
+        /**
          * OutputFile
          * @description One downloadable ZIP.
          */
@@ -1363,6 +2139,34 @@ export interface components {
             message: string;
         };
         /**
+         * PlateParams
+         * @description Plate detector parameters.
+         */
+        PlateParams: {
+            /**
+             * Score Threshold
+             * @description Lower finds more plates.
+             * @default 0.8
+             */
+            score_threshold: number;
+            /**
+             * Nms Threshold
+             * @default 0.3
+             */
+            nms_threshold: number;
+            /**
+             * Top K
+             * @default 1000
+             */
+            top_k: number;
+            /**
+             * Detect Max Side
+             * @description Longest side of the network input.
+             * @default 1280
+             */
+            detect_max_side: number;
+        };
+        /**
          * PresetCreated
          * @description Response of the create and import routes.
          */
@@ -1440,6 +2244,58 @@ export interface components {
             description: string;
             /** Updated At */
             updated_at: string;
+        };
+        /**
+         * PreviewIn
+         * @description Body of `POST /preprocess/privacy/preview`.
+         */
+        PreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            config?: components["schemas"]["PrivacyConfig"];
+        };
+        /**
+         * PreviewStats
+         * @description Numbers under the slider.
+         */
+        PreviewStats: {
+            /** Faces */
+            faces: number;
+            /** Plates */
+            plates: number;
+            /** Ms */
+            ms: number;
+        };
+        /**
+         * PrivacyConfig
+         * @description Config of the `privacy` stage (docs: 08-privacy/README, "Stage config").
+         */
+        PrivacyConfig: {
+            /** Targets */
+            targets?: ("face" | "plate")[];
+            face?: components["schemas"]["FaceParams"];
+            plate?: components["schemas"]["PlateParams"];
+            blur?: components["schemas"]["BlurParams"];
+            /**
+             * Save Masks
+             * @description Write the blurred boxes to `logs/privacy_boxes.jsonl`.
+             * @default false
+             */
+            save_masks: boolean;
+        };
+        /**
+         * PrivacyPreviewOut
+         * @description Response of the preview route: before, after and an overlay with the boxes drawn.
+         */
+        PrivacyPreviewOut: {
+            /** Preview Id */
+            preview_id: string;
+            /** Before Url */
+            before_url: string;
+            /** After Url */
+            after_url: string;
+            /** Overlay Url */
+            overlay_url?: string | null;
+            stats: components["schemas"]["PreviewStats"];
         };
         /**
          * ReExportIn
@@ -1680,6 +2536,32 @@ export interface components {
             totals?: components["schemas"]["TotalsOut"];
         };
         /**
+         * StepBytes
+         * @description Size after one step of a chain (measured by encoding as JPEG q95 unless it is the codec step).
+         */
+        StepBytes: {
+            /** Step */
+            step: string;
+            /** Bytes */
+            bytes: number;
+            /** Width */
+            width: number;
+            /** Height */
+            height: number;
+        };
+        /**
+         * StepStats
+         * @description What one step of a chain did.
+         */
+        StepStats: {
+            /** Op */
+            op: string;
+            /** Ms */
+            ms: number;
+            /** Mean L */
+            mean_l: number;
+        };
+        /**
          * SystemInfoOut
          * @description Response of `GET /system/info`.
          */
@@ -1730,6 +2612,50 @@ export interface components {
         TagsOut: {
             /** Tags */
             tags?: components["schemas"]["TagCount"][];
+        };
+        /**
+         * TargetOut
+         * @description One detector in `GET /preprocess/privacy/targets`.
+         */
+        TargetOut: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "face" | "plate";
+            /** Model */
+            model: string;
+            /** Title */
+            title: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "ready" | "not_downloaded" | "downloading" | "corrupt" | "error";
+            /** Error */
+            error?: string | null;
+            /** License */
+            license: string;
+            /** Source Url */
+            source_url: string;
+            /** Download Url */
+            download_url: string;
+            /** Sha256 */
+            sha256?: string | null;
+            /** Defaults */
+            defaults: {
+                [key: string]: number | boolean;
+            };
+        };
+        /**
+         * TargetsOut
+         * @description Response of the targets route, with the limits note the UI shows.
+         */
+        TargetsOut: {
+            /** Items */
+            items: components["schemas"]["TargetOut"][];
+            /** Note */
+            note: string;
         };
         /**
          * TotalsOut
@@ -1788,6 +2714,210 @@ export interface components {
             frames: number;
             /** Duration S */
             duration_s: number;
+        };
+        /**
+         * Params
+         * @description AVIF parameters.
+         */
+        app__services__preprocess__compress__engine__avif__Params: {
+            /**
+             * Quality
+             * @default 70
+             */
+            quality: number;
+            /**
+             * Speed
+             * @description 0 is slowest and best, 10 is fastest.
+             * @default 6
+             */
+            speed: number;
+            /**
+             * Depth
+             * @default 8
+             * @enum {integer}
+             */
+            depth: 8 | 10 | 12;
+        };
+        /**
+         * Params
+         * @description Quantisation parameters.
+         */
+        app__services__preprocess__compress__engine__color_quantization__Params: {
+            /**
+             * Method
+             * @default kmeans
+             * @enum {string}
+             */
+            method: "kmeans" | "bit_depth";
+            /**
+             * K
+             * @description Palette size (kmeans).
+             * @default 64
+             */
+            k: number;
+            /**
+             * Bits
+             * @description Bits kept per channel (bit_depth).
+             * @default 5
+             */
+            bits: number;
+            /**
+             * Seed
+             * @description RNG seed so a re-run gives the same palette.
+             * @default 42
+             */
+            seed: number;
+        };
+        /**
+         * Params
+         * @description JPEG parameters.
+         */
+        app__services__preprocess__compress__engine__jpeg__Params: {
+            /**
+             * Quality
+             * @default 85
+             */
+            quality: number;
+            /**
+             * Progressive
+             * @default true
+             */
+            progressive: boolean;
+            /**
+             * Optimize
+             * @default true
+             */
+            optimize: boolean;
+            /**
+             * Luma Quality
+             * @description Separate luma quality (libjpeg 7+).
+             */
+            luma_quality?: number | null;
+            /**
+             * Chroma Quality
+             * @description Separate chroma quality (libjpeg 7+).
+             */
+            chroma_quality?: number | null;
+            /**
+             * Sampling
+             * @description Chroma subsampling; empty keeps the encoder default.
+             * @default 420
+             */
+            sampling: ("444" | "422" | "420" | "411" | "440") | null;
+        };
+        /**
+         * Params
+         * @description Letterbox parameters.
+         */
+        app__services__preprocess__compress__engine__letterbox__Params: {
+            /**
+             * Size
+             * @description Output is size x size pixels.
+             * @default 640
+             */
+            size: number;
+            /**
+             * Pad Value
+             * @description Grey level of the padding.
+             * @default 114
+             */
+            pad_value: number;
+            /**
+             * Center
+             * @description Split the padding evenly; off puts the image top-left.
+             * @default true
+             */
+            center: boolean;
+        };
+        /**
+         * Params
+         * @description PNG parameters.
+         */
+        app__services__preprocess__compress__engine__png__Params: {
+            /**
+             * Level
+             * @description Compression level; higher is smaller and slower.
+             * @default 6
+             */
+            level: number;
+            /**
+             * Strategy
+             * @default default
+             * @enum {string}
+             */
+            strategy: "default" | "filtered" | "huffman_only" | "rle" | "fixed";
+        };
+        /**
+         * Params
+         * @description Resize parameters; which fields apply depends on `mode`.
+         */
+        app__services__preprocess__compress__engine__resize__Params: {
+            /**
+             * Mode
+             * @default max_side
+             * @enum {string}
+             */
+            mode: "max_side" | "scale" | "exact";
+            /**
+             * Max Side
+             * @description Longest side in pixels (mode max_side).
+             * @default 1280
+             */
+            max_side: number;
+            /**
+             * Upscale
+             * @description Allow enlarging small images (mode max_side).
+             * @default false
+             */
+            upscale: boolean;
+            /**
+             * Factor
+             * @description Scale factor (mode scale).
+             * @default 0.5
+             */
+            factor: number;
+            /**
+             * Width
+             * @description Target width (mode exact; stretches).
+             */
+            width?: number | null;
+            /**
+             * Height
+             * @description Target height (mode exact; stretches).
+             */
+            height?: number | null;
+        };
+        /**
+         * Params
+         * @description WebP parameters.
+         */
+        app__services__preprocess__compress__engine__webp__Params: {
+            /**
+             * Quality
+             * @default 80
+             */
+            quality: number;
+            /**
+             * Lossless
+             * @default false
+             */
+            lossless: boolean;
+        };
+        /**
+         * ChainPreviewIn
+         * @description Body of `POST /preprocess/compress/chain/preview`.
+         */
+        app__services__preprocess__compress__schemas__ChainPreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            config: components["schemas"]["CompressConfig"];
+        };
+        /**
+         * ChainPreviewIn
+         * @description Body of `POST /preprocess/enhance/chain/preview`.
+         */
+        app__services__preprocess__enhance__schemas__ChainPreviewIn: {
+            image: components["schemas"]["ImageRef"];
+            config: components["schemas"]["EnhanceConfig"];
         };
     };
     responses: never;
@@ -3496,6 +4626,538 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_preview_api_v1_previews__preview_id___kind__webp_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                preview_id: string;
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description WebP image */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/webp": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_ops_api_v1_preprocess_enhance_ops_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnhanceOpsOut"];
+                };
+            };
+        };
+    };
+    preview_op_api_v1_preprocess_enhance_ops__op__preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                op: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnhancePreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_chain_api_v1_preprocess_enhance_chain_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__services__preprocess__enhance__schemas__ChainPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnhancePreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_algorithms_api_v1_preprocess_compress_algorithms_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlgorithmsOut"];
+                };
+            };
+        };
+    };
+    preview_algorithm_api_v1_preprocess_compress_algorithms__algo__preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                algo: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlgoPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompressPreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_chain_api_v1_preprocess_compress_chain_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__services__preprocess__compress__schemas__ChainPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompressPreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_targets_api_v1_preprocess_privacy_targets_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TargetsOut"];
+                };
+            };
+        };
+    };
+    download_models_api_v1_preprocess_privacy_models_download_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DownloadIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadOut"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    detect_api_v1_preprocess_privacy_detect_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DetectIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetectOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_api_v1_preprocess_privacy_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivacyPreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_ops_api_v1_preprocess_augment_ops_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AugmentOpsOut"];
+                };
+            };
+        };
+    };
+    preview_op_api_v1_preprocess_augment_ops__op__preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                op: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AugmentPreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AugmentPreviewOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    plan_api_v1_preprocess_augment_plan_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AugmentPlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AugmentPlanOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description validation_error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

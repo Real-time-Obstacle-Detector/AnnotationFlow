@@ -18,6 +18,16 @@ export type OutputsOut = S["OutputsOut"];
 export type RoboflowConfigOut = S["RoboflowConfigOut"];
 export type RoboflowTestOut = S["RoboflowTestOut"];
 export type LogFile = S["LogFile"];
+export type TargetOut = S["TargetOut"];
+export type TargetsOut = S["TargetsOut"];
+export type PrivacyPreviewOut = S["PrivacyPreviewOut"];
+export type EnhanceOpOut = S["EnhanceOpOut"];
+export type EnhancePreviewOut = S["EnhancePreviewOut"];
+export type AlgorithmOut = S["AlgorithmOut"];
+export type CompressPreviewOut = S["CompressPreviewOut"];
+export type AugmentOpOut = S["AugmentOpOut"];
+export type AugmentPreviewOut = S["AugmentPreviewOut"];
+export type AugmentPlanOut = S["AugmentPlanOut"];
 
 export type Page<T> = { items: T[]; page: number; page_size: number; total: number; total_pages: number };
 
@@ -30,6 +40,34 @@ export const isJobTerminal = (status: string | undefined): boolean => !!status &
 /** Stages shown in the stepper, in run order. */
 export const STAGES = ["import", "validate", "detect", "split", "export"] as const;
 export type StageName = (typeof STAGES)[number];
+
+/** Pre-processing stages that may sit between validate and detect, in run order. */
+export const PRE_STAGES = ["privacy", "enhance", "compress", "augment"] as const;
+export type PreStageName = (typeof PRE_STAGES)[number];
+
+/** One op of the enhance or augment list with its parameters. */
+export interface OpStep {
+  op: string;
+  params: Record<string, unknown>;
+}
+
+export type PrivacyTarget = "face" | "plate";
+export type CompressFormat = "jpg" | "webp" | "avif" | "png";
+
+export interface PreprocessSettings {
+  privacy: { enabled: boolean; targets: PrivacyTarget[]; faceScore: number; plateScore: number; strength: number };
+  enhance: { enabled: boolean; ops: OpStep[]; onlyIfDark: boolean };
+  compress: {
+    enabled: boolean;
+    geometry: "none" | "resize" | "letterbox";
+    geometryParams: Record<string, unknown>;
+    format: CompressFormat;
+    formatParams: Record<string, unknown>;
+    quantize: boolean;
+    quantizeParams: Record<string, unknown>;
+  };
+  augment: { enabled: boolean; seed: number; ops: OpStep[] };
+}
 
 export interface SplitRatios {
   train: number;
@@ -47,4 +85,5 @@ export interface JobSettings {
   formats: ExportFormat[];
   visualize: boolean;
   zip: boolean;
+  preprocess: PreprocessSettings;
 }

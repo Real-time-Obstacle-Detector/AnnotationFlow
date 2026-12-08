@@ -5,19 +5,20 @@ import { useEffect } from "react";
 
 import { useCancelJob, useCreateJob, useJob, useRetryJob } from "../../api/hooks";
 import type { StreamState } from "../../api/sse";
-import { isJobTerminal, STAGES } from "../../api/types";
+import { isJobTerminal, PRE_STAGES, STAGES } from "../../api/types";
 import { Badge, Button, Card, EmptyState, Progress, Stepper } from "../../components/ui";
 import type { Step } from "../../components/ui";
 import { formatSeconds, titleCase } from "../../lib/format";
-import { buildJobRequest, splitSum } from "../../lib/jobRequest";
+import { buildJobRequest, preprocessStages, splitSum } from "../../lib/jobRequest";
 import { useJobLive } from "../job/useJobLive";
 import type { JobLive } from "../job/jobState";
 import { useWorkspace } from "../shell/workspace";
 import { LiveLogTail } from "./LiveLogTail";
 import { PlanSummary } from "./PlanSummary";
 
-export function toSteps(live: JobLive): Step[] {
-  return STAGES.map((id) => {
+export function toSteps(live: JobLive, pre: readonly string[] = []): Step[] {
+  const ids: string[] = STAGES.flatMap((id) => (id === "detect" ? [...PRE_STAGES.filter((p) => pre.includes(p)), id] : [id]));
+  return ids.map((id) => {
     const stage = live.stages[id];
     return { id, label: titleCase(id), state: stage?.state ?? "pending", done: stage?.done, total: stage?.total };
   });
@@ -104,7 +105,7 @@ export function RunPanel() {
               {live.errorCode && ` (${live.errorCode})`}
               {running && live.etaS ? ` · about ${formatSeconds(live.etaS)} left` : ""}
             </p>
-            <Stepper steps={toSteps(live)} />
+            <Stepper steps={toSteps(live, preprocessStages(settings).map((s) => s.name))} />
             {current && current.total > 0 && running && <Progress value={current.done} max={current.total} label="Stage progress" />}
             <LiveLogTail logs={live.logs} dropped={live.dropped} />
           </>

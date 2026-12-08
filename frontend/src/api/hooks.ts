@@ -3,6 +3,11 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 
 import { api } from "./client";
 import type {
+  AlgorithmOut,
+  AugmentOpOut,
+  AugmentPlanOut,
+  AugmentPreviewOut,
+  EnhanceOpOut,
   ImportAccepted,
   ImportFileOut,
   ImportOut,
@@ -18,6 +23,7 @@ import type {
   RoboflowTestOut,
   StatsOut,
   TagCount,
+  TargetsOut,
 } from "./types";
 import { isJobTerminal } from "./types";
 
@@ -233,5 +239,66 @@ export function useLogFiles(jobId: string | null, live: boolean) {
     queryFn: () => api.get<{ files: LogFile[] }>(`/jobs/${jobId}/logs/files`),
     enabled: !!jobId,
     refetchInterval: live ? 5000 : false,
+  });
+}
+
+/* Pre-processing: op listings, previews and the model download. */
+
+export function usePrivacyTargets() {
+  return useQuery({
+    queryKey: ["preprocess", "privacy", "targets"],
+    queryFn: () => api.get<TargetsOut>("/preprocess/privacy/targets"),
+    refetchInterval: (query) => (query.state.data?.items.some((t) => t.state === "downloading") ? 1500 : false),
+  });
+}
+
+export function useDownloadPrivacyModels() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (targets: string[]) => api.post<unknown>("/preprocess/privacy/models/download", { json: { confirm: true, targets } }),
+    onSuccess: () => client.invalidateQueries({ queryKey: ["preprocess", "privacy", "targets"] }),
+  });
+}
+
+export function useEnhanceOps() {
+  return useQuery({
+    queryKey: ["preprocess", "enhance", "ops"],
+    queryFn: () => api.get<{ items: EnhanceOpOut[] }>("/preprocess/enhance/ops"),
+    staleTime: Infinity,
+  });
+}
+
+export function useCompressAlgorithms() {
+  return useQuery({
+    queryKey: ["preprocess", "compress", "algorithms"],
+    queryFn: () => api.get<{ items: AlgorithmOut[] }>("/preprocess/compress/algorithms"),
+    staleTime: Infinity,
+  });
+}
+
+export function useAugmentOps() {
+  return useQuery({
+    queryKey: ["preprocess", "augment", "ops"],
+    queryFn: () => api.get<{ items: AugmentOpOut[] }>("/preprocess/augment/ops"),
+    staleTime: Infinity,
+  });
+}
+
+/** POST a preview body; the result carries the before/after URLs and stats. */
+export function usePreview<T>(path: string) {
+  return useMutation({ mutationFn: (body: unknown) => api.post<T>(path, { json: body }) });
+}
+
+export function useAugmentPlan() {
+  return useMutation({
+    mutationFn: (body: { import_id: string; ops: { op: string; params: Record<string, unknown> }[] }) =>
+      api.post<AugmentPlanOut>("/preprocess/augment/plan", { json: body }),
+  });
+}
+
+export function useAugmentOpPreview() {
+  return useMutation({
+    mutationFn: ({ op, ...body }: { op: string; image: { import_id: string; file_id: string }; params: Record<string, unknown>; seed: number }) =>
+      api.post<AugmentPreviewOut>(`/preprocess/augment/ops/${op}/preview`, { json: body }),
   });
 }

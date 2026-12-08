@@ -2423,6 +2423,683 @@
     }
    }
   },
+  "/api/v1/previews/{preview_id}/{kind}.webp": {
+   "get": {
+    "tags": [
+     "previews"
+    ],
+    "summary": "Get a preview image",
+    "description": "`kind` is `before`, `after` or `overlay`. Previews are kept for one hour.",
+    "operationId": "get_preview_api_v1_previews__preview_id___kind__webp_get",
+    "parameters": [
+     {
+      "name": "preview_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Preview Id"
+      }
+     },
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Kind"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "WebP image",
+      "content": {
+       "image/webp": {}
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/enhance/ops": {
+   "get": {
+    "tags": [
+     "preprocess-enhance"
+    ],
+    "summary": "List the enhancement ops",
+    "description": "Every op with the JSON schema of its parameters (defaults and ranges), in suggested chain order.",
+    "operationId": "list_ops_api_v1_preprocess_enhance_ops_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnhanceOpsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/enhance/ops/{op}/preview": {
+   "post": {
+    "tags": [
+     "preprocess-enhance"
+    ],
+    "summary": "Preview one enhancement op on one image",
+    "description": "`op` is one of `white_balance, gamma, clahe, denoise_nlm, bilateral, unsharp, detail_enhance`. Processing uses at most 1600 px on the long side; the stats compare mean lightness, contrast, PSNR and SSIM.",
+    "operationId": "preview_op_api_v1_preprocess_enhance_ops__op__preview_post",
+    "parameters": [
+     {
+      "name": "op",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Op"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OpPreviewIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnhancePreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/enhance/chain/preview": {
+   "post": {
+    "tags": [
+     "preprocess-enhance"
+    ],
+    "summary": "Preview an ordered chain of ops on one image",
+    "description": "Same response as the single-op preview; `stats.steps` lists each step and `stats.skipped` is true when `auto.only_if_dark` left a bright image untouched.",
+    "operationId": "preview_chain_api_v1_preprocess_enhance_chain_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__services__preprocess__enhance__schemas__ChainPreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EnhancePreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/compress/algorithms": {
+   "get": {
+    "tags": [
+     "preprocess-compress"
+    ],
+    "summary": "List the compression algorithms",
+    "description": "Every algorithm with the JSON schema of its parameters and whether this OpenCV build can run it (AVIF reports `available: false` when libavif is missing).",
+    "operationId": "list_algorithms_api_v1_preprocess_compress_algorithms_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AlgorithmsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/compress/algorithms/{algo}/preview": {
+   "post": {
+    "tags": [
+     "preprocess-compress"
+    ],
+    "summary": "Preview one compression algorithm on one image",
+    "description": "`algo` is one of `resize, letterbox, jpeg, webp, avif, png, chroma_subsampling, color_quantization`. Runs on the full-size image and reports real encoded bytes, PSNR and SSIM.",
+    "operationId": "preview_algorithm_api_v1_preprocess_compress_algorithms__algo__preview_post",
+    "parameters": [
+     {
+      "name": "algo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Algo"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AlgoPreviewIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompressPreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/compress/chain/preview": {
+   "post": {
+    "tags": [
+     "preprocess-compress"
+    ],
+    "summary": "Preview a resize plus codec chain on one image",
+    "description": "Runs the whole `compress` stage config; `stats.steps` lists the bytes after each step.",
+    "operationId": "preview_chain_api_v1_preprocess_compress_chain_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/app__services__preprocess__compress__schemas__ChainPreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CompressPreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/privacy/targets": {
+   "get": {
+    "tags": [
+     "preprocess-privacy"
+    ],
+    "summary": "List the privacy detectors and their model state",
+    "description": "Face and plate detectors with state (`ready`, `not_downloaded`, `downloading`, `corrupt`, `error`), licence, source and the sha256 recorded at first download.",
+    "operationId": "list_targets_api_v1_preprocess_privacy_targets_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TargetsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/privacy/models/download": {
+   "post": {
+    "tags": [
+     "preprocess-privacy"
+    ],
+    "summary": "Download the privacy model files",
+    "description": "Fetches the YuNet and LPD-YuNet weights (under 1 MB each) from Hugging Face into the models folder. Requires `confirm: true`; poll `GET /preprocess/privacy/targets` for the state. The sha256 is recorded at the first download.",
+    "operationId": "download_models_api_v1_preprocess_privacy_models_download_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DownloadIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/privacy/detect": {
+   "post": {
+    "tags": [
+     "preprocess-privacy"
+    ],
+    "summary": "Detect faces and plates on one image",
+    "description": "Returns boxes only (plates also carry their four corners); nothing is blurred.",
+    "operationId": "detect_api_v1_preprocess_privacy_detect_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DetectIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DetectOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/privacy/preview": {
+   "post": {
+    "tags": [
+     "preprocess-privacy"
+    ],
+    "summary": "Preview the blur on one image",
+    "description": "Before and after images plus an overlay with the detected boxes drawn (not blurred).",
+    "operationId": "preview_api_v1_preprocess_privacy_preview_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PrivacyPreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/augment/ops": {
+   "get": {
+    "tags": [
+     "preprocess-augment"
+    ],
+    "summary": "List the augmentation ops",
+    "description": "Every op with the JSON schema of its parameters, its variants (each variant is its own copy set) and UI hints.",
+    "operationId": "list_ops_api_v1_preprocess_augment_ops_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AugmentOpsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/augment/ops/{op}/preview": {
+   "post": {
+    "tags": [
+     "preprocess-augment"
+    ],
+    "summary": "Preview one augmentation op on one image",
+    "description": "`op` is one of `flip, rotate, noise, brightness_contrast, gamma, hsv_shift, gaussian_blur, motion_blur, median_blur`. Send fixed `params` or `random` ranges plus a `seed`; the response lists the sampled parameters.",
+    "operationId": "preview_op_api_v1_preprocess_augment_ops__op__preview_post",
+    "parameters": [
+     {
+      "name": "op",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Op"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AugmentPreviewIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AugmentPreviewOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/preprocess/augment/plan": {
+   "post": {
+    "tags": [
+     "preprocess-augment"
+    ],
+    "summary": "Predict the image count of an augmentation",
+    "description": "Every op entry makes one full copy set, so `images_out = images_in x (1 + ops)`.",
+    "operationId": "plan_api_v1_preprocess_augment_plan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AugmentPlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AugmentPlanOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "validation_error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/sources/roboflow/config": {
    "get": {
     "tags": [
@@ -2731,6 +3408,457 @@
  },
  "components": {
   "schemas": {
+   "AlgoPreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "params": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "title": "AlgoPreviewIn",
+    "description": "Body of `POST /preprocess/compress/algorithms/{algo}/preview`."
+   },
+   "AlgorithmOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "group": {
+      "type": "string",
+      "title": "Group"
+     },
+     "available": {
+      "type": "boolean",
+      "title": "Available"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "lossy": {
+      "type": "boolean",
+      "title": "Lossy"
+     },
+     "cost": {
+      "type": "string",
+      "title": "Cost"
+     },
+     "hint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hint"
+     },
+     "params_schema": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params Schema"
+     },
+     "doc": {
+      "type": "string",
+      "title": "Doc"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "group",
+     "available",
+     "lossy",
+     "cost",
+     "params_schema",
+     "doc"
+    ],
+    "title": "AlgorithmOut",
+    "description": "One algorithm in `GET /preprocess/compress/algorithms`."
+   },
+   "AlgorithmsOut": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AlgorithmOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "AlgorithmsOut",
+    "description": "Response of the listing."
+   },
+   "AugmentOp": {
+    "properties": {
+     "op": {
+      "type": "string",
+      "title": "Op"
+     },
+     "params": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params"
+     },
+     "random": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "items": {
+          "type": "number"
+         },
+         "type": "array"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Random"
+     }
+    },
+    "type": "object",
+    "required": [
+     "op"
+    ],
+    "title": "AugmentOp",
+    "description": "One op entry: fixed `params`, optional `random` ranges (`{\"sigma\": [5, 15]}`) sampled per image."
+   },
+   "AugmentOpOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "group": {
+      "type": "string",
+      "title": "Group"
+     },
+     "variants": {
+      "anyOf": [
+       {
+        "items": {
+         "anyOf": [
+          {
+           "type": "string"
+          },
+          {
+           "type": "integer"
+          }
+         ]
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Variants"
+     },
+     "hint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hint"
+     },
+     "variant_hints": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Variant Hints"
+     },
+     "geometric": {
+      "type": "boolean",
+      "title": "Geometric"
+     },
+     "params_schema": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params Schema"
+     },
+     "doc": {
+      "type": "string",
+      "title": "Doc"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "group",
+     "geometric",
+     "params_schema",
+     "doc"
+    ],
+    "title": "AugmentOpOut",
+    "description": "One op in `GET /preprocess/augment/ops`."
+   },
+   "AugmentOpsOut": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/AugmentOpOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "AugmentOpsOut",
+    "description": "Response of the listing."
+   },
+   "AugmentPlanIn": {
+    "properties": {
+     "import_id": {
+      "type": "string",
+      "title": "Import Id"
+     },
+     "ops": {
+      "items": {
+       "$ref": "#/components/schemas/AugmentOp"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Ops"
+     }
+    },
+    "type": "object",
+    "required": [
+     "import_id",
+     "ops"
+    ],
+    "title": "AugmentPlanIn",
+    "description": "Body of `POST /preprocess/augment/plan`."
+   },
+   "AugmentPlanOut": {
+    "properties": {
+     "images_in": {
+      "type": "integer",
+      "title": "Images In"
+     },
+     "images_out": {
+      "type": "integer",
+      "title": "Images Out"
+     },
+     "per_op": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Per Op"
+     },
+     "warnings": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Warnings"
+     }
+    },
+    "type": "object",
+    "required": [
+     "images_in",
+     "images_out",
+     "per_op"
+    ],
+    "title": "AugmentPlanOut",
+    "description": "How many images the augmentation makes (D28, D31)."
+   },
+   "AugmentPreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "params": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Params"
+     },
+     "random": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "items": {
+          "type": "number"
+         },
+         "type": "array"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Random"
+     },
+     "seed": {
+      "type": "integer",
+      "title": "Seed",
+      "default": 42
+     }
+    },
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "title": "AugmentPreviewIn",
+    "description": "Body of `POST /preprocess/augment/ops/{op}/preview`."
+   },
+   "AugmentPreviewOut": {
+    "properties": {
+     "preview_id": {
+      "type": "string",
+      "title": "Preview Id"
+     },
+     "before_url": {
+      "type": "string",
+      "title": "Before Url"
+     },
+     "after_url": {
+      "type": "string",
+      "title": "After Url"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/AugmentPreviewStats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "preview_id",
+     "before_url",
+     "after_url",
+     "stats"
+    ],
+    "title": "AugmentPreviewOut",
+    "description": "Response of the preview route."
+   },
+   "AugmentPreviewStats": {
+    "properties": {
+     "ms": {
+      "type": "number",
+      "title": "Ms"
+     },
+     "sampled_params": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Sampled Params"
+     },
+     "width": {
+      "type": "integer",
+      "title": "Width"
+     },
+     "height": {
+      "type": "integer",
+      "title": "Height"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ms",
+     "sampled_params",
+     "width",
+     "height"
+    ],
+    "title": "AugmentPreviewStats",
+    "description": "What the preview did."
+   },
+   "AutoConfig": {
+    "properties": {
+     "only_if_dark": {
+      "type": "boolean",
+      "title": "Only If Dark",
+      "default": false
+     },
+     "dark_threshold": {
+      "type": "number",
+      "maximum": 254.0,
+      "minimum": 1.0,
+      "title": "Dark Threshold",
+      "default": 70.0
+     }
+    },
+    "type": "object",
+    "title": "AutoConfig",
+    "description": "Apply the chain only to dark images (mean L below the threshold)."
+   },
+   "BlurParams": {
+    "properties": {
+     "strength": {
+      "type": "number",
+      "maximum": 3.0,
+      "minimum": 0.1,
+      "title": "Strength",
+      "description": "Scales the kernel; higher is stronger.",
+      "default": 1.0
+     },
+     "margin": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Margin",
+      "description": "Grow each box by this fraction per side.",
+      "default": 0.15
+     },
+     "passes": {
+      "type": "integer",
+      "maximum": 4.0,
+      "minimum": 1.0,
+      "title": "Passes",
+      "description": "Blur passes.",
+      "default": 2
+     }
+    },
+    "type": "object",
+    "title": "BlurParams",
+    "description": "Blur parameters."
+   },
    "Body_import_preset_api_v1_presets_import_post": {
     "properties": {
      "file": {
@@ -2812,6 +3940,45 @@
     ],
     "title": "Body_upload_files_api_v1_imports_upload_post"
    },
+   "BoxOut": {
+    "properties": {
+     "box": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Box"
+     },
+     "score": {
+      "type": "number",
+      "title": "Score"
+     },
+     "quad": {
+      "anyOf": [
+       {
+        "items": {
+         "items": {
+          "type": "number"
+         },
+         "type": "array"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quad"
+     }
+    },
+    "type": "object",
+    "required": [
+     "box",
+     "score"
+    ],
+    "title": "BoxOut",
+    "description": "One detected region."
+   },
    "CancelOut": {
     "properties": {
      "status": {
@@ -2889,6 +4056,492 @@
     "title": "ClassOut",
     "description": "Boxes of one class per split and the number of images that contain it."
    },
+   "CompressConfig": {
+    "properties": {
+     "resize": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/app__services__preprocess__compress__engine__resize__Params"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "letterbox": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/app__services__preprocess__compress__engine__letterbox__Params"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "jpg",
+       "webp",
+       "avif",
+       "png"
+      ],
+      "title": "Format",
+      "default": "jpg"
+     },
+     "jpeg": {
+      "$ref": "#/components/schemas/app__services__preprocess__compress__engine__jpeg__Params"
+     },
+     "webp": {
+      "$ref": "#/components/schemas/app__services__preprocess__compress__engine__webp__Params"
+     },
+     "avif": {
+      "$ref": "#/components/schemas/app__services__preprocess__compress__engine__avif__Params"
+     },
+     "png": {
+      "$ref": "#/components/schemas/app__services__preprocess__compress__engine__png__Params"
+     },
+     "quantize": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/app__services__preprocess__compress__engine__color_quantization__Params"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "skip_if_larger": {
+      "type": "boolean",
+      "title": "Skip If Larger",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "CompressConfig",
+    "description": "Config of the `compress` stage.\n\nOrder inside the stage: resize or letterbox, then quantise, then encode with `format`.\n`skip_if_larger` keeps the input file when nothing changed its size and the new\nencoding came out bigger (common for PNG of photos)."
+   },
+   "CompressPreviewOut": {
+    "properties": {
+     "preview_id": {
+      "type": "string",
+      "title": "Preview Id"
+     },
+     "before_url": {
+      "type": "string",
+      "title": "Before Url"
+     },
+     "after_url": {
+      "type": "string",
+      "title": "After Url"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/CompressStats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "preview_id",
+     "before_url",
+     "after_url",
+     "stats"
+    ],
+    "title": "CompressPreviewOut",
+    "description": "Response of the preview routes."
+   },
+   "CompressStats": {
+    "properties": {
+     "bytes_before": {
+      "type": "integer",
+      "title": "Bytes Before"
+     },
+     "bytes_after": {
+      "type": "integer",
+      "title": "Bytes After"
+     },
+     "ratio": {
+      "type": "number",
+      "title": "Ratio"
+     },
+     "width_before": {
+      "type": "integer",
+      "title": "Width Before"
+     },
+     "height_before": {
+      "type": "integer",
+      "title": "Height Before"
+     },
+     "width_after": {
+      "type": "integer",
+      "title": "Width After"
+     },
+     "height_after": {
+      "type": "integer",
+      "title": "Height After"
+     },
+     "psnr_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Psnr Db"
+     },
+     "psnr_approx": {
+      "type": "boolean",
+      "title": "Psnr Approx",
+      "default": false
+     },
+     "ssim": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ssim"
+     },
+     "encode_ms": {
+      "type": "number",
+      "title": "Encode Ms"
+     },
+     "encoded_as": {
+      "type": "string",
+      "title": "Encoded As"
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/StepBytes"
+      },
+      "type": "array",
+      "title": "Steps"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bytes_before",
+     "bytes_after",
+     "ratio",
+     "width_before",
+     "height_before",
+     "width_after",
+     "height_after",
+     "encode_ms",
+     "encoded_as"
+    ],
+    "title": "CompressStats",
+    "description": "Numbers under the before/after slider."
+   },
+   "DetectIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "targets": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "face",
+        "plate"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Targets"
+     },
+     "face": {
+      "$ref": "#/components/schemas/FaceParams"
+     },
+     "plate": {
+      "$ref": "#/components/schemas/PlateParams"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "title": "DetectIn",
+    "description": "Body of `POST /preprocess/privacy/detect`."
+   },
+   "DetectOut": {
+    "properties": {
+     "faces": {
+      "items": {
+       "$ref": "#/components/schemas/BoxOut"
+      },
+      "type": "array",
+      "title": "Faces"
+     },
+     "plates": {
+      "items": {
+       "$ref": "#/components/schemas/BoxOut"
+      },
+      "type": "array",
+      "title": "Plates"
+     },
+     "ms": {
+      "type": "number",
+      "title": "Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "faces",
+     "plates",
+     "ms"
+    ],
+    "title": "DetectOut",
+    "description": "Boxes only, nothing blurred."
+   },
+   "DownloadIn": {
+    "properties": {
+     "targets": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "face",
+        "plate"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Targets"
+     },
+     "confirm": {
+      "type": "boolean",
+      "title": "Confirm",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "DownloadIn",
+    "description": "Body of `POST /preprocess/privacy/models/download`; `confirm` must be true."
+   },
+   "DownloadOut": {
+    "properties": {
+     "targets": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "face",
+        "plate"
+       ]
+      },
+      "type": "array",
+      "title": "Targets"
+     },
+     "state": {
+      "type": "string",
+      "const": "downloading",
+      "title": "State",
+      "default": "downloading"
+     }
+    },
+    "type": "object",
+    "required": [
+     "targets"
+    ],
+    "title": "DownloadOut",
+    "description": "Response of the download route (the work continues in the background)."
+   },
+   "EnhanceConfig": {
+    "properties": {
+     "ops": {
+      "items": {
+       "$ref": "#/components/schemas/EnhanceStep"
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Ops"
+     },
+     "auto": {
+      "$ref": "#/components/schemas/AutoConfig"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ops"
+    ],
+    "title": "EnhanceConfig",
+    "description": "Config of the `enhance` stage: an ordered op list and the optional dark-only rule."
+   },
+   "EnhanceOpOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "group": {
+      "type": "string",
+      "title": "Group"
+     },
+     "cost": {
+      "type": "string",
+      "title": "Cost"
+     },
+     "params_schema": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params Schema"
+     },
+     "doc": {
+      "type": "string",
+      "title": "Doc"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "group",
+     "cost",
+     "params_schema",
+     "doc"
+    ],
+    "title": "EnhanceOpOut",
+    "description": "One op in `GET /preprocess/enhance/ops`."
+   },
+   "EnhanceOpsOut": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/EnhanceOpOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "EnhanceOpsOut",
+    "description": "Response of `GET /preprocess/enhance/ops`."
+   },
+   "EnhancePreviewOut": {
+    "properties": {
+     "preview_id": {
+      "type": "string",
+      "title": "Preview Id"
+     },
+     "before_url": {
+      "type": "string",
+      "title": "Before Url"
+     },
+     "after_url": {
+      "type": "string",
+      "title": "After Url"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/EnhanceStats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "preview_id",
+     "before_url",
+     "after_url",
+     "stats"
+    ],
+    "title": "EnhancePreviewOut",
+    "description": "Response of the preview routes."
+   },
+   "EnhanceStats": {
+    "properties": {
+     "mean_l_before": {
+      "type": "number",
+      "title": "Mean L Before"
+     },
+     "mean_l_after": {
+      "type": "number",
+      "title": "Mean L After"
+     },
+     "contrast_before": {
+      "type": "number",
+      "title": "Contrast Before"
+     },
+     "contrast_after": {
+      "type": "number",
+      "title": "Contrast After"
+     },
+     "psnr_db": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Psnr Db"
+     },
+     "ssim": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ssim"
+     },
+     "ms": {
+      "type": "number",
+      "title": "Ms"
+     },
+     "skipped": {
+      "type": "boolean",
+      "title": "Skipped",
+      "default": false
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/StepStats"
+      },
+      "type": "array",
+      "title": "Steps"
+     }
+    },
+    "type": "object",
+    "required": [
+     "mean_l_before",
+     "mean_l_after",
+     "contrast_before",
+     "contrast_after",
+     "ms"
+    ],
+    "title": "EnhanceStats",
+    "description": "Numbers shown under the before/after slider (`contrast` is the std of L)."
+   },
+   "EnhanceStep": {
+    "properties": {
+     "op": {
+      "type": "string",
+      "title": "Op"
+     },
+     "params": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params"
+     }
+    },
+    "type": "object",
+    "required": [
+     "op"
+    ],
+    "title": "EnhanceStep",
+    "description": "One op of the chain with its (validated and completed) parameters."
+   },
    "ErrorBody": {
     "properties": {
      "code": {
@@ -2932,6 +4585,49 @@
     ],
     "title": "ErrorResponse",
     "description": "Error response model used in OpenAPI `responses=`."
+   },
+   "FaceParams": {
+    "properties": {
+     "score_threshold": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.05,
+      "title": "Score Threshold",
+      "description": "Lower finds more faces.",
+      "default": 0.6
+     },
+     "nms_threshold": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.05,
+      "title": "Nms Threshold",
+      "default": 0.3
+     },
+     "top_k": {
+      "type": "integer",
+      "maximum": 50000.0,
+      "minimum": 1.0,
+      "title": "Top K",
+      "default": 5000
+     },
+     "detect_max_side": {
+      "type": "integer",
+      "maximum": 8192.0,
+      "minimum": 320.0,
+      "title": "Detect Max Side",
+      "description": "Longest side the detector sees.",
+      "default": 1600
+     },
+     "tile": {
+      "type": "boolean",
+      "title": "Tile",
+      "description": "Also search 2x2 overlapping tiles (slower, finds small faces).",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "FaceParams",
+    "description": "Face detector parameters."
    },
    "FolderIn": {
     "properties": {
@@ -3093,6 +4789,25 @@
     ],
     "title": "HealthOut",
     "description": "Response of `GET /health`."
+   },
+   "ImageRef": {
+    "properties": {
+     "import_id": {
+      "type": "string",
+      "title": "Import Id"
+     },
+     "file_id": {
+      "type": "string",
+      "title": "File Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "import_id",
+     "file_id"
+    ],
+    "title": "ImageRef",
+    "description": "One file of an import, as used by every preview body."
    },
    "ImportAccepted": {
     "properties": {
@@ -3703,6 +5418,24 @@
     "title": "LogRecord",
     "description": "One JSONL log record."
    },
+   "OpPreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "params": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Params"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "title": "OpPreviewIn",
+    "description": "Body of `POST /preprocess/enhance/ops/{op}/preview`."
+   },
    "OutputFile": {
     "properties": {
      "ready": {
@@ -4012,6 +5745,43 @@
     "title": "PlanWarning",
     "description": "A pre-run warning shown in the Run dialog (D11: warn only)."
    },
+   "PlateParams": {
+    "properties": {
+     "score_threshold": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.05,
+      "title": "Score Threshold",
+      "description": "Lower finds more plates.",
+      "default": 0.8
+     },
+     "nms_threshold": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.05,
+      "title": "Nms Threshold",
+      "default": 0.3
+     },
+     "top_k": {
+      "type": "integer",
+      "maximum": 50000.0,
+      "minimum": 1.0,
+      "title": "Top K",
+      "default": 1000
+     },
+     "detect_max_side": {
+      "type": "integer",
+      "maximum": 4096.0,
+      "minimum": 320.0,
+      "title": "Detect Max Side",
+      "description": "Longest side of the network input.",
+      "default": 1280
+     }
+    },
+    "type": "object",
+    "title": "PlateParams",
+    "description": "Plate detector parameters."
+   },
    "PresetCreated": {
     "properties": {
      "id": {
@@ -4166,6 +5936,119 @@
     ],
     "title": "PresetSummary",
     "description": "List item."
+   },
+   "PreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "config": {
+      "$ref": "#/components/schemas/PrivacyConfig"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image"
+    ],
+    "title": "PreviewIn",
+    "description": "Body of `POST /preprocess/privacy/preview`."
+   },
+   "PreviewStats": {
+    "properties": {
+     "faces": {
+      "type": "integer",
+      "title": "Faces"
+     },
+     "plates": {
+      "type": "integer",
+      "title": "Plates"
+     },
+     "ms": {
+      "type": "number",
+      "title": "Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "faces",
+     "plates",
+     "ms"
+    ],
+    "title": "PreviewStats",
+    "description": "Numbers under the slider."
+   },
+   "PrivacyConfig": {
+    "properties": {
+     "targets": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "face",
+        "plate"
+       ]
+      },
+      "type": "array",
+      "minItems": 1,
+      "title": "Targets"
+     },
+     "face": {
+      "$ref": "#/components/schemas/FaceParams"
+     },
+     "plate": {
+      "$ref": "#/components/schemas/PlateParams"
+     },
+     "blur": {
+      "$ref": "#/components/schemas/BlurParams"
+     },
+     "save_masks": {
+      "type": "boolean",
+      "title": "Save Masks",
+      "description": "Write the blurred boxes to `logs/privacy_boxes.jsonl`.",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "PrivacyConfig",
+    "description": "Config of the `privacy` stage (docs: 08-privacy/README, \"Stage config\")."
+   },
+   "PrivacyPreviewOut": {
+    "properties": {
+     "preview_id": {
+      "type": "string",
+      "title": "Preview Id"
+     },
+     "before_url": {
+      "type": "string",
+      "title": "Before Url"
+     },
+     "after_url": {
+      "type": "string",
+      "title": "After Url"
+     },
+     "overlay_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Overlay Url"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/PreviewStats"
+     }
+    },
+    "type": "object",
+    "required": [
+     "preview_id",
+     "before_url",
+     "after_url",
+     "stats"
+    ],
+    "title": "PrivacyPreviewOut",
+    "description": "Response of the preview route: before, after and an overlay with the boxes drawn."
    },
    "ReExportIn": {
     "properties": {
@@ -4717,6 +6600,59 @@
     "title": "StatsOut",
     "description": "Response of `GET /jobs/{id}/stats`; available while the job runs (`partial`) and after."
    },
+   "StepBytes": {
+    "properties": {
+     "step": {
+      "type": "string",
+      "title": "Step"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "width": {
+      "type": "integer",
+      "title": "Width"
+     },
+     "height": {
+      "type": "integer",
+      "title": "Height"
+     }
+    },
+    "type": "object",
+    "required": [
+     "step",
+     "bytes",
+     "width",
+     "height"
+    ],
+    "title": "StepBytes",
+    "description": "Size after one step of a chain (measured by encoding as JPEG q95 unless it is the codec step)."
+   },
+   "StepStats": {
+    "properties": {
+     "op": {
+      "type": "string",
+      "title": "Op"
+     },
+     "ms": {
+      "type": "number",
+      "title": "Ms"
+     },
+     "mean_l": {
+      "type": "number",
+      "title": "Mean L"
+     }
+    },
+    "type": "object",
+    "required": [
+     "op",
+     "ms",
+     "mean_l"
+    ],
+    "title": "StepStats",
+    "description": "What one step of a chain did."
+   },
    "SystemInfoOut": {
     "properties": {
      "os": {
@@ -4817,6 +6753,123 @@
     "type": "object",
     "title": "TagsOut",
     "description": "Response of `GET /jobs/{id}/logs/tags`."
+   },
+   "TargetOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "enum": [
+       "face",
+       "plate"
+      ],
+      "title": "Id"
+     },
+     "model": {
+      "type": "string",
+      "title": "Model"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "not_downloaded",
+       "downloading",
+       "corrupt",
+       "error"
+      ],
+      "title": "State"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "license": {
+      "type": "string",
+      "title": "License"
+     },
+     "source_url": {
+      "type": "string",
+      "title": "Source Url"
+     },
+     "download_url": {
+      "type": "string",
+      "title": "Download Url"
+     },
+     "sha256": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sha256"
+     },
+     "defaults": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "boolean"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Defaults"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "model",
+     "title",
+     "state",
+     "license",
+     "source_url",
+     "download_url",
+     "defaults"
+    ],
+    "title": "TargetOut",
+    "description": "One detector in `GET /preprocess/privacy/targets`."
+   },
+   "TargetsOut": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/TargetOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "note"
+    ],
+    "title": "TargetsOut",
+    "description": "Response of the targets route, with the limits note the UI shows."
    },
    "TotalsOut": {
     "properties": {
@@ -4929,6 +6982,324 @@
     ],
     "title": "VideoInfoOut",
     "description": "Video facts returned when a video import is accepted."
+   },
+   "app__services__preprocess__compress__engine__avif__Params": {
+    "properties": {
+     "quality": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Quality",
+      "default": 70
+     },
+     "speed": {
+      "type": "integer",
+      "maximum": 10.0,
+      "minimum": 0.0,
+      "title": "Speed",
+      "description": "0 is slowest and best, 10 is fastest.",
+      "default": 6
+     },
+     "depth": {
+      "type": "integer",
+      "enum": [
+       8,
+       10,
+       12
+      ],
+      "title": "Depth",
+      "default": 8
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "AVIF parameters."
+   },
+   "app__services__preprocess__compress__engine__color_quantization__Params": {
+    "properties": {
+     "method": {
+      "type": "string",
+      "enum": [
+       "kmeans",
+       "bit_depth"
+      ],
+      "title": "Method",
+      "default": "kmeans"
+     },
+     "k": {
+      "type": "integer",
+      "maximum": 256.0,
+      "minimum": 2.0,
+      "title": "K",
+      "description": "Palette size (kmeans).",
+      "default": 64
+     },
+     "bits": {
+      "type": "integer",
+      "maximum": 7.0,
+      "minimum": 1.0,
+      "title": "Bits",
+      "description": "Bits kept per channel (bit_depth).",
+      "default": 5
+     },
+     "seed": {
+      "type": "integer",
+      "title": "Seed",
+      "description": "RNG seed so a re-run gives the same palette.",
+      "default": 42
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "Quantisation parameters."
+   },
+   "app__services__preprocess__compress__engine__jpeg__Params": {
+    "properties": {
+     "quality": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 0.0,
+      "title": "Quality",
+      "default": 85
+     },
+     "progressive": {
+      "type": "boolean",
+      "title": "Progressive",
+      "default": true
+     },
+     "optimize": {
+      "type": "boolean",
+      "title": "Optimize",
+      "default": true
+     },
+     "luma_quality": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Luma Quality",
+      "description": "Separate luma quality (libjpeg 7+)."
+     },
+     "chroma_quality": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chroma Quality",
+      "description": "Separate chroma quality (libjpeg 7+)."
+     },
+     "sampling": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "444",
+         "422",
+         "420",
+         "411",
+         "440"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sampling",
+      "description": "Chroma subsampling; empty keeps the encoder default.",
+      "default": "420"
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "JPEG parameters."
+   },
+   "app__services__preprocess__compress__engine__letterbox__Params": {
+    "properties": {
+     "size": {
+      "type": "integer",
+      "maximum": 4096.0,
+      "minimum": 32.0,
+      "title": "Size",
+      "description": "Output is size x size pixels.",
+      "default": 640
+     },
+     "pad_value": {
+      "type": "integer",
+      "maximum": 255.0,
+      "minimum": 0.0,
+      "title": "Pad Value",
+      "description": "Grey level of the padding.",
+      "default": 114
+     },
+     "center": {
+      "type": "boolean",
+      "title": "Center",
+      "description": "Split the padding evenly; off puts the image top-left.",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "Letterbox parameters."
+   },
+   "app__services__preprocess__compress__engine__png__Params": {
+    "properties": {
+     "level": {
+      "type": "integer",
+      "maximum": 9.0,
+      "minimum": 0.0,
+      "title": "Level",
+      "description": "Compression level; higher is smaller and slower.",
+      "default": 6
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "default",
+       "filtered",
+       "huffman_only",
+       "rle",
+       "fixed"
+      ],
+      "title": "Strategy",
+      "default": "default"
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "PNG parameters."
+   },
+   "app__services__preprocess__compress__engine__resize__Params": {
+    "properties": {
+     "mode": {
+      "type": "string",
+      "enum": [
+       "max_side",
+       "scale",
+       "exact"
+      ],
+      "title": "Mode",
+      "default": "max_side"
+     },
+     "max_side": {
+      "type": "integer",
+      "maximum": 8192.0,
+      "minimum": 64.0,
+      "title": "Max Side",
+      "description": "Longest side in pixels (mode max_side).",
+      "default": 1280
+     },
+     "upscale": {
+      "type": "boolean",
+      "title": "Upscale",
+      "description": "Allow enlarging small images (mode max_side).",
+      "default": false
+     },
+     "factor": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.1,
+      "title": "Factor",
+      "description": "Scale factor (mode scale).",
+      "default": 0.5
+     },
+     "width": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 16384.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Width",
+      "description": "Target width (mode exact; stretches)."
+     },
+     "height": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 16384.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Height",
+      "description": "Target height (mode exact; stretches)."
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "Resize parameters; which fields apply depends on `mode`."
+   },
+   "app__services__preprocess__compress__engine__webp__Params": {
+    "properties": {
+     "quality": {
+      "type": "integer",
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Quality",
+      "default": 80
+     },
+     "lossless": {
+      "type": "boolean",
+      "title": "Lossless",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "Params",
+    "description": "WebP parameters."
+   },
+   "app__services__preprocess__compress__schemas__ChainPreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "config": {
+      "$ref": "#/components/schemas/CompressConfig"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image",
+     "config"
+    ],
+    "title": "ChainPreviewIn",
+    "description": "Body of `POST /preprocess/compress/chain/preview`."
+   },
+   "app__services__preprocess__enhance__schemas__ChainPreviewIn": {
+    "properties": {
+     "image": {
+      "$ref": "#/components/schemas/ImageRef"
+     },
+     "config": {
+      "$ref": "#/components/schemas/EnhanceConfig"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image",
+     "config"
+    ],
+    "title": "ChainPreviewIn",
+    "description": "Body of `POST /preprocess/enhance/chain/preview`."
    }
   }
  }
