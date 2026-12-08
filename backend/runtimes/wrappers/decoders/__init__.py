@@ -6,7 +6,7 @@ from collections.abc import Callable
 
 import numpy as np
 
-from runtimes.types import Decoded, DecodeOptions, PredictParams, PrepMeta
+from runtimes.datatypes import Decoded, DecodeOptions, PredictParams, PrepMeta
 from runtimes.wrappers.decoders.detr import decode_detr
 from runtimes.wrappers.decoders.ssd import decode_ssd
 from runtimes.wrappers.decoders.yolo import decode_yolo_e2e, decode_yolo_v5, decode_yolo_v8, decode_yolox

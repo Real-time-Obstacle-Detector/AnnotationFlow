@@ -89,6 +89,9 @@ class Settings(BaseSettings):
     import_max_request_bytes: int = 2 * 1024**3
     gdrive_max_files: int = 5000
 
+    # Runtime hosts (docs: 05-model-wrappers).
+    host_idle_timeout_s: float = 300.0
+
     model_config = SettingsConfigDict(env_file=(".env", "../.env"), env_file_encoding="utf-8", extra="ignore")
 
     @property

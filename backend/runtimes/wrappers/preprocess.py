@@ -5,8 +5,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from runtimes.datatypes import PrepMeta
 from runtimes.spec import InputConfig
-from runtimes.types import PrepMeta
 
 NUMPY_DTYPES = {"float32": np.float32, "float16": np.float16, "uint8": np.uint8, "int8": np.int8}
 

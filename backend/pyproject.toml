@@ -63,7 +63,7 @@ files = ["app", "runtimes"]
 [[tool.mypy.overrides]]
 module = [
   "inference_sdk.*", "pillow_heif.*", "psutil.*", "alembic.*", "onnxruntime.*", "torch.*", "ultralytics.*",
-  "tensorflow.*", "keras.*", "ai_edge_litert.*", "transformers.*", "rfdetr.*", "onnx.*",
+  "tensorflow.*", "keras.*", "ai_edge_litert.*", "transformers.*", "rfdetr.*", "onnx.*", "torchvision.*",
 ]
 ignore_missing_imports = true
 

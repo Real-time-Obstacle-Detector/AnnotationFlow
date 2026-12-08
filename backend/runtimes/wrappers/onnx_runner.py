@@ -7,9 +7,9 @@ from typing import Any
 
 import numpy as np
 
+from runtimes.datatypes import RunnerInfo
 from runtimes.devices import select_onnx_providers
 from runtimes.spec import InputConfig
-from runtimes.types import RunnerInfo
 from runtimes.wrappers.base import ModelLoadError, PredictError, TensorRunner
 
 

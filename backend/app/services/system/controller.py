@@ -10,6 +10,7 @@ from sqlalchemy import Engine, text
 from app import __version__
 from app.core.config import Settings
 from app.core.errors import ApiError
+from app.core.ports import runtimes_port
 from app.core.timeutil import utcnow
 from app.services.system import repository, service
 from app.services.system.schemas import HealthOut, RuntimeStatus, SettingsOut, SettingsPatch, SystemInfoOut
@@ -35,14 +36,18 @@ def health(engine: Engine, settings: Settings) -> HealthOut:
     return HealthOut(version=__version__, db=db, worker="alive" if alive else "down")
 
 
-def system_info(engine: Engine) -> SystemInfoOut:
-    """`GET /system/info`; runtime envs are all `installed: false` until Phase 3."""
+def system_info(engine: Engine, settings: Settings) -> SystemInfoOut:
+    """`GET /system/info`: machine facts plus the install state and devices of each runtime env."""
     gpus = service.detect_gpus()
     return SystemInfoOut(
         **service.machine_facts(),
         gpus=gpus,
         accelerators=service.accelerators(gpus),
-        runtimes={name: RuntimeStatus(installed=False) for name in RUNTIME_NAMES},
+        runtimes={
+            name: RuntimeStatus(**state)
+            for name, state in runtimes_port().statuses(settings, engine).items()
+            if name in RUNTIME_NAMES
+        },
     )
 
 

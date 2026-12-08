@@ -20,9 +20,9 @@ import cv2
 import numpy as np
 
 from runtimes import protocol
+from runtimes.datatypes import PredictParams
 from runtimes.devices import host_devices
 from runtimes.spec import RuntimeSpec
-from runtimes.types import PredictParams
 from runtimes.wrappers import get_runner_class
 from runtimes.wrappers.base import BaseRunner, RunnerError, UnsupportedOperation, log_to_stderr
 
@@ -233,7 +233,7 @@ class Host:
 
     def op_inspect(self, request: dict[str, Any]) -> dict[str, Any]:
         """Read facts (inputs, outputs, metadata) from a model file without keeping it loaded."""
-        from runtimes.inspect import inspect_model
+        from runtimes.introspect import inspect_model
 
         return protocol.ok(facts=inspect_model(str(request["format"]), Path(str(request["path"]))))
 

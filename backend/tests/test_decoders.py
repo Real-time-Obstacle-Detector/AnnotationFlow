@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from runtimes.types import DecodeOptions, PredictParams, PrepMeta
+from runtimes.datatypes import DecodeOptions, PredictParams, PrepMeta
 from runtimes.wrappers.decoders import DECODERS, get_decoder
 from runtimes.wrappers.decoders.nms import box_iou, class_wise_nms, nms
 from runtimes.wrappers.decoders.yolo import yolox_grid

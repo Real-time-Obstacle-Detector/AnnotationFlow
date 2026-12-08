@@ -40,3 +40,25 @@ def api(settings: Settings) -> Iterator[TestClient]:
         yield client
     finally:
         app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def local_hosts(settings: Settings) -> Iterator[None]:
+    """Run runtime hosts with the test interpreter (which has onnxruntime) instead of an installed env."""
+    import sys
+
+    from app.services.models.runtimes import hosts
+    from app.services.models.runtimes.host_client import Launch
+    from app.services.models.runtimes.launcher import set_launch_override
+
+    backend = Path(__file__).resolve().parents[1]
+    set_launch_override(
+        lambda _settings, runtime: Launch(
+            [sys.executable, "-m", "runtimes.host"], backend, {"AF_RUNTIME_NAME": runtime}
+        )
+    )
+    try:
+        yield
+    finally:
+        hosts.get_pool().stop_all(settings)
+        set_launch_override(None)

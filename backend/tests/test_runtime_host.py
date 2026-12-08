@@ -14,10 +14,10 @@ import numpy as np
 import pytest
 
 from runtimes import protocol
+from runtimes.datatypes import PredictParams
 from runtimes.devices import select_onnx_providers, select_tf_device, select_torch_device
 from runtimes.host import Host
 from runtimes.spec import InputConfig, RuntimeSpec
-from runtimes.types import PredictParams
 from runtimes.wrappers.onnx_runner import OnnxRunner, parse_ultralytics_names
 from runtimes.wrappers.preprocess import letterbox, prepare
 from tests.support_models import build_yolo_v8_onnx

@@ -7,8 +7,8 @@ from typing import Any
 
 import numpy as np
 
+from runtimes.datatypes import RunnerInfo
 from runtimes.devices import select_torch_device, torch_availability
-from runtimes.types import RunnerInfo
 from runtimes.wrappers.base import ModelLoadError, PredictError, TensorRunner
 
 

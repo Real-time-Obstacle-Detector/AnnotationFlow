@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from runtimes.types import Decoded, DecodeOptions, PredictParams, PrepMeta
+from runtimes.datatypes import Decoded, DecodeOptions, PredictParams, PrepMeta
 from runtimes.wrappers.decoders.nms import class_wise_nms
 
 

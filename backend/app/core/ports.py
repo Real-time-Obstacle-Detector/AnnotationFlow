@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
+from sqlalchemy import Engine
+
 from app.core.config import Settings
 
 
@@ -69,9 +71,27 @@ class JobsPort(Protocol):
         ...
 
 
+class RuntimesPort(Protocol):
+    """Read access to the runtime envs for `/system/info`."""
+
+    def statuses(self, settings: Settings, engine: Engine) -> dict[str, dict[str, Any]]:
+        """Return `{runtime: {"installed": bool, "providers": list[str] | None}}`."""
+        ...
+
+
+class ModelsPort(Protocol):
+    """What the jobs service needs to know about a model reference before it queues a run."""
+
+    def check_ref(self, settings: Settings, model_ref: str) -> None:
+        """Raise an `ApiError` if the model reference cannot run (unknown, not ready, runtime missing)."""
+        ...
+
+
 _imports: ImportsPort | None = None
 _presets: PresetsPort | None = None
 _jobs: JobsPort | None = None
+_runtimes: RuntimesPort | None = None
+_models: ModelsPort | None = None
 
 
 def set_imports_port(port: ImportsPort) -> None:
@@ -111,3 +131,29 @@ def presets_port() -> PresetsPort:
     if _presets is None:
         raise RuntimeError("presets port is not wired; call app.bootstrap.wire_ports()")
     return _presets
+
+
+def set_runtimes_port(port: RuntimesPort) -> None:
+    """Install the runtimes implementation."""
+    global _runtimes
+    _runtimes = port
+
+
+def set_models_port(port: ModelsPort) -> None:
+    """Install the models implementation."""
+    global _models
+    _models = port
+
+
+def runtimes_port() -> RuntimesPort:
+    """Return the installed runtimes port."""
+    if _runtimes is None:
+        raise RuntimeError("runtimes port is not wired; call app.bootstrap.wire_ports()")
+    return _runtimes
+
+
+def models_port() -> ModelsPort:
+    """Return the installed models port."""
+    if _models is None:
+        raise RuntimeError("models port is not wired; call app.bootstrap.wire_ports()")
+    return _models

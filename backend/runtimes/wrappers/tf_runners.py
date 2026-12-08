@@ -7,8 +7,8 @@ from typing import Any
 
 import numpy as np
 
+from runtimes.datatypes import RunnerInfo
 from runtimes.devices import select_tf_device
-from runtimes.types import RunnerInfo
 from runtimes.wrappers.base import ModelLoadError, PredictError, TensorRunner
 
 

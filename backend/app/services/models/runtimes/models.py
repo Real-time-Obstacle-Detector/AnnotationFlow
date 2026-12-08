@@ -19,3 +19,6 @@ class RuntimeRecord(SQLModel, table=True):
     env_path: str | None = None
     installed_at: datetime | None = None
     size_bytes: int | None = None
+    accelerator: str | None = None
+    install_id: str | None = None
+    error_message: str | None = None

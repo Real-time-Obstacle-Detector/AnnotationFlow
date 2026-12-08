@@ -6,8 +6,8 @@ from typing import Any
 
 import numpy as np
 
+from runtimes.datatypes import PredictParams, RawDetection, RunnerInfo
 from runtimes.devices import select_torch_device, torch_availability
-from runtimes.types import PredictParams, RawDetection, RunnerInfo
 from runtimes.wrappers.base import FrameworkRunner, ModelLoadError, PredictError
 
 

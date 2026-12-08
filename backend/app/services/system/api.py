@@ -33,9 +33,11 @@ def get_health(
     summary="Machine and accelerator info",
     description="OS, CPU cores, RAM, GPUs, available accelerators and runtime env state.",
 )
-def get_system_info(engine: Engine = Depends(get_engine_dependency)) -> SystemInfoOut:
+def get_system_info(
+    engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
+) -> SystemInfoOut:
     """Return machine facts."""
-    return controller.system_info(engine)
+    return controller.system_info(engine, settings)
 
 
 @router.get(

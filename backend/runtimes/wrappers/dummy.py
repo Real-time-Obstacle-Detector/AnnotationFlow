@@ -13,7 +13,7 @@ import time
 
 import numpy as np
 
-from runtimes.types import PredictParams, RawDetection, RunnerInfo
+from runtimes.datatypes import PredictParams, RawDetection, RunnerInfo
 from runtimes.wrappers.base import BaseRunner, PredictError
 
 

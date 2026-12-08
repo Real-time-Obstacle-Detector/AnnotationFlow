@@ -16,8 +16,8 @@ from typing import ClassVar
 import numpy as np
 
 from runtimes import protocol
+from runtimes.datatypes import DecodeOptions, PredictParams, PrepMeta, RawDetection, RunnerInfo
 from runtimes.spec import RuntimeSpec
-from runtimes.types import DecodeOptions, PredictParams, PrepMeta, RawDetection, RunnerInfo
 from runtimes.wrappers.decoders import get_decoder
 from runtimes.wrappers.preprocess import prepare
 

@@ -15,8 +15,8 @@ from typing import Any
 import numpy as np
 import pytest
 
+from runtimes.datatypes import PredictParams
 from runtimes.spec import RuntimeSpec
-from runtimes.types import PredictParams
 from runtimes.wrappers import RUNNERS, get_runner_class
 from runtimes.wrappers.adapter_runner import AdapterRunner
 from runtimes.wrappers.base import ModelLoadError, PredictError
