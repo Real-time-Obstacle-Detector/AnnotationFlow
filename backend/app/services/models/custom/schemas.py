@@ -163,7 +163,7 @@ class SpecBody(BaseModel):
     spec: dict[str, Any]
 
 
-class UploadOut(BaseModel):
+class ModelUploadOut(BaseModel):
     """Where an uploaded model file was staged."""
 
     path: str

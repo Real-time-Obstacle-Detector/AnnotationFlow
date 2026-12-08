@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 from app.core.preprocess import ImageRef
 
 
-class PreviewParams(BaseModel):
+class DetectOneParams(BaseModel):
     """Detection parameters of a test run."""
 
     conf: float | None = Field(default=None, ge=0, le=1)
@@ -16,12 +16,12 @@ class PreviewParams(BaseModel):
     device: str = "auto"
 
 
-class PreviewRequest(BaseModel):
+class DetectOneRequest(BaseModel):
     """Body of `POST /detect/preview`."""
 
     model_ref: str
     image: ImageRef
-    params: PreviewParams = Field(default_factory=PreviewParams)
+    params: DetectOneParams = Field(default_factory=DetectOneParams)
 
 
 class ModelTestRequest(BaseModel):
@@ -29,10 +29,10 @@ class ModelTestRequest(BaseModel):
 
     import_id: str
     file_id: str
-    params: PreviewParams = Field(default_factory=PreviewParams)
+    params: DetectOneParams = Field(default_factory=DetectOneParams)
 
 
-class BoxOut(BaseModel):
+class DetectionOut(BaseModel):
     """One detection in pixels of the tested image; `box` is `[x1, y1, x2, y2]`."""
 
     class_name: str
@@ -55,10 +55,10 @@ class Timing(BaseModel):
     predict: float
 
 
-class PreviewOut(BaseModel):
+class DetectOneOut(BaseModel):
     """Detections of one image with an overlay picture."""
 
-    detections: list[BoxOut]
+    detections: list[DetectionOut]
     image: ImageSize
     overlay_url: str
     timing_ms: Timing

@@ -19,7 +19,7 @@ from app.core.errors import ApiError, error_responses
 from app.core.preprocess import ImageRef, resolve_image
 from app.services.models.custom.resolver import CUSTOM_PREFIX
 from app.services.models.detect.preview import run_preview
-from app.services.models.detect.schemas import ModelTestRequest, PreviewOut, PreviewParams, PreviewRequest
+from app.services.models.detect.schemas import DetectOneOut, DetectOneParams, DetectOneRequest, ModelTestRequest
 
 router = APIRouter(tags=["detect"])
 
@@ -33,14 +33,14 @@ def _json_schema() -> dict[str, object]:
 
 @router.post(
     "/detect/preview",
-    response_model=PreviewOut,
+    response_model=DetectOneOut,
     summary="Run a model source on one image",
     description="Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.",
     responses=error_responses(400, 404, 409, 422, 500),
 )
 def detect_preview(
-    body: PreviewRequest, engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
-) -> PreviewOut:
+    body: DetectOneRequest, engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
+) -> DetectOneOut:
     """Detect on one import image."""
     path = resolve_image(settings, body.image)
     return run_preview(settings, engine, body.model_ref, path, body.params)
@@ -65,7 +65,7 @@ def _json(raw: str | bytes) -> object:
 
 @router.post(
     "/models/{model_id}/test",
-    response_model=PreviewOut,
+    response_model=DetectOneOut,
     summary="Try a registered model on one image",
     description="Send JSON with an import image, or multipart with a `file` and optional `params` (JSON text).",
     responses=error_responses(404, 409, 422, 500),
@@ -90,7 +90,7 @@ async def test_model(
     request: Request,
     engine: Engine = Depends(get_engine_dependency),
     settings: Settings = Depends(get_settings),
-) -> PreviewOut:
+) -> DetectOneOut:
     """Detect on an import image or an uploaded one."""
     model_ref = f"{CUSTOM_PREFIX}{model_id}"
     if not request.headers.get("content-type", "").startswith("multipart/form-data"):
@@ -101,7 +101,7 @@ async def test_model(
     upload = form.get("file")
     if not isinstance(upload, UploadFile):
         raise ApiError("validation_error", "Send the image in the `file` field.", 422, {"fields": []})
-    params = _validated(PreviewParams, _json(str(form.get("params") or "{}")))
+    params = _validated(DetectOneParams, _json(str(form.get("params") or "{}")))
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / (Path(upload.filename or "image").name or "image")
         with path.open("wb") as handle:

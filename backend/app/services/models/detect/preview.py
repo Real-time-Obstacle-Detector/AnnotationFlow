@@ -17,7 +17,7 @@ from app.core.preprocess import PreviewStore
 from app.pipeline.errors import StageFailure
 from app.services.models.custom import resolver
 from app.services.models.detect.remote import RemoteDetector
-from app.services.models.detect.schemas import BoxOut, ImageSize, PreviewOut, PreviewParams, Timing
+from app.services.models.detect.schemas import DetectionOut, DetectOneOut, DetectOneParams, ImageSize, Timing
 from app.services.models.runtimes.host_client import HostError
 from app.services.models.sources.roboflow.client import RoboflowWorkflowClient
 from app.services.models.sources.roboflow.config import RoboflowOverrides, RoboflowSourceConfig
@@ -38,8 +38,8 @@ def _roboflow(settings: Settings, conf: float | None) -> Detector:
 
 
 def run_preview(
-    settings: Settings, engine: Engine, model_ref: str, image_path: Path, params: PreviewParams
-) -> PreviewOut:
+    settings: Settings, engine: Engine, model_ref: str, image_path: Path, params: DetectOneParams
+) -> DetectOneOut:
     """Detect on one image and store the overlay.
 
     Raises:
@@ -80,9 +80,9 @@ def run_preview(
         raise ApiError("predict_failed", redact(str(error)), 500) from error
     finished = time.perf_counter()
     links = PreviewStore(settings).save(image, image, draw_detections(image, found))
-    return PreviewOut(
+    return DetectOneOut(
         detections=[
-            BoxOut(class_name=d.class_name, class_id=d.class_id, score=d.score, box=[d.x1, d.y1, d.x2, d.y2])
+            DetectionOut(class_name=d.class_name, class_id=d.class_id, score=d.score, box=[d.x1, d.y1, d.x2, d.y2])
             for d in found
         ],
         image=ImageSize(width=int(image.shape[1]), height=int(image.shape[0])),

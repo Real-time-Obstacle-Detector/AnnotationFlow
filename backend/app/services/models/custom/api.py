@@ -20,11 +20,11 @@ from app.services.models.custom.schemas import (
     InspectRequest,
     ModelList,
     ModelOut,
+    ModelUploadOut,
     RegisterOut,
     RegisterRequest,
     SpecBody,
     SpecParseOut,
-    UploadOut,
     VerifyRequest,
 )
 
@@ -62,13 +62,13 @@ def inspect_model(
 @router.post(
     "/models/custom/upload",
     status_code=201,
-    response_model=UploadOut,
+    response_model=ModelUploadOut,
     summary="Upload a model file from the browser",
     description="Browsers cannot pass real paths, so a dropped file is staged in the app home and then registered "
     "in copy mode.",
     responses=error_responses(422),
 )
-def upload_model(file: UploadFile = File(...), settings: Settings = Depends(get_settings)) -> UploadOut:
+def upload_model(file: UploadFile = File(...), settings: Settings = Depends(get_settings)) -> ModelUploadOut:
     """Stage one file and return its path."""
     name = Path(file.filename or "").name
     if not name or name.startswith("."):
@@ -78,7 +78,7 @@ def upload_model(file: UploadFile = File(...), settings: Settings = Depends(get_
     target = folder / name
     with target.open("wb") as handle:
         shutil.copyfileobj(file.file, handle, 1 << 20)
-    return UploadOut(path=str(target), size_bytes=target.stat().st_size)
+    return ModelUploadOut(path=str(target), size_bytes=target.stat().st_size)
 
 
 @router.post(
