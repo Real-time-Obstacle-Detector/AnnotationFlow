@@ -31,6 +31,12 @@ ROD obstacle detectors, Ultralytics YOLO26 and YOLO11, YOLOX, RF-DETR, D-FINE, R
 asks you to accept the licence, can be paused and resumed, and is checked against a pinned sha256. The model then
 runs on your computer.
 
+**Describe what to find.** Grounding DINO, OWLv2, Florence-2, YOLO-World and YOLOE annotate any object you type.
+**Tighter boxes:** switch on "Refine boxes with SAM" to adjust any detector's boxes with SAM 2.1.
+**ONNX:** Ultralytics, RT-DETR and D-FINE models can be exported and used from My models.
+
+Save a setup as a preset in the sidebar, and switch between the light and dark theme in the top bar.
+
 **Licences differ.** YOLOX, RF-DETR (Nano to Large), D-FINE, RT-DETRv2 and DETR are Apache-2.0. The Ultralytics
 models and the ROD weights trained with them are **AGPL-3.0**: if you distribute a product or offer a service
 that uses them, you must meet the AGPL-3.0 terms or hold an Ultralytics Enterprise licence. The app shows the
@@ -168,6 +174,10 @@ SPLIT_SEED=42
 ```
 
 The split ratios must add up to `1.0`.
+
+## Installing
+
+See [Installing and running](PACKAGING.md) for requirements, Windows, runtimes and where data is stored.
 
 ## Local Development
 
