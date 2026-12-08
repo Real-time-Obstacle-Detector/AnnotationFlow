@@ -20,6 +20,7 @@ from app.services.models.runtimes.host_client import (
     Launch,
     RuntimeHostClient,
 )
+from app.services.models.runtimes.launcher import launch_for
 
 BACKEND = Path(__file__).resolve().parents[1]
 LAUNCH = Launch([sys.executable, "-m", "runtimes.host"], BACKEND, {"AF_RUNTIME_NAME": "rt-test"})
@@ -93,6 +94,12 @@ def test_timeout_kills_the_host(tmp_path: Path) -> None:
     assert time.monotonic() - started < 20 and caught.value.code == "host_timeout"
     assert not client.alive
     client.stop()
+
+
+def test_hosts_are_started_offline_with_a_private_config(settings: Settings) -> None:
+    env = launch_for(settings, "rt-torch").env
+    assert env["YOLO_OFFLINE"] == "1" and env["YOLO_AUTOINSTALL"] == "False"
+    assert Path(env["YOLO_CONFIG_DIR"]).is_relative_to(settings.home)
 
 
 def test_bad_command_is_reported_as_a_crash() -> None:

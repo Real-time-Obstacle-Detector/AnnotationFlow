@@ -22,7 +22,7 @@
     },
     "rt-torch": {
       "title": "PyTorch",
-      "size_estimate_mb": 900,
+      "size_estimate_mb": 1100,
       "required": [
         "torch"
       ],
@@ -39,7 +39,7 @@
     },
     "rt-transformers": {
       "title": "Transformers",
-      "size_estimate_mb": 1200,
+      "size_estimate_mb": 1400,
       "required": [
         "torch",
         "transformers"
@@ -54,7 +54,7 @@
     },
     "rt-tf": {
       "title": "TensorFlow and LiteRT",
-      "size_estimate_mb": 600,
+      "size_estimate_mb": 1500,
       "required": [
         "tensorflow",
         "ai-edge-litert"

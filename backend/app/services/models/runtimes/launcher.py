@@ -26,7 +26,14 @@ def launch_for(settings: Settings, runtime: str) -> Launch:
     return Launch(
         command=[str(paths.venv_python(settings, runtime)), "-m", "runtimes.host"],
         cwd=paths.code_dir(settings, runtime),
-        env={"AF_RUNTIME_NAME": runtime},
+        env={
+            "AF_RUNTIME_NAME": runtime,
+            # A host only runs local files: Ultralytics must not go online, install packages by itself or
+            # change the user's own Ultralytics settings.
+            "YOLO_OFFLINE": "1",
+            "YOLO_AUTOINSTALL": "False",
+            "YOLO_CONFIG_DIR": str(paths.env_dir(settings, runtime) / "config"),
+        },
     )
 
 
