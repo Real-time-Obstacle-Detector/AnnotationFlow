@@ -48,6 +48,10 @@ class ImportsPort(Protocol):
         """Return `{file path: group_id}` for files that belong to a group (video frames)."""
         ...
 
+    def resolve_file(self, settings: Settings, import_id: str, file_id: str) -> Path | None:
+        """Return the path of one file of an import, or `None` when the import or file is unknown."""
+        ...
+
 
 class PresetsPort(Protocol):
     """Read access to presets."""

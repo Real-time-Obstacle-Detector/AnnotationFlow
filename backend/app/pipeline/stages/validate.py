@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from app.core.logging import StageLogger
 from app.pipeline.registry import register_stage
 from app.pipeline.stage import JobContext, PlanContext, PlanWarning, Stage, StagePlan
+from app.pipeline.workfiles import unique_path
 from app.shared.hashing import file_sha256
 from app.shared.imageio import UnsupportedImageFormatError, image_size, normalize_to_jpg
 from app.shared.types import Item
@@ -26,17 +27,6 @@ class ValidateConfig(BaseModel):
     normalize_to: Literal["jpg"] = "jpg"
     dedupe: Literal["sha256", "none"] = "sha256"
     min_side_px: int = Field(default=0, ge=0)
-
-
-def unique_path(directory: Path, name: str) -> Path:
-    """Return `directory/name`, adding `_2`, `_3`, ... when the file already exists."""
-    candidate = directory / name
-    stem, suffix = Path(name).stem, Path(name).suffix
-    counter = 2
-    while candidate.exists():
-        candidate = directory / f"{stem}_{counter}{suffix}"
-        counter += 1
-    return candidate
 
 
 @register_stage

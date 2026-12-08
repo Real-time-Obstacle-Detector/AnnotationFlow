@@ -388,3 +388,14 @@ class ImportsAdapter:
         """Return `{file path: group_id}` for video frames."""
         info = self.get(settings, import_id)
         return service.file_groups(info.dir) if info else {}
+
+    def resolve_file(self, settings: Settings, import_id: str, file_id: str) -> Path | None:
+        """Return the path of the file with `file_id`, used by the pre-processing previews."""
+        info = self.get(settings, import_id)
+        if info is None:
+            return None
+        for entry in service.load_manifest(info.dir).entries:
+            if service.file_id(entry.name) == file_id:
+                path = service.entry_path(info.dir, entry)
+                return path if path.is_file() else None
+        return None

@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import cv2
+import numpy as np
 from PIL import Image
 
 from app.bootstrap import load_models, load_stages
@@ -75,12 +77,17 @@ def make_definition(
     detect: dict[str, Any] | None = None,
     extra_split: dict[str, Any] | None = None,
     export: dict[str, Any] | None = None,
+    pre: list[StageSpec] | None = None,
 ) -> JobDefinition:
-    """The four-stage definition used by the v0.1 flow: validate, detect, split, export."""
+    """The four-stage definition used by the v0.1 flow: validate, detect, split, export.
+
+    `pre` adds pre-processing stages (privacy, enhance, compress, augment) after validate.
+    """
     train, val, test = ratios
     return JobDefinition(
         stages=[
             StageSpec(name="validate", config={}),
+            *(pre or []),
             StageSpec(name="detect", config=detect or {}),
             StageSpec(
                 name="split", config={"train": train, "val": val, "test": test, "seed": 42, **(extra_split or {})}
@@ -132,14 +139,39 @@ def wire() -> None:
     wire_ports()
 
 
-def create_import(settings: Settings, names: list[str], size: tuple[int, int] = (100, 50)) -> str:
-    """Create an upload import with distinct images and return its id."""
+def synthetic_scene(width: int = 160, height: int = 120, seed: int = 0, dark: bool = False) -> np.ndarray:
+    """A BGR test scene with a gradient, coloured rectangles and mild texture (not a flat colour)."""
+    rng = np.random.default_rng(seed)
+    gradient = np.linspace(40, 200, width, dtype=np.float32)[None, :].repeat(height, axis=0)
+    image = np.stack([gradient, gradient * 0.8, gradient * 0.6], axis=2)
+    image[height // 4 : height // 2, width // 5 : width // 2] = (30, 60, 220)
+    image[height // 2 : 3 * height // 4, width // 2 : 4 * width // 5] = (200, 180, 40)
+    image += rng.normal(0, 3, image.shape)
+    if dark:
+        image *= 0.3
+    return np.asarray(np.clip(image, 0, 255).astype(np.uint8))
+
+
+def create_import(
+    settings: Settings,
+    names: list[str],
+    size: tuple[int, int] = (100, 50),
+    arrays: dict[str, np.ndarray] | None = None,
+) -> str:
+    """Create an upload import with distinct images (or the given BGR `arrays`) and return its id."""
     from app.core.db import get_engine, session_scope
     from app.services.imports.controller import register_upload
 
     wire()
     source = settings.home / "src"
-    paths = make_images(source, names, size)
+    if arrays:
+        source.mkdir(parents=True, exist_ok=True)
+        paths = []
+        for name, array in arrays.items():
+            cv2.imwrite(str(source / name), array)
+            paths.append(source / name)
+    else:
+        paths = make_images(source, names, size)
     handles = [path.open("rb") for path in paths]
     try:
         with session_scope(get_engine(settings)) as session:
@@ -177,3 +209,9 @@ def make_video(path: Path, scenes: list[int], fps: int = 10, size: tuple[int, in
             writer.write(frame)
     writer.release()
     return path
+
+
+def file_ids(api: Any, import_id: str) -> dict[str, str]:
+    """Return `{file name: file_id}` of an import through the API."""
+    body = api.get(f"/api/v1/imports/{import_id}/files", params={"page_size": 200}).json()
+    return {item["name"]: item["file_id"] for item in body["items"]}
