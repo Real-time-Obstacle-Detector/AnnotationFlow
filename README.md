@@ -44,10 +44,7 @@ Developed by **[Abtin Zandi](https://github.com/Abtinz)**
 AnnotationFlow takes a pile of images, prepares them, annotates them with the detector you choose, and writes a
 dataset you can train on.
 
-```mermaid
-flowchart LR
-    A[Import] --> B[Validate and<br>deduplicate] --> C[Privacy] --> D[Enhance] --> E[Compress] --> F[Augment] --> G[Detect] --> H[Split] --> I[Export]
-```
+![The pipeline: import, clean, privacy, enhance, compress, augment, detect, split and export](assets/diagrams/overview.svg)
 
 Every step between validation and detection is optional. A run is a queued job with live progress, searchable
 logs and statistics, and you can save its setup as a preset.
@@ -77,15 +74,131 @@ logs and statistics, and you can save its setup as a preset.
 
 | Area | What you get |
 |---|---|
-| **Import** | Image upload, local folder, ZIP or TAR archive, public Google Drive link, video to frames |
-| **Clean** | Image validation, JPEG normalisation, exact-duplicate removal |
-| **Privacy** | Blur faces and licence plates (OpenCV YuNet). It reduces, but does not guarantee, anonymity: review before publishing |
-| **Enhance** | CLAHE, gamma, white balance, denoise, sharpen |
-| **Compress** | Resize or letterbox; JPEG, WebP, AVIF or PNG; colour quantisation |
-| **Augment** | Flip, rotate, noise, brightness, contrast, gamma, HSV shift, blur; one full copy set per operation |
-| **Detect** | Three model sources, confidence and NMS thresholds, class selection, optional SAM box refinement |
-| **Split** | Train, validation and test; every copy of a source image stays in the same split |
-| **Export** | YOLO, COCO and Pascal VOC, drawn-box images, statistics, logs and ZIP downloads |
+| <img src="assets/diagrams/icons/import.svg" height="18" alt=""> [**Import**](#import) | Image upload, local folder, ZIP or TAR archive, public Google Drive link, video to frames |
+| <img src="assets/diagrams/icons/clean.svg" height="18" alt=""> [**Clean**](#clean) | Image validation, JPEG normalisation, exact-duplicate removal |
+| <img src="assets/diagrams/icons/privacy.svg" height="18" alt=""> [**Privacy**](#privacy) | Blur faces and licence plates (OpenCV YuNet). It reduces, but does not guarantee, anonymity: review before publishing |
+| <img src="assets/diagrams/icons/enhance.svg" height="18" alt=""> [**Enhance**](#enhance) | CLAHE, gamma, white balance, denoise, sharpen |
+| <img src="assets/diagrams/icons/compress.svg" height="18" alt=""> [**Compress**](#compress) | Resize or letterbox; JPEG, WebP, AVIF or PNG; colour quantisation |
+| <img src="assets/diagrams/icons/augment.svg" height="18" alt=""> [**Augment**](#augment) | Flip, rotate, noise, brightness, contrast, gamma, HSV shift, blur; one full copy set per operation |
+| <img src="assets/diagrams/icons/detect.svg" height="18" alt=""> [**Detect**](#detect) | Three model sources, confidence and NMS thresholds, class selection, optional SAM box refinement |
+| <img src="assets/diagrams/icons/split-export.svg" height="18" alt=""> [**Split**](#split-export) | Train, validation and test; every copy of a source image stays in the same split |
+| <img src="assets/diagrams/icons/split-export.svg" height="18" alt=""> [**Export**](#split-export) | YOLO, COCO and Pascal VOC, drawn-box images, statistics, logs and ZIP downloads |
+
+Also below: [model download](#download) · [runtimes](#runtime) · [your own model](#custom-model) ·
+[ONNX export](#onnx-export) · [where your data goes](#data-flow) · [keys and tokens](#secrets)
+
+<a name="import"></a>
+
+### <img src="assets/diagrams/icons/import.svg" height="26" alt=""> Import
+
+![Five import sources pass safety checks and become an import set](assets/diagrams/import.svg)
+
+- **Upload** images straight from the browser.
+- **Local folder:** copy the files, move them, or use them where they are. System folders are refused.
+- **Archive:** ZIP or TAR. Path escapes, links and device files are rejected, and size, file-count and compression-ratio
+  limits stop archive bombs.
+- **Google Drive:** files or folders shared with "Anyone with the link". No Google sign-in.
+- **Video:** one frame every N frames or a number per second, near-identical frames removed.
+
+<a name="clean"></a>
+
+### <img src="assets/diagrams/icons/clean.svg" height="26" alt=""> Clean
+
+![Each file is fingerprinted, checked for duplicates and normalised to JPEG](assets/diagrams/clean.svg)
+
+Exact duplicates are detected by their bytes, not by how they look. Every other image is turned upright and saved
+as an RGB JPEG, so the later steps all receive the same kind of file.
+
+<a name="privacy"></a>
+
+### <img src="assets/diagrams/icons/privacy.svg" height="26" alt=""> Privacy
+
+![Faces and licence plates are found by two small models and blurred](assets/diagrams/privacy.svg)
+
+Runs first, before anything else touches the pixels, so later copies are already blurred.
+
+- Targets: faces, licence plates, or both.
+- You control the blur strength, the margin around each box and the number of passes.
+- Both models run on your computer through OpenCV.
+
+> **Review before you publish.** A missed face or plate is possible.
+
+<a name="enhance"></a>
+
+### <img src="assets/diagrams/icons/enhance.svg" height="26" alt=""> Enhance
+
+![Optional dark-image check, then colour, noise and detail operations](assets/diagrams/enhance.svg)
+
+Helps objects stand out in poor light: white balance, gamma, CLAHE contrast, denoising, bilateral filtering,
+sharpening and detail enhancement. Preview the result before running it on everything. Denoising is slow, and the
+plan warns you.
+
+<a name="compress"></a>
+
+### <img src="assets/diagrams/icons/compress.svg" height="26" alt=""> Compress
+
+![Resize or letterbox, optional colour reduction, encode, compare and keep the best file](assets/diagrams/compress.svg)
+
+Makes a dataset smaller and faster to train on.
+
+| Choice | Options |
+|---|---|
+| Size | longest side, letterbox, or unchanged |
+| Colours | optional reduction by k-means palette or bit depth |
+| Format | JPEG, WebP, AVIF, PNG |
+
+The plan warns about settings that can hurt training, such as very small sizes or formats some trainers cannot read.
+
+<a name="augment"></a>
+
+### <img src="assets/diagrams/icons/augment.svg" height="26" alt=""> Augment
+
+![One source image produces a separate copy set for every operation](assets/diagrams/augment.svg)
+
+Two operations on 100 images give 300 images: the originals plus 100 copies for each operation. Detection time grows
+in the same proportion, and the plan shows the numbers before you start.
+
+<a name="detect"></a>
+
+### <img src="assets/diagrams/icons/detect.svg" height="26" alt=""> Detect
+
+![Choose a model source, predict, filter, optionally refine and label](assets/diagrams/detect.svg)
+
+- **Three sources:** a Roboflow workflow, a catalog model, or your own model.
+- **Text-prompt models** (Grounding DINO, OWLv2, Florence-2, YOLO-World, YOLOE) find the objects you type.
+- **SAM 2.1 refinement** tightens boxes from any detector.
+- One image that fails is marked and logged. The run goes on.
+
+<a name="split-export"></a>
+
+### <img src="assets/diagrams/icons/split-export.svg" height="26" alt=""> Split and export
+
+![Related images are grouped, split and written with labels, statistics, logs and a ZIP](assets/diagrams/split-export.svg)
+
+Augmented copies and frames of one video always land in the same split, so validation scores are not inflated by
+near-copies of training images. A finished job can be exported again in other formats without detecting again.
+
+<a name="jobs"></a>
+
+### <img src="assets/diagrams/icons/jobs.svg" height="26" alt=""> Jobs and live progress
+
+![Plan, start, run, follow and finish](assets/diagrams/jobs.svg)
+
+The browser is only a window onto the job: close it and the work continues while the app is running. You can cancel a
+run, and retry one that failed.
+
+<a name="workspace"></a>
+
+### <img src="assets/diagrams/icons/workspace.svg" height="26" alt=""> Workspace tools
+
+| Tool | What it does |
+|---|---|
+| **Plan** | Shows image counts, estimated time and disk use, and warnings before you start |
+| **Previews** | Tries a pre-processing step or a model on one image |
+| **Logs** | Searchable by tag and stage, downloadable as text or ZIP |
+| **Statistics** | Images, boxes and classes per split |
+| **Presets** | Saves a run setup to reuse, import or export. Keys are never included |
+| **Themes** | Light and dark |
 
 ## Models
 
@@ -131,7 +244,31 @@ a pedestrian-perspective set of urban obstacle classes
 > AGPL-3.0: distributing a product or offering a service built on them means meeting the AGPL-3.0 terms or holding
 > an Ultralytics Enterprise licence. The app shows each licence before download. This is a summary, not legal advice.
 
-### Your own model
+<a name="download"></a>
+
+### <img src="assets/diagrams/icons/download.svg" height="26" alt=""> Model download
+
+![Pick, accept the licence, provide a token if needed, check, stream, verify and mark ready](assets/diagrams/download.svg)
+
+- Every catalog file is pinned to an exact version, size and sha256.
+- If a file changed at its source, the download stops instead of accepting it.
+- Pause, resume or cancel at any time. A resumed download continues from where it stopped when the server allows it.
+- Licences are shown first. Some are AGPL-3.0: read [the licence note](#models).
+
+<a name="runtime"></a>
+
+### <img src="assets/diagrams/icons/runtime.svg" height="26" alt=""> Runtimes
+
+![A runtime is installed once, then loads one model per run](assets/diagrams/runtime.svg)
+
+A *runtime* is the set of libraries one model family needs. Each gets its own environment, so installing TensorFlow
+cannot break PyTorch. Sizes and storage locations are in [Installing and running](PACKAGING.md).
+
+<a name="custom-model"></a>
+
+### <img src="assets/diagrams/icons/custom-model.svg" height="26" alt=""> Your own model
+
+![Add files, inspect, confirm, trust, copy or link, test and use](assets/diagrams/custom-model.svg)
 
 | Format | Files |
 |---|---|
@@ -142,7 +279,16 @@ a pedestrian-perspective set of urban obstacle classes
 | Hugging Face detector | model folder |
 
 The app reads what it can from the file, you confirm the rest, and you test it on an image before using it.
-See [How to export your model](EXPORT-YOUR-MODEL.md).
+Adding a model never runs anything from its files. See [How to export your model](EXPORT-YOUR-MODEL.md).
+
+<a name="onnx-export"></a>
+
+### <img src="assets/diagrams/icons/onnx-export.svg" height="26" alt=""> ONNX export
+
+![A supported model is exported inside its runtime and added to your models](assets/diagrams/onnx-export.svg)
+
+Turns a closed-class Ultralytics checkpoint, RT-DETR or D-FINE model into an ONNX file you can use elsewhere. The
+exported model keeps the licence of the original.
 
 ## Quick start
 
@@ -189,16 +335,7 @@ written alongside.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    UI[React interface] <-->|REST and live events| API[FastAPI]
-    API <--> DB[(SQLite queue)]
-    DB <--> W[Worker]
-    W <-->|JSON lines| H1[rt-onnx]
-    W <-->|JSON lines| H2[rt-torch]
-    W <-->|JSON lines| H3[rt-transformers]
-    W <-->|JSON lines| H4[rt-tf]
-```
+![Browser, API, queue and worker, with one process per model family](assets/diagrams/architecture.svg)
 
 The core never imports a deep-learning framework. Each model runs in a separate process inside the environment
 built for its family, so their dependencies cannot collide.
@@ -209,6 +346,29 @@ built for its family, so their dependencies cannot collide.
 | API and jobs | FastAPI, SQLModel, Alembic, SQLite, server-sent events |
 | Image processing | OpenCV, Pillow, NumPy |
 | Model runtimes | ONNX Runtime, PyTorch, Ultralytics, Transformers, TensorFlow, LiteRT |
+
+## Your data and keys
+
+<a name="data-flow"></a>
+
+### <img src="assets/diagrams/icons/data-flow.svg" height="26" alt=""> Where your data goes
+
+![Local by default, with the network used only for the actions listed](assets/diagrams/data-flow.svg)
+
+With a catalog model or your own model, your images are processed on your computer. Choose **Roboflow** and they are
+uploaded to Roboflow; the plan says so before you start.
+
+Code you add yourself (an `adapter.py` or a model file that can run code) is not sandboxed: it can do anything your
+user account can. Only add files you trust.
+
+<a name="secrets"></a>
+
+### <img src="assets/diagrams/icons/secrets.svg" height="26" alt=""> Keys and tokens
+
+![A key is held in memory, taken once by the worker and forgotten](assets/diagrams/secrets.svg)
+
+This covers keys and tokens typed into the app. A Roboflow key that you write into your own `.env` file stays in that
+file.
 
 ## Principles
 
@@ -268,3 +428,6 @@ real-time obstacle detection.
 
 The application is released under the [MIT License](LICENSE). Models keep their own licences (see
 [Models](#models)). Product names and logos belong to their owners and are used only to identify them.
+
+<sub>Diagrams are generated by [`assets/diagrams/build.py`](assets/diagrams/build.py): edit it and run
+`python3 assets/diagrams/build.py`. Icons by [Lucide](https://lucide.dev) (ISC licence).</sub>
