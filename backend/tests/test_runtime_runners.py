@@ -175,6 +175,25 @@ def test_ultralytics_runner_explains_a_missing_package(tmp_path: Path, monkeypat
         UltralyticsRunner(spec, "cpu", lambda _m: None).load()
 
 
+def test_rfdetr_runner_passes_the_selected_device(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from runtimes.wrappers import rfdetr_runner
+
+    built: dict[str, Any] = {}
+
+    def nano(**kwargs: Any) -> Any:
+        built.update(kwargs)
+        return types.SimpleNamespace()
+
+    monkeypatch.setitem(sys.modules, "rfdetr", types.SimpleNamespace(RFDETRNano=nano))
+    monkeypatch.setattr(rfdetr_runner, "torch_availability", lambda: (False, True))
+    monkeypatch.setattr(rfdetr_runner.RFDETRRunner, "warmup", lambda self, size: 1.0)
+    spec = RuntimeSpec.from_dict(
+        {"format": "rfdetr", "path": str(tmp_path / "w.pth"), "classes": ["a"], "extra": {"variant": "nano"}}
+    )
+    info = rfdetr_runner.RFDETRRunner(spec, "auto", lambda _line: None).load()
+    assert info.device == "mps" and built["device"] == "mps" and built["num_classes"] == 1
+
+
 def test_quantization_helpers_round_trip() -> None:
     values = np.array([0.0, 100 / 255, 1.0], dtype=np.float32)
     packed = quantize(values, 1 / 255, -128, np.int8)

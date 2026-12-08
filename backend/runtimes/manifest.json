@@ -39,7 +39,7 @@
     },
     "rt-transformers": {
       "title": "Transformers",
-      "size_estimate_mb": 1400,
+      "size_estimate_mb": 900,
       "required": [
         "torch",
         "transformers"

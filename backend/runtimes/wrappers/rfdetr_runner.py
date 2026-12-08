@@ -7,6 +7,7 @@ from typing import Any
 import numpy as np
 
 from runtimes.datatypes import PredictParams, RawDetection, RunnerInfo
+from runtimes.devices import select_torch_device, torch_availability
 from runtimes.wrappers.base import FrameworkRunner, ModelLoadError, PredictError
 
 VARIANTS = {
@@ -38,7 +39,8 @@ class RFDETRRunner(FrameworkRunner):
             import rfdetr
         except ImportError as error:
             raise ModelLoadError("rfdetr is not installed in this runtime env") from error
-        kwargs: dict[str, Any] = {"pretrain_weights": str(self.spec.path)}
+        selection = select_torch_device(self.requested_device, *torch_availability())
+        kwargs: dict[str, Any] = {"pretrain_weights": str(self.spec.path), "device": selection.device}
         if self.class_names:
             kwargs["num_classes"] = len(self.class_names)
         try:
@@ -56,7 +58,9 @@ class RFDETRRunner(FrameworkRunner):
             self.class_names = [self.id_to_name[key] for key in sorted(self.id_to_name)]
         if not self.id_to_name:
             raise ModelLoadError("the spec has no classes and RF-DETR did not expose class names")
-        info = RunnerInfo(classes=self.class_names, input_size=[0, 0], device=self.requested_device)
+        info = RunnerInfo(
+            classes=self.class_names, input_size=[0, 0], device=selection.device, fallback=selection.fallback
+        )
         info.warmup_ms = self.warmup((640, 640))
         return info
 
