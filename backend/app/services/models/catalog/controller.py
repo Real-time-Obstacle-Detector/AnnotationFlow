@@ -132,6 +132,7 @@ def card(settings: Settings, engine: Engine, catalog_id: str) -> CatalogCard:
     return CatalogCard(
         **item.model_dump(),
         source_url=entry.source_url,
+        format=entry.format,
         classes=list(entry.classes),
         metrics=entry.metrics,
         resources=entry.resources,

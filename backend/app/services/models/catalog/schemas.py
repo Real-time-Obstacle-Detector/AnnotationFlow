@@ -70,6 +70,7 @@ class CatalogCard(CatalogItem):
     """Response of `GET /models/catalog/{id}`."""
 
     source_url: str
+    format: str
     classes: list[str]
     metrics: list[Metric]
     resources: Resources
