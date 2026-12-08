@@ -5,10 +5,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from app.config import Settings
-from app.jobs import PipelineConfig, process_image_paths
-from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
-
+from app.core.config import Settings
+from app.legacy.sync import PipelineConfig, process_image_paths
+from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
 
 WORKFLOW_ID = "find-guardrail"
 

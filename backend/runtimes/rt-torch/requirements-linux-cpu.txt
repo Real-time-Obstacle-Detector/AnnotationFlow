@@ -1,0 +1,14 @@
+# Loose requirements for the rt-torch runtime env (linux-cpu); run `uv pip compile` to produce a lock before a release.
+numpy>=2.0
+opencv-python-headless>=4.10
+psutil>=6.0
+pillow>=10.0
+torch>=2.5
+torchvision>=0.20
+ultralytics>=8.3
+rfdetr>=1.0
+# Tokenizer of open-vocabulary text prompts (Ultralytics does not publish it on PyPI); pinned commit.
+clip @ https://github.com/ultralytics/CLIP/archive/7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40.tar.gz
+# ONNX export (D19).
+onnx>=1.16
+onnxslim>=0.1.50

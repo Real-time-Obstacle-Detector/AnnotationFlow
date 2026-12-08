@@ -34,3 +34,4 @@ backend/output/
 # Local sample image corpus
 test/
 
+*.tsbuildinfo

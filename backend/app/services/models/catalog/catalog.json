@@ -1,0 +1,5199 @@
+{
+ "schema_version": 1,
+ "models": [
+  {
+   "id": "rod-yolo26n",
+   "name": "Walksentry ROD YOLO26n",
+   "family": "rod",
+   "summary": "Sidewalk and street obstacle detector for blind and low-vision navigation, trained on ROD.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "kaggle",
+    "handle": "ariyanazami/train-yolo26n-on-the-rod-dataset/versions/2"
+   },
+   "source_url": "https://www.kaggle.com/code/ariyanazami/train-yolo26n-on-the-rod-dataset",
+   "files": [
+    {
+     "path": "best.pt",
+     "remote": "runs/rod_yolo26n/weights/best.pt",
+     "size": 5416581,
+     "sha256": "66590ec6fd33d35b75a6a30af08a02c18699a4ebec94db67d7d90a3205dc9b25"
+    }
+   ],
+   "primary": "best.pt",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "metrics": [
+    {
+     "dataset": "ROD test split",
+     "precision": 0.925,
+     "recall": 0.876,
+     "map50": 0.874,
+     "map50_95": 0.742,
+     "source": "https://www.kaggle.com/code/ariyanazami/train-yolo26n-on-the-rod-dataset"
+    }
+   ],
+   "resources": {
+    "est_cpu_ms": 23.3,
+    "est_ram_mb": 401,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "rod-yolo11n",
+   "name": "Walksentry ROD YOLO11n",
+   "family": "rod",
+   "summary": "Sidewalk and street obstacle detector for blind and low-vision navigation, trained on ROD.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "kaggle",
+    "handle": "ariyanazami/train-yolo11n-on-the-rod-dataset/versions/2"
+   },
+   "source_url": "https://www.kaggle.com/code/ariyanazami/train-yolo11n-on-the-rod-dataset",
+   "files": [
+    {
+     "path": "best.pt",
+     "remote": "runs/rod_yolov11n/weights/best.pt",
+     "size": 5492506,
+     "sha256": "3b15c66496e8f9c1b9c4cd439d527c9c8afdaf6bb74c007b57a6fabb129286a7"
+    }
+   ],
+   "primary": "best.pt",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "metrics": [
+    {
+     "dataset": "ROD test split",
+     "precision": 0.915,
+     "recall": 0.872,
+     "map50": 0.88,
+     "map50_95": 0.735,
+     "source": "https://www.kaggle.com/code/ariyanazami/train-yolo11n-on-the-rod-dataset"
+    }
+   ]
+  },
+  {
+   "id": "rod-yolov8n",
+   "name": "Walksentry ROD YOLOv8n",
+   "family": "rod",
+   "summary": "Sidewalk and street obstacle detector for blind and low-vision navigation, trained on ROD.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "kaggle",
+    "handle": "ariyanazami/train-yolov8n-on-the-rod-dataset/versions/4"
+   },
+   "source_url": "https://www.kaggle.com/code/ariyanazami/train-yolov8n-on-the-rod-dataset",
+   "files": [
+    {
+     "path": "best.pt",
+     "remote": "runs/rod_yolov8n/weights/best.pt",
+     "size": 6270058,
+     "sha256": "d02d94406e70d1c2a4459861e033be49747d7585877908f4aaee67dff32129f6"
+    }
+   ],
+   "primary": "best.pt",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "metrics": [
+    {
+     "dataset": "ROD test split",
+     "precision": 0.908,
+     "recall": 0.87,
+     "map50": 0.876,
+     "map50_95": 0.718,
+     "source": "https://www.kaggle.com/code/ariyanazami/train-yolov8n-on-the-rod-dataset"
+    }
+   ]
+  },
+  {
+   "id": "rod-yolov8s",
+   "name": "Walksentry ROD YOLOv8s",
+   "family": "rod",
+   "summary": "Sidewalk and street obstacle detector for blind and low-vision navigation, trained on ROD.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "kaggle",
+    "handle": "ariyanazami/yolov8s-model-train-rod-dataset/versions/1"
+   },
+   "source_url": "https://www.kaggle.com/code/ariyanazami/yolov8s-model-train-rod-dataset",
+   "files": [
+    {
+     "path": "best.pt",
+     "remote": "runs/rod_yolov8s/weights/best.pt",
+     "size": 22548202,
+     "sha256": "8590547021ca42f7cbf87be85d2d80cf546e016fec1f789461693c1f648eeff1"
+    }
+   ],
+   "primary": "best.pt",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench",
+    "Traffic Cone",
+    "Fire hydrant",
+    "Teraffic Barrel",
+    "Plant Pot",
+    "Electrical Box",
+    "Chair",
+    "Bicycle Rack"
+   ],
+   "metrics": [
+    {
+     "dataset": "ROD test split",
+     "precision": 0.909,
+     "recall": 0.883,
+     "map50": 0.919,
+     "map50_95": 0.765,
+     "source": "https://www.kaggle.com/code/ariyanazami/yolov8s-model-train-rod-dataset"
+    }
+   ]
+  },
+  {
+   "id": "rod-yolov8-18-tflite",
+   "name": "Walksentry ROD YOLOv8, 18 classes (TFLite)",
+   "family": "rod",
+   "summary": "The 18-class obstacle model of the Walksentry Android app.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "tflite",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/Real-time-Obstacle-Detector/Android-Application",
+   "files": [
+    {
+     "path": "18Obstacles_yolov8_float32.tflite",
+     "remote": "https://raw.githubusercontent.com/Real-time-Obstacle-Detector/Android-Application/6836a780b49fca739c7b2826f568f5845e86fd4b/app/src/main/assets/18Obstacles_yolov8_float32.tflite",
+     "size": 12295109,
+     "sha256": "92c00e81cb56cefe849835711818168fbd65285ecf4c07c4b719f76900fd5c1a"
+    }
+   ],
+   "primary": "18Obstacles_yolov8_float32.tflite",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "layout": "nhwc"
+   },
+   "output": {
+    "layout": "yolo_v8",
+    "normalized_boxes": true
+   },
+   "resources": {
+    "est_cpu_ms": 18.2,
+    "est_ram_mb": 139,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "rod-yolov8-18-tflite-int8",
+   "name": "Walksentry ROD YOLOv8, 18 classes (TFLite int8)",
+   "family": "rod",
+   "summary": "The 18-class obstacle model of the Walksentry Android app.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "tflite",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/Real-time-Obstacle-Detector/Android-Application",
+   "files": [
+    {
+     "path": "18Obstacles_yolov8_int8.tflite",
+     "remote": "https://raw.githubusercontent.com/Real-time-Obstacle-Detector/Android-Application/6836a780b49fca739c7b2826f568f5845e86fd4b/app/src/main/assets/18Obstacles_yolov8_int8.tflite",
+     "size": 3287325,
+     "sha256": "40babb31c5503a7eb8185452060a3689aa99a8c50eac1b85baca706c3ba0673f"
+    }
+   ],
+   "primary": "18Obstacles_yolov8_int8.tflite",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "layout": "nhwc"
+   },
+   "output": {
+    "layout": "yolo_v8",
+    "normalized_boxes": true
+   }
+  },
+  {
+   "id": "rod-yolo12-18-tflite",
+   "name": "Walksentry ROD YOLOv12, 18 classes (TFLite)",
+   "family": "rod",
+   "summary": "The 18-class obstacle model of the Walksentry Android app.",
+   "publisher": {
+    "name": "Walksentry / ROD",
+    "logo": "walksentry"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "tflite",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/Real-time-Obstacle-Detector/Android-Application",
+   "files": [
+    {
+     "path": "18Obstacles_yolov12_float32.tflite",
+     "remote": "https://raw.githubusercontent.com/Real-time-Obstacle-Detector/Android-Application/6836a780b49fca739c7b2826f568f5845e86fd4b/app/src/main/assets/18Obstacles_yolov12_float32.tflite",
+     "size": 10906079,
+     "sha256": "4f5f1054bdfd57333614271a2ac00493b17e0bb384af37c3575edb177ef74526"
+    }
+   ],
+   "primary": "18Obstacles_yolov12_float32.tflite",
+   "classes": [
+    "Bike",
+    "Building",
+    "Car",
+    "Person",
+    "Stairs",
+    "Traffic sign",
+    "Electrical Pole",
+    "Road",
+    "Motorcycle",
+    "Dustbin",
+    "Dog",
+    "Manhole",
+    "Tree",
+    "Guard rail",
+    "Pedestrian crosswalk",
+    "Truck",
+    "Bus",
+    "Bench"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "layout": "nhwc"
+   },
+   "output": {
+    "layout": "yolo_v8",
+    "normalized_boxes": true
+   }
+  },
+  {
+   "id": "yolo26-n",
+   "name": "YOLO26n (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo26n.pt",
+     "remote": "yolo26n.pt",
+     "size": 5544453,
+     "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+    }
+   ],
+   "primary": "yolo26n.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.409,
+     "source": "https://docs.ultralytics.com/tasks/detect"
+    }
+   ],
+   "resources": {
+    "params_m": 2.4,
+    "est_cpu_ms": 24.4,
+    "est_ram_mb": 409,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "yolo26-s",
+   "name": "YOLO26s (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo26s.pt",
+     "remote": "yolo26s.pt",
+     "size": 20422725,
+     "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b"
+    }
+   ],
+   "primary": "yolo26s.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.486,
+     "source": "https://docs.ultralytics.com/tasks/detect"
+    }
+   ],
+   "resources": {
+    "params_m": 9.5
+   }
+  },
+  {
+   "id": "yolo26-m",
+   "name": "YOLO26m (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo26m.pt",
+     "remote": "yolo26m.pt",
+     "size": 44255705,
+     "sha256": "401cea9ab23ad19246ff7744859816bc599f350e93c9dd30367b6f0a0745d0b7"
+    }
+   ],
+   "primary": "yolo26m.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.531,
+     "source": "https://docs.ultralytics.com/tasks/detect"
+    }
+   ],
+   "resources": {
+    "params_m": 20.4
+   }
+  },
+  {
+   "id": "yolo26-l",
+   "name": "YOLO26l (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo26l.pt",
+     "remote": "yolo26l.pt",
+     "size": 53211173,
+     "sha256": "9fe3c544f2b19bebad7ea41e76d7ad3d88b7c2f10d11d24430c5311f6b32db26"
+    }
+   ],
+   "primary": "yolo26l.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.55,
+     "source": "https://docs.ultralytics.com/tasks/detect"
+    }
+   ],
+   "resources": {
+    "params_m": 24.8
+   }
+  },
+  {
+   "id": "yolo26-x",
+   "name": "YOLO26x (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo26x.pt",
+     "remote": "yolo26x.pt",
+     "size": 118667365,
+     "sha256": "9fdd44a31c504547ffb81d2c6d9e6dac3493c8eaa8b0398d3f43bae6c7003e92"
+    }
+   ],
+   "primary": "yolo26x.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.575,
+     "source": "https://docs.ultralytics.com/tasks/detect"
+    }
+   ],
+   "resources": {
+    "params_m": 55.7
+   }
+  },
+  {
+   "id": "yolo11-n",
+   "name": "YOLO11n (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo11n.pt",
+     "remote": "yolo11n.pt",
+     "size": 5613764,
+     "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    }
+   ],
+   "primary": "yolo11n.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "yolo11-s",
+   "name": "YOLO11s (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo11s.pt",
+     "remote": "yolo11s.pt",
+     "size": 19313732,
+     "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+    }
+   ],
+   "primary": "yolo11s.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "yolo11-m",
+   "name": "YOLO11m (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo11m.pt",
+     "remote": "yolo11m.pt",
+     "size": 40684120,
+     "sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95"
+    }
+   ],
+   "primary": "yolo11m.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "yolo11-l",
+   "name": "YOLO11l (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo11l.pt",
+     "remote": "yolo11l.pt",
+     "size": 51387343,
+     "sha256": "9ebd0e09d59811db4b1d61e2bc6730649608b1ac47f8dd01e2da6bca7c20023f"
+    }
+   ],
+   "primary": "yolo11l.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "yolo11-x",
+   "name": "YOLO11x (COCO)",
+   "family": "yolo",
+   "summary": "General detector for the 80 COCO object classes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "source": {
+    "provider": "github",
+    "owner": "ultralytics",
+    "repo": "assets",
+    "tag": "v8.4.0"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolo11x.pt",
+     "remote": "yolo11x.pt",
+     "size": 114636239,
+     "sha256": "7bc158aa95c0ebfdd87f70f01653c1131b93e92522dbe15c228bcd742e773a24"
+    }
+   ],
+   "primary": "yolo11x.pt",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "yolox-nano",
+   "name": "YOLOX-nano (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_nano.onnx",
+     "remote": "yolox_nano.onnx",
+     "size": 3659407,
+     "sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d"
+    }
+   ],
+   "primary": "yolox_nano.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     416,
+     416
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   },
+   "resources": {
+    "est_cpu_ms": 10.2,
+    "est_ram_mb": 124,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "yolox-tiny",
+   "name": "YOLOX-tiny (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_tiny.onnx",
+     "remote": "yolox_tiny.onnx",
+     "size": 20219662,
+     "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7"
+    }
+   ],
+   "primary": "yolox_tiny.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     416,
+     416
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   }
+  },
+  {
+   "id": "yolox-s",
+   "name": "YOLOX-s (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_s.onnx",
+     "remote": "yolox_s.onnx",
+     "size": 35858002,
+     "sha256": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063"
+    }
+   ],
+   "primary": "yolox_s.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   },
+   "resources": {
+    "est_cpu_ms": 41.8,
+    "est_ram_mb": 288,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "yolox-m",
+   "name": "YOLOX-m (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_m.onnx",
+     "remote": "yolox_m.onnx",
+     "size": 101259744,
+     "sha256": "21ff6cfdeb53b013bac2249599e55f00bff3cfdfdab37ed7a4620818c1d15b3f"
+    }
+   ],
+   "primary": "yolox_m.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   }
+  },
+  {
+   "id": "yolox-l",
+   "name": "YOLOX-l (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_l.onnx",
+     "remote": "yolox_l.onnx",
+     "size": 216746733,
+     "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411"
+    }
+   ],
+   "primary": "yolox_l.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   }
+  },
+  {
+   "id": "yolox-x",
+   "name": "YOLOX-x (COCO)",
+   "family": "yolox",
+   "summary": "Anchor-free YOLO under a permissive licence, run with ONNX Runtime.",
+   "publisher": {
+    "name": "Megvii",
+    "logo": "github"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "onnx",
+   "source": {
+    "provider": "github",
+    "owner": "Megvii-BaseDetection",
+    "repo": "YOLOX",
+    "tag": "0.1.1rc0"
+   },
+   "source_url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0",
+   "files": [
+    {
+     "path": "yolox_x.onnx",
+     "remote": "yolox_x.onnx",
+     "size": 396142663,
+     "sha256": "c892d7aaf1c4746d8a4d675bec669a4db4f434b4ee1efb654bc9b353379c7c55"
+    }
+   ],
+   "primary": "yolox_x.onnx",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "input": {
+    "size": [
+     640,
+     640
+    ],
+    "color": "bgr",
+    "scale": 1.0
+   },
+   "output": {
+    "layout": "yolox"
+   }
+  },
+  {
+   "id": "rf-detr-nano",
+   "name": "RF-DETR Nano (COCO)",
+   "family": "rf-detr",
+   "summary": "Real-time detection transformer with a DINOv2 backbone.",
+   "publisher": {
+    "name": "Roboflow",
+    "logo": "roboflow"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/roboflow/rf-detr/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "rfdetr",
+   "variant": "nano",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://rfdetr.roboflow.com",
+   "files": [
+    {
+     "path": "rf-detr-nano.pth",
+     "remote": "https://repo.roboflow.com/rfdetr/nano_coco/checkpoint_best_regular.pth",
+     "size": 366287238,
+     "sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d"
+    }
+   ],
+   "primary": "rf-detr-nano.pth",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.484,
+     "source": "https://rfdetr.roboflow.com"
+    }
+   ],
+   "resources": {
+    "params_m": 30.5,
+    "est_cpu_ms": 42.4,
+    "est_ram_mb": 823,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "rf-detr-small",
+   "name": "RF-DETR Small (COCO)",
+   "family": "rf-detr",
+   "summary": "Real-time detection transformer with a DINOv2 backbone.",
+   "publisher": {
+    "name": "Roboflow",
+    "logo": "roboflow"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/roboflow/rf-detr/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "rfdetr",
+   "variant": "small",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://rfdetr.roboflow.com",
+   "files": [
+    {
+     "path": "rf-detr-small.pth",
+     "remote": "https://repo.roboflow.com/rfdetr/small_coco/checkpoint_best_regular.pth",
+     "size": 386045550,
+     "sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33"
+    }
+   ],
+   "primary": "rf-detr-small.pth",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.53,
+     "source": "https://rfdetr.roboflow.com"
+    }
+   ],
+   "resources": {
+    "params_m": 32.1
+   }
+  },
+  {
+   "id": "rf-detr-medium",
+   "name": "RF-DETR Medium (COCO)",
+   "family": "rf-detr",
+   "summary": "Real-time detection transformer with a DINOv2 backbone.",
+   "publisher": {
+    "name": "Roboflow",
+    "logo": "roboflow"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/roboflow/rf-detr/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "rfdetr",
+   "variant": "medium",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://rfdetr.roboflow.com",
+   "files": [
+    {
+     "path": "rf-detr-medium.pth",
+     "remote": "https://repo.roboflow.com/rfdetr/medium_coco/checkpoint_best_regular.pth",
+     "size": 404992918,
+     "sha256": "749ff6071828aaffac63e204c4f4135ed3d6cdae4d702e086c360edc3b5768c8"
+    }
+   ],
+   "primary": "rf-detr-medium.pth",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "metrics": [
+    {
+     "dataset": "COCO val2017",
+     "map50_95": 0.547,
+     "source": "https://rfdetr.roboflow.com"
+    }
+   ],
+   "resources": {
+    "params_m": 33.7
+   }
+  },
+  {
+   "id": "rf-detr-base",
+   "name": "RF-DETR Base (COCO)",
+   "family": "rf-detr",
+   "summary": "Real-time detection transformer with a DINOv2 backbone.",
+   "publisher": {
+    "name": "Roboflow",
+    "logo": "roboflow"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/roboflow/rf-detr/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "rfdetr",
+   "variant": "base",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://rfdetr.roboflow.com",
+   "files": [
+    {
+     "path": "rf-detr-base.pth",
+     "remote": "https://repo.roboflow.com/rfdetr/rf-detr-base-coco.pth",
+     "size": 372578043,
+     "sha256": "d8f70210e425a4a4234d547737f57500bcc4ac24a333b99e33d9d5a371e0b80f"
+    }
+   ],
+   "primary": "rf-detr-base.pth",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "rf-detr-large",
+   "name": "RF-DETR Large (COCO)",
+   "family": "rf-detr",
+   "summary": "Real-time detection transformer with a DINOv2 backbone.",
+   "publisher": {
+    "name": "Roboflow",
+    "logo": "roboflow"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/roboflow/rf-detr/blob/main/LICENSE",
+    "note": ""
+   },
+   "format": "rfdetr",
+   "variant": "large",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://rfdetr.roboflow.com",
+   "files": [
+    {
+     "path": "rf-detr-large.pth",
+     "remote": "https://repo.roboflow.com/rfdetr/rf-detr-large-2026.pth",
+     "size": 135954129,
+     "sha256": "0f4e20e19a99c0f8a62b5685f57f6c8b5c371c59081feda6752a0561a79ccf38"
+    }
+   ],
+   "primary": "rf-detr-large.pth",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "dining table",
+    "toilet",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "d-fine-n",
+   "name": "D-FINE Nano (COCO)",
+   "family": "d-fine",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "USTC",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/ustc-community/dfine-nano-coco",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "ustc-community/dfine-nano-coco",
+    "revision": "066438d3d8f0da137a37b38fdf3368fd4afceced"
+   },
+   "source_url": "https://huggingface.co/ustc-community/dfine-nano-coco",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 6557,
+     "sha256": "7edf2d96d3deb10aa4ec920be0e8e444b617454545bb58093e32bd8e2b96fa2f"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 15278996,
+     "sha256": "19e06bdc873da819920a8d373b879721a5b9759d822f8213220bb09abbdab58b"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "resources": {
+    "est_cpu_ms": 62.1,
+    "est_ram_mb": 520,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "d-fine-s",
+   "name": "D-FINE Small (COCO)",
+   "family": "d-fine",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "USTC",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/ustc-community/dfine-small-coco",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "ustc-community/dfine-small-coco",
+    "revision": "f79e65b5fbb33ceb9d3ebba042955d7410c608f8"
+   },
+   "source_url": "https://huggingface.co/ustc-community/dfine-small-coco",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 6865,
+     "sha256": "9f206c4c935c67c957af2f15c3333b4ff224e72b1881bc7bbde9f873edf4448e"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 470,
+     "sha256": "7e9e2245806aa3ef068a5321f5eebee3116fa4cec560173231954ffaca930eca"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 41497620,
+     "sha256": "a144baff3a27bfd538fe37b11fa8d4fca5744b8c054b5301e7c699a1379cd18f"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "d-fine-m",
+   "name": "D-FINE Medium (COCO)",
+   "family": "d-fine",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "USTC",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/ustc-community/dfine-medium-coco",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "ustc-community/dfine-medium-coco",
+    "revision": "4ab9f5e466432f4fcf9a9a023da6aa5ecc9c9829"
+   },
+   "source_url": "https://huggingface.co/ustc-community/dfine-medium-coco",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 6967,
+     "sha256": "751deb25038ced3c7bbc8515914d71a0b4a5485486cd7c7a119c0adee209175e"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 470,
+     "sha256": "7e9e2245806aa3ef068a5321f5eebee3116fa4cec560173231954ffaca930eca"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 78699728,
+     "sha256": "5a53154fb87af91ad1ca3081599f21423a5681c46b613e15f2ff556837b02634"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "d-fine-l",
+   "name": "D-FINE Large (COCO)",
+   "family": "d-fine",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "USTC",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/ustc-community/dfine-large-coco",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "ustc-community/dfine-large-coco",
+    "revision": "aa8f8211545e4cff5adf52ea512f9ac74a9824ec"
+   },
+   "source_url": "https://huggingface.co/ustc-community/dfine-large-coco",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 6959,
+     "sha256": "f2c0253fc97a75269dc4016e373122f87f7efa7d675d4ad0dedea6f050136b8d"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 470,
+     "sha256": "7e9e2245806aa3ef068a5321f5eebee3116fa4cec560173231954ffaca930eca"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 125618504,
+     "sha256": "4e9d77ba937ab6eb8537b183c1c05372262daaa552e7682d721417042e24a8dc"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "d-fine-x",
+   "name": "D-FINE Xlarge (COCO)",
+   "family": "d-fine",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "USTC",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/ustc-community/dfine-xlarge-coco",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "ustc-community/dfine-xlarge-coco",
+    "revision": "ea4f6be7350bbe3c199ec6febc74168346cb5a68"
+   },
+   "source_url": "https://huggingface.co/ustc-community/dfine-xlarge-coco",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 6873,
+     "sha256": "f0f4c9d4364d6ad19d8c7f79d646f77611d61771c5bd06a895fa3d7f64c3e567"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 470,
+     "sha256": "7e9e2245806aa3ef068a5321f5eebee3116fa4cec560173231954ffaca930eca"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 251619400,
+     "sha256": "3ac6ea37c6c995ed65a10beeda703249e97aac1bb40bda18cfaa1c2f6cdca4c5"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "rt-detrv2-r18",
+   "name": "RT-DETRv2 R18 (COCO)",
+   "family": "rt-detr",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "PekingU",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/PekingU/rtdetr_v2_r18vd",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "PekingU/rtdetr_v2_r18vd",
+    "revision": "5650961749fa93567c0d46fc7f43ea4f9e914107"
+   },
+   "source_url": "https://huggingface.co/PekingU/rtdetr_v2_r18vd",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5437,
+     "sha256": "ed051ec77cb41c5d9d5e3af21a979b1e890599dfd68434d7636ff82ded4c1527"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 80904640,
+     "sha256": "d18309d0d7ea57048138885c4c6ecfcb1e24506fc6153b94ad484f8ab62c7115"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "resources": {
+    "est_cpu_ms": 110.0,
+    "est_ram_mb": 690,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "rt-detrv2-r34",
+   "name": "RT-DETRv2 R34 (COCO)",
+   "family": "rt-detr",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "PekingU",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/PekingU/rtdetr_v2_r34vd",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "PekingU/rtdetr_v2_r34vd",
+    "revision": "5d60d8fb5eb2a3ee5575bf200ecbce4e2cfa420c"
+   },
+   "source_url": "https://huggingface.co/PekingU/rtdetr_v2_r34vd",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5379,
+     "sha256": "9315791fc96f2e1014d98c44485c1aeaea282f6093f29dc2fb249af3fd57ef75"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 125979400,
+     "sha256": "d67528a6c4bbaece03d65feefbba94052894aa6520aa1f65c083cd0f7b92d612"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "rt-detrv2-r50",
+   "name": "RT-DETRv2 R50 (COCO)",
+   "family": "rt-detr",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "PekingU",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/PekingU/rtdetr_v2_r50vd",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "PekingU/rtdetr_v2_r50vd",
+    "revision": "282494075698cab9faa1096ae26856890030c817"
+   },
+   "source_url": "https://huggingface.co/PekingU/rtdetr_v2_r50vd",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5283,
+     "sha256": "d754c04c9a4c6d015d8393fa2dae4c63f4a9f0ba173c3d1a66e55cff59d8f060"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 172176856,
+     "sha256": "3331d977dbc0c7a6cdae9ec0b0b6ad156eb6720d65b7cf0fa710dcc541d88d71"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "rt-detrv2-r101",
+   "name": "RT-DETRv2 R101 (COCO)",
+   "family": "rt-detr",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "PekingU",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/PekingU/rtdetr_v2_r101vd",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "PekingU/rtdetr_v2_r101vd",
+    "revision": "2c5dbbd2d4d8c8814827a3b42737ba1afce3cf2a"
+   },
+   "source_url": "https://huggingface.co/PekingU/rtdetr_v2_r101vd",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5342,
+     "sha256": "6d2fe3e6b5160a044d68a12435a4deac3ef7b0bebaca65a5beb1da10ddae377f"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 444,
+     "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 307332000,
+     "sha256": "fa2d79aa50064eb2d41abdc1acaa5ca20fc9d95347851c93ab6aad30a8974ee0"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorbike",
+    "aeroplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "backpack",
+    "umbrella",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "sofa",
+    "pottedplant",
+    "bed",
+    "diningtable",
+    "toilet",
+    "tvmonitor",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ]
+  },
+  {
+   "id": "detr-r50",
+   "name": "DETR ResNet-50 (COCO)",
+   "family": "detr",
+   "summary": "Detection transformer run with Hugging Face Transformers.",
+   "publisher": {
+    "name": "Meta",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/facebook/detr-resnet-50",
+    "note": ""
+   },
+   "format": "hf_detector",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "facebook/detr-resnet-50",
+    "revision": "1d5f47bd3bdd2c4bbfa585418ffe6da5028b4c0b"
+   },
+   "source_url": "https://huggingface.co/facebook/detr-resnet-50",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 4592,
+     "sha256": "e7bcf3992363f27717a863f14b193140ad2e41d4338ee012730e58a92cae17e6"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 290,
+     "sha256": "0673fea2a6d3cf92cdbab3c7426c0ecdf8a4729a2a4d5199033dcd66a2b8759b"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 166587896,
+     "sha256": "830f5e2eeaada8c8c8281779dcc8ab12833972eb8514ed0a35be6c1d4420ad81"
+    }
+   ],
+   "primary": ".",
+   "classes": [
+    "person",
+    "bicycle",
+    "car",
+    "motorcycle",
+    "airplane",
+    "bus",
+    "train",
+    "truck",
+    "boat",
+    "traffic light",
+    "fire hydrant",
+    "street sign",
+    "stop sign",
+    "parking meter",
+    "bench",
+    "bird",
+    "cat",
+    "dog",
+    "horse",
+    "sheep",
+    "cow",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "hat",
+    "backpack",
+    "umbrella",
+    "shoe",
+    "eye glasses",
+    "handbag",
+    "tie",
+    "suitcase",
+    "frisbee",
+    "skis",
+    "snowboard",
+    "sports ball",
+    "kite",
+    "baseball bat",
+    "baseball glove",
+    "skateboard",
+    "surfboard",
+    "tennis racket",
+    "bottle",
+    "plate",
+    "wine glass",
+    "cup",
+    "fork",
+    "knife",
+    "spoon",
+    "bowl",
+    "banana",
+    "apple",
+    "sandwich",
+    "orange",
+    "broccoli",
+    "carrot",
+    "hot dog",
+    "pizza",
+    "donut",
+    "cake",
+    "chair",
+    "couch",
+    "potted plant",
+    "bed",
+    "mirror",
+    "dining table",
+    "window",
+    "desk",
+    "toilet",
+    "door",
+    "tv",
+    "laptop",
+    "mouse",
+    "remote",
+    "keyboard",
+    "cell phone",
+    "microwave",
+    "oven",
+    "toaster",
+    "sink",
+    "refrigerator",
+    "blender",
+    "book",
+    "clock",
+    "vase",
+    "scissors",
+    "teddy bear",
+    "hair drier",
+    "toothbrush"
+   ],
+   "resources": {
+    "est_cpu_ms": 217.1,
+    "est_ram_mb": 1118,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
+  },
+  {
+   "id": "grounding-dino-tiny",
+   "name": "Grounding DINO Tiny",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Finds any object you name in words.",
+   "publisher": {
+    "name": "IDEA Research",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+    "note": ""
+   },
+   "format": "hf_grounding_dino",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "IDEA-Research/grounding-dino-tiny",
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+   },
+   "source_url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 1644,
+     "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 457,
+     "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 125,
+     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+     "path": "tokenizer.json",
+     "remote": "tokenizer.json",
+     "size": 711396,
+     "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 1237,
+     "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+    },
+    {
+     "path": "vocab.txt",
+     "remote": "vocab.txt",
+     "size": 231508,
+     "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 689359096,
+     "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+    }
+   ],
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 1304.2,
+    "est_ram_mb": 2092,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
+  },
+  {
+   "id": "grounding-dino-base",
+   "name": "Grounding DINO Base",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Larger Grounding DINO: finds any object you name.",
+   "publisher": {
+    "name": "IDEA Research",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/IDEA-Research/grounding-dino-base",
+    "note": ""
+   },
+   "format": "hf_grounding_dino",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "IDEA-Research/grounding-dino-base",
+    "revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb"
+   },
+   "source_url": "https://huggingface.co/IDEA-Research/grounding-dino-base",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 1737,
+     "sha256": "eda416dae6f49419ff831b1c190ec430a060b19aae688dbaf2425a075b650608"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 457,
+     "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 125,
+     "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+    },
+    {
+     "path": "tokenizer.json",
+     "remote": "tokenizer.json",
+     "size": 711396,
+     "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 1237,
+     "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+    },
+    {
+     "path": "vocab.txt",
+     "remote": "vocab.txt",
+     "size": 231508,
+     "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 933400872,
+     "sha256": "5548f844c928c4b6f411fa8cbcc2bfa8dbbba437cb1d513975519f93c2a9ed21"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "owlv2-base",
+   "name": "OWLv2 Base",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Open-world detector, good at rare objects.",
+   "publisher": {
+    "name": "Google",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/google/owlv2-base-patch16-ensemble",
+    "note": ""
+   },
+   "format": "hf_owlv2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "google/owlv2-base-patch16-ensemble",
+    "revision": "cfd3195ba4ea9592eec887ded089f4c08eff231d"
+   },
+   "source_url": "https://huggingface.co/google/owlv2-base-patch16-ensemble",
+   "files": [
+    {
+     "path": "added_tokens.json",
+     "remote": "added_tokens.json",
+     "size": 67,
+     "sha256": "e5dc0da35d20111e8ff3fdfc03682beca23d5f94ed74331bce81786b2636a24f"
+    },
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 414,
+     "sha256": "ba9df8c25a4b8461887dd0a93d9252c9cd84697fe8d49a9d8794ce409af9acb2"
+    },
+    {
+     "path": "merges.txt",
+     "remote": "merges.txt",
+     "size": 524619,
+     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 425,
+     "sha256": "cf3e396635b797ee1a464e1b2836e98748f8edac19e89aaa2c93b55ac15b0064"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 121,
+     "sha256": "d6e2b9cf664efbad2d22998b8d3da986abcbeed3e0825ad33605c9401f9cf73e"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 1100,
+     "sha256": "b55cda6198e152ded427c8a9b3faf1cccf27a7fa080697a62f6ff143f511f44f"
+    },
+    {
+     "path": "vocab.json",
+     "remote": "vocab.json",
+     "size": 1059962,
+     "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 619918824,
+     "sha256": "e1e130b9e404cf91a75ad45644c1da9d7fa5284085eecc864266a6923efb99e7"
+    }
+   ],
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 1062.9,
+    "est_ram_mb": 1147,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
+  },
+  {
+   "id": "owlv2-large",
+   "name": "OWLv2 Large",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Larger OWLv2.",
+   "publisher": {
+    "name": "Google",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/google/owlv2-large-patch14-ensemble",
+    "note": ""
+   },
+   "format": "hf_owlv2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "google/owlv2-large-patch14-ensemble",
+    "revision": "95e26936e865f87db1742128404b3c035d47d89d"
+   },
+   "source_url": "https://huggingface.co/google/owlv2-large-patch14-ensemble",
+   "files": [
+    {
+     "path": "added_tokens.json",
+     "remote": "added_tokens.json",
+     "size": 67,
+     "sha256": "e5dc0da35d20111e8ff3fdfc03682beca23d5f94ed74331bce81786b2636a24f"
+    },
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 617,
+     "sha256": "3d45ac1f2698c5d824aef0a0dacd356d063f9cd950119103a03fd6a62b828a52"
+    },
+    {
+     "path": "merges.txt",
+     "remote": "merges.txt",
+     "size": 524619,
+     "sha256": "9fd691f7c8039210e0fced15865466c65820d09b63988b0174bfe25de299051a"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 427,
+     "sha256": "15cfb3c68e48169abf0ff599a65123d79f92d6f2e3eff6f5ae96bb69e76359f6"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 121,
+     "sha256": "d6e2b9cf664efbad2d22998b8d3da986abcbeed3e0825ad33605c9401f9cf73e"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 1100,
+     "sha256": "b55cda6198e152ded427c8a9b3faf1cccf27a7fa080697a62f6ff143f511f44f"
+    },
+    {
+     "path": "vocab.json",
+     "remote": "vocab.json",
+     "size": 1059962,
+     "sha256": "e089ad92ba36837a0d31433e555c8f45fe601ab5c221d4f607ded32d9f7a4349"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 1750520144,
+     "sha256": "d1c2261503c55aaf400667a843a54a5167e3c696334674c4093d6d10f7f40075"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "florence-2-base",
+   "name": "Florence-2 Base",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Small vision-language model. Gives boxes without confidence scores.",
+   "publisher": {
+    "name": "Microsoft",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "MIT",
+    "url": "https://huggingface.co/florence-community/Florence-2-base",
+    "note": ""
+   },
+   "format": "hf_florence2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "florence-community/Florence-2-base",
+    "revision": "00921df66db728a9ceb750f5eca43e5c203a2051"
+   },
+   "source_url": "https://huggingface.co/florence-community/Florence-2-base",
+   "files": [
+    {
+     "path": "added_tokens.json",
+     "remote": "added_tokens.json",
+     "size": 22430,
+     "sha256": "1d75deda84dfa81fb6c09301f3fed00f9695059568bbb1403a6bf299cd84fc37"
+    },
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 2387,
+     "sha256": "2a4dfe9885d183da121f239ada734bd700ee6908b650a7a25ab32eb104fe1d7a"
+    },
+    {
+     "path": "generation_config.json",
+     "remote": "generation_config.json",
+     "size": 292,
+     "sha256": "0251459c49cc358ac033b5d4b8569e61ac22bde5d76be404b97a44cfb33fb12e"
+    },
+    {
+     "path": "merges.txt",
+     "remote": "merges.txt",
+     "size": 456318,
+     "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 603,
+     "sha256": "1396ec5a0a7adfe1c04fb777b09e8ba753be6dbb5868212ab3c3ef39d91fe031"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 2264,
+     "sha256": "cd0e3bf41a39b1276503fbd273bc03b9afc70d7a15ea681a92a1b4b77f858ee6"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 146627,
+     "sha256": "72ff172dc769bc1551b1b4211628ce3271643bc60379e4da45d85a9be9332c39"
+    },
+    {
+     "path": "tokenizer.json",
+     "remote": "tokenizer.json",
+     "size": 3748144,
+     "sha256": "3ad7001f773409abe6bba33eac92662611a73d72f459bda2f00d2a221dd31ce4"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 197922,
+     "sha256": "cb5f80bd9afa767bb1bb798ee5f0a79eae45239b8e72506166b4218175a16723"
+    },
+    {
+     "path": "vocab.json",
+     "remote": "vocab.json",
+     "size": 798293,
+     "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 463178864,
+     "sha256": "62f3e696da74f8869a68ddb529a9b3e14eb25b21c592cb3dea6179bf944df6a0"
+    }
+   ],
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 4809.9,
+    "est_ram_mb": 951,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
+  },
+  {
+   "id": "florence-2-large",
+   "name": "Florence-2 Large",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Larger Florence-2. Gives boxes without confidence scores.",
+   "publisher": {
+    "name": "Microsoft",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "MIT",
+    "url": "https://huggingface.co/florence-community/Florence-2-large",
+    "note": ""
+   },
+   "format": "hf_florence2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "florence-community/Florence-2-large",
+    "revision": "4271c66b88cdbc05735372ec13b2360108de5317"
+   },
+   "source_url": "https://huggingface.co/florence-community/Florence-2-large",
+   "files": [
+    {
+     "path": "added_tokens.json",
+     "remote": "added_tokens.json",
+     "size": 22430,
+     "sha256": "1d75deda84dfa81fb6c09301f3fed00f9695059568bbb1403a6bf299cd84fc37"
+    },
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 2396,
+     "sha256": "8412483f687f2f71587328a38c6fa70a68d9488f28e90607be3c182641f60f2c"
+    },
+    {
+     "path": "generation_config.json",
+     "remote": "generation_config.json",
+     "size": 292,
+     "sha256": "0251459c49cc358ac033b5d4b8569e61ac22bde5d76be404b97a44cfb33fb12e"
+    },
+    {
+     "path": "merges.txt",
+     "remote": "merges.txt",
+     "size": 456318,
+     "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 603,
+     "sha256": "1396ec5a0a7adfe1c04fb777b09e8ba753be6dbb5868212ab3c3ef39d91fe031"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 2264,
+     "sha256": "cd0e3bf41a39b1276503fbd273bc03b9afc70d7a15ea681a92a1b4b77f858ee6"
+    },
+    {
+     "path": "special_tokens_map.json",
+     "remote": "special_tokens_map.json",
+     "size": 146627,
+     "sha256": "72ff172dc769bc1551b1b4211628ce3271643bc60379e4da45d85a9be9332c39"
+    },
+    {
+     "path": "tokenizer.json",
+     "remote": "tokenizer.json",
+     "size": 3748144,
+     "sha256": "3ad7001f773409abe6bba33eac92662611a73d72f459bda2f00d2a221dd31ce4"
+    },
+    {
+     "path": "tokenizer_config.json",
+     "remote": "tokenizer_config.json",
+     "size": 197922,
+     "sha256": "cb5f80bd9afa767bb1bb798ee5f0a79eae45239b8e72506166b4218175a16723"
+    },
+    {
+     "path": "vocab.json",
+     "remote": "vocab.json",
+     "size": 798293,
+     "sha256": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 1553541016,
+     "sha256": "7715423d6549bf1e71188bdd84f4ac960cc0597886af24a5ef7b66f128660685"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "yolo-world-v2-s",
+   "name": "YOLO-World v2 S",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Fast open-vocabulary YOLO.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "world",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolov8s-worldv2.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8s-worldv2.pt",
+     "size": 25923032,
+     "sha256": "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792"
+    },
+    {
+     "path": "clip/ViT-B-32.pt",
+     "remote": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+     "size": 353976522,
+     "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+    }
+   ],
+   "primary": "yolov8s-worldv2.pt",
+   "resources": {
+    "est_cpu_ms": 53.4,
+    "est_ram_mb": 1021,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
+  },
+  {
+   "id": "yolo-world-v2-m",
+   "name": "YOLO-World v2 M",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Fast open-vocabulary YOLO.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "world",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolov8m-worldv2.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8m-worldv2.pt",
+     "size": 57233192,
+     "sha256": "b614d33aa35b8e61d988041ff6939dfb3ed627af88ccaf643e4cdb822eb41d71"
+    },
+    {
+     "path": "clip/ViT-B-32.pt",
+     "remote": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+     "size": 353976522,
+     "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+    }
+   ],
+   "primary": "yolov8m-worldv2.pt"
+  },
+  {
+   "id": "yolo-world-v2-l",
+   "name": "YOLO-World v2 L",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Fast open-vocabulary YOLO.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "world",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yolov8l-worldv2.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolov8l-worldv2.pt",
+     "size": 94224632,
+     "sha256": "276b618c2f04e6e08e32f085b3c0e8baf2dbffa46af5119b888423e859a6ee01"
+    },
+    {
+     "path": "clip/ViT-B-32.pt",
+     "remote": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+     "size": 353976522,
+     "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+    }
+   ],
+   "primary": "yolov8l-worldv2.pt"
+  },
+  {
+   "id": "yoloe-s",
+   "name": "YOLOE-26s",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Open-vocabulary YOLO; the app uses its boxes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "yoloe",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yoloe-26s-seg.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26s-seg.pt",
+     "size": 31072171,
+     "sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654"
+    },
+    {
+     "path": "mobileclip2_b.ts",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts",
+     "size": 253794476,
+     "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f"
+    }
+   ],
+   "primary": "yoloe-26s-seg.pt",
+   "resources": {
+    "est_cpu_ms": 69.7,
+    "est_ram_mb": 907,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
+  },
+  {
+   "id": "yoloe-m",
+   "name": "YOLOE-26m",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Open-vocabulary YOLO; the app uses its boxes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "yoloe",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yoloe-26m-seg.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26m-seg.pt",
+     "size": 70443185,
+     "sha256": "585f5ec9028fd358035da8d860c27c56be285a795cba2076fba536a4391c2c83"
+    },
+    {
+     "path": "mobileclip2_b.ts",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts",
+     "size": 253794476,
+     "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f"
+    }
+   ],
+   "primary": "yoloe-26m-seg.pt"
+  },
+  {
+   "id": "yoloe-l",
+   "name": "YOLOE-26l",
+   "family": "open-vocab",
+   "task": "open_vocab_detect",
+   "summary": "Open-vocabulary YOLO; the app uses its boxes.",
+   "publisher": {
+    "name": "Ultralytics",
+    "logo": "ultralytics"
+   },
+   "license": {
+    "spdx": "AGPL-3.0-only",
+    "url": "https://github.com/ultralytics/ultralytics/blob/main/LICENSE",
+    "note": "Distributing a product that uses this model must follow AGPL-3.0 or an Ultralytics Enterprise licence."
+   },
+   "format": "ultralytics_pt",
+   "variant": "yoloe",
+   "source": {
+    "provider": "url"
+   },
+   "source_url": "https://github.com/ultralytics/assets/releases/tag/v8.4.0",
+   "files": [
+    {
+     "path": "yoloe-26l-seg.pt",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26l-seg.pt",
+     "size": 79417413,
+     "sha256": "a612d2d505f24e14d87ec82d688b823b6cb600646664f16125ce6c84ce360da9"
+    },
+    {
+     "path": "mobileclip2_b.ts",
+     "remote": "https://github.com/ultralytics/assets/releases/download/v8.4.0/mobileclip2_b.ts",
+     "size": 253794476,
+     "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f"
+    }
+   ],
+   "primary": "yoloe-26l-seg.pt"
+  },
+  {
+   "id": "sam2.1-tiny",
+   "name": "SAM 2.1 Tiny",
+   "family": "segment",
+   "task": "segment_assist",
+   "summary": "Tightens the boxes of any detector. Not a detector itself.",
+   "publisher": {
+    "name": "Meta",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/facebook/sam2.1-hiera-tiny",
+    "note": ""
+   },
+   "format": "hf_sam2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "facebook/sam2.1-hiera-tiny",
+    "revision": "de431c4043854a71d8101e17995dfe596bf101a5"
+   },
+   "source_url": "https://huggingface.co/facebook/sam2.1-hiera-tiny",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5695,
+     "sha256": "860aff9751b139d83a4ad7df1e5535416fded533e0ead02625edbefcb9953cce"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 683,
+     "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 95,
+     "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 155908064,
+     "sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "sam2.1-small",
+   "name": "SAM 2.1 Small",
+   "family": "segment",
+   "task": "segment_assist",
+   "summary": "Tightens the boxes of any detector. Not a detector itself.",
+   "publisher": {
+    "name": "Meta",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/facebook/sam2.1-hiera-small",
+    "note": ""
+   },
+   "format": "hf_sam2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "facebook/sam2.1-hiera-small",
+    "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+   },
+   "source_url": "https://huggingface.co/facebook/sam2.1-hiera-small",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5698,
+     "sha256": "97ff9f65b76d107acda4247885f0a5555d0048850ae3c5f97183df289aaecde9"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 683,
+     "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 95,
+     "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 184305280,
+     "sha256": "0a4067b11ce1e23d5229203f11c718a823060d15a4b23fa2372a7d4b77cbbc60"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "sam2.1-base-plus",
+   "name": "SAM 2.1 Base Plus",
+   "family": "segment",
+   "task": "segment_assist",
+   "summary": "Tightens the boxes of any detector. Not a detector itself.",
+   "publisher": {
+    "name": "Meta",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/facebook/sam2.1-hiera-base-plus",
+    "note": ""
+   },
+   "format": "hf_sam2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "facebook/sam2.1-hiera-base-plus",
+    "revision": "b7320756a13354e7530a63935656d35b2f91a290"
+   },
+   "source_url": "https://huggingface.co/facebook/sam2.1-hiera-base-plus",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5705,
+     "sha256": "8e24a93b6a40d4dad86eaec383ce7b4044f37ec6360136460f5ff2ce55f87390"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 683,
+     "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 95,
+     "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 323476296,
+     "sha256": "2012733a0de5d03efd1bba550a2847c4551be9ef2e0d497c83074df66189f780"
+    }
+   ],
+   "primary": "."
+  },
+  {
+   "id": "sam2.1-large",
+   "name": "SAM 2.1 Large",
+   "family": "segment",
+   "task": "segment_assist",
+   "summary": "Tightens the boxes of any detector. Not a detector itself.",
+   "publisher": {
+    "name": "Meta",
+    "logo": "huggingface"
+   },
+   "license": {
+    "spdx": "Apache-2.0",
+    "url": "https://huggingface.co/facebook/sam2.1-hiera-large",
+    "note": ""
+   },
+   "format": "hf_sam2",
+   "source": {
+    "provider": "huggingface",
+    "repo_id": "facebook/sam2.1-hiera-large",
+    "revision": "665f8e2ad61cf5f53d65644ff27c8ee525124610"
+   },
+   "source_url": "https://huggingface.co/facebook/sam2.1-hiera-large",
+   "files": [
+    {
+     "path": "config.json",
+     "remote": "config.json",
+     "size": 5705,
+     "sha256": "00446988cf4d617118d2d347eabe2c46aebed744628facdd540508be30b69ec3"
+    },
+    {
+     "path": "preprocessor_config.json",
+     "remote": "preprocessor_config.json",
+     "size": 683,
+     "sha256": "6ebf229ee259368ce4a8d4f2fe893a72b053023710853e257253939e601f583d"
+    },
+    {
+     "path": "processor_config.json",
+     "remote": "processor_config.json",
+     "size": 95,
+     "sha256": "f8a68e865cfad115c1c2763f3d93eca7b1c622da06da2a9273eb437fb2389b6d"
+    },
+    {
+     "path": "model.safetensors",
+     "remote": "model.safetensors",
+     "size": 897897416,
+     "sha256": "dc407dce21301fd94abb395c5099b4f2c455fdc8a8f261ac3d0ea6d4cd197230"
+    }
+   ],
+   "primary": "."
+  }
+ ]
+}

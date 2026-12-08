@@ -5,20 +5,18 @@ import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from PIL import Image
 
-from app.config import Settings
-from app.dataset_splitter import DatasetItem, write_split_dataset
-from app.duplicate_detector import file_sha256
-from app.image_normalizer import normalize_to_jpg
-from app.jobs import PipelineConfig
-from app.roboflow_client import RoboflowWorkflowClient, RoboflowWorkflowConfig
-from app.yolo_writer import write_data_yaml, write_label_file
-
+from app.core.config import Settings
+from app.legacy.sync import PipelineConfig
+from app.services.exports.engine.yolo import DatasetItem, write_data_yaml, write_label_file, write_split_dataset
+from app.services.models.sources.roboflow.client import RoboflowWorkflowClient, RoboflowWorkflowConfig
+from app.shared.hashing import file_sha256
+from app.shared.imageio import normalize_to_jpg
 
 WORKFLOW_ID = "find-guardrail"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".heic"}
@@ -44,7 +42,7 @@ def log(job_dir: Path, message: str, level: str = "info", **extra: Any) -> None:
     append_jsonl(
         job_dir / "logs.jsonl",
         {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "level": level,
             "message": message,
             **extra,
@@ -180,7 +178,9 @@ def main() -> None:
         split_seed=settings.split_seed,
         include_empty_labels=settings.include_empty_labels,
     )
-    image_paths = sorted(path for path in image_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES)
+    image_paths = sorted(
+        path for path in image_dir.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES
+    )
     job_dir = Path("output") / "jobs" / job_id
     for directory in ("normalized", "labels", "dataset", "roboflow"):
         (job_dir / directory).mkdir(parents=True, exist_ok=True)
@@ -206,8 +206,7 @@ def main() -> None:
     results: list[ImageResult] = []
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [
-            executor.submit(process_one, path, job_dir, settings, config, raw_results_lock)
-            for path in unique_paths
+            executor.submit(process_one, path, job_dir, settings, config, raw_results_lock) for path in unique_paths
         ]
         for index, future in enumerate(as_completed(futures), start=1):
             result = future.result()

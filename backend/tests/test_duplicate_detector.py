@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from app.duplicate_detector import find_exact_duplicates
+from app.shared.hashing import find_exact_duplicates
 
 
 def test_find_exact_duplicates_groups_files_with_same_content(tmp_path: Path) -> None:
@@ -17,4 +17,3 @@ def test_find_exact_duplicates_groups_files_with_same_content(tmp_path: Path) ->
     duplicate_groups = find_exact_duplicates([first, duplicate, unique])
 
     assert duplicate_groups == [[first, duplicate]]
-

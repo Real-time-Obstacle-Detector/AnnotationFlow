@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from app.yolo_writer import prediction_to_yolo_row, write_data_yaml, write_label_file
+from app.services.exports.engine.yolo import prediction_to_yolo_row, write_data_yaml, write_label_file
 
 
 def test_prediction_to_yolo_row_normalizes_roboflow_detection() -> None:
@@ -31,8 +31,7 @@ def test_write_label_file_writes_one_prediction_per_line(tmp_path: Path) -> None
     write_label_file(label_path, predictions, image_width=100, image_height=50)
 
     assert label_path.read_text(encoding="utf-8") == (
-        "0 0.500000 0.500000 0.200000 0.200000\n"
-        "1 0.100000 0.300000 0.040000 0.120000\n"
+        "0 0.500000 0.500000 0.200000 0.200000\n1 0.100000 0.300000 0.040000 0.120000\n"
     )
 
 
@@ -41,9 +40,5 @@ def test_write_data_yaml_uses_yolo_detection_layout(tmp_path: Path) -> None:
     write_data_yaml(tmp_path, ["bus", "truck"])
 
     assert (tmp_path / "data.yaml").read_text(encoding="utf-8") == (
-        "train: ../train/images\n"
-        "val: ../valid/images\n"
-        "test: ../test/images\n\n"
-        "nc: 2\n"
-        "names: ['bus', 'truck']\n"
+        "train: ../train/images\nval: ../valid/images\ntest: ../test/images\n\nnc: 2\nnames: ['bus', 'truck']\n"
     )

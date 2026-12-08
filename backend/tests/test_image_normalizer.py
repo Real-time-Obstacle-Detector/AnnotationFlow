@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from app.image_normalizer import UnsupportedImageFormatError, normalize_to_jpg
+from app.shared.imageio import UnsupportedImageFormatError, normalize_to_jpg
 
 
 def test_normalize_to_jpg_converts_png_to_rgb_jpg(tmp_path: Path) -> None:
@@ -30,4 +30,3 @@ def test_normalize_to_jpg_rejects_unsupported_extension(tmp_path: Path) -> None:
 
     with pytest.raises(UnsupportedImageFormatError):
         normalize_to_jpg(source, tmp_path / "notes.jpg")
-

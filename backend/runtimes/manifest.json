@@ -1,0 +1,73 @@
+{
+  "python": "3.12",
+  "protocol": 1,
+  "torch_index": {
+    "linux-cpu": "https://download.pytorch.org/whl/cpu",
+    "linux-cuda": "https://download.pytorch.org/whl/cu128",
+    "windows-cuda": "https://download.pytorch.org/whl/cu128"
+  },
+  "runtimes": {
+    "rt-onnx": {
+      "title": "ONNX Runtime",
+      "size_estimate_mb": 300,
+      "required": [
+        [
+          "onnxruntime",
+          "onnxruntime-gpu"
+        ]
+      ],
+      "formats": [
+        "onnx"
+      ]
+    },
+    "rt-torch": {
+      "title": "PyTorch",
+      "size_estimate_mb": 1100,
+      "required": [
+        "torch"
+      ],
+      "torch_packages": [
+        "torch",
+        "torchvision"
+      ],
+      "formats": [
+        "ultralytics_pt",
+        "torchscript",
+        "torch_adapter",
+        "rfdetr"
+      ]
+    },
+    "rt-transformers": {
+      "title": "Transformers",
+      "size_estimate_mb": 900,
+      "required": [
+        "torch",
+        "transformers"
+      ],
+      "torch_packages": [
+        "torch",
+        "torchvision"
+      ],
+      "formats": [
+        "hf_detector",
+        "hf_grounding_dino",
+        "hf_owlv2",
+        "hf_florence2",
+        "hf_sam2"
+      ]
+    },
+    "rt-tf": {
+      "title": "TensorFlow and LiteRT",
+      "size_estimate_mb": 1500,
+      "required": [
+        "tensorflow",
+        "ai-edge-litert"
+      ],
+      "formats": [
+        "tf_savedmodel",
+        "keras",
+        "tflite"
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+/* Design tokens: Walksentry (paper, ink, orange; Source Serif 4 and Source Sans 3). */
+:root {
+  color-scheme: light;
+
+  --paper: #fbf9f5;
+  --paper-200: #f3eee6;
+  --paper-300: #ede7dd;
+  --paper-400: #e8e1d6;
+  --line: #e4ddd3;
+  --stone-500: #8a8178;
+  --stone-600: #6b635b;
+  --ink: #1f1b17;
+  --orange: #f25914;
+
+  --success: #26683f;
+  --warning: #8a5200;
+  --error: #b3261e;
+  --info: #2a5db0;
+
+  --color-bg: var(--paper);
+  --color-bg-subtle: var(--paper-200);
+  --color-surface-muted: var(--paper-300);
+  --color-text: var(--ink);
+  --color-text-muted: var(--stone-600);
+  --color-border: var(--line);
+  --color-border-strong: var(--ink);
+  --color-accent: var(--orange);
+  --color-accent-contrast: var(--paper);
+  --color-focus: var(--orange);
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --accent-text: #b03f06;
+  /* Filled buttons: a deeper orange keeps off-white text at WCAG AA (the brand orange alone does not). */
+  --button-bg: #b94407;
+  --overlay: rgba(31, 27, 23, 0.4);
+  --chart-train: var(--orange);
+  --chart-valid: var(--ink);
+  --chart-test: var(--stone-500);
+  --chart-not-annotated: #b9b0a4;
+  --chart-pending: var(--line);
+
+  --radius: 2px;
+  --sidebar-w: 300px;
+  --topbar-h: 56px;
+}
+
+/* Dark: ink background, paper text. Only the raw colours change; the roles above follow. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --paper: #1f1b17;
+  --paper-200: #292420;
+  --paper-300: #332d28;
+  --paper-400: #3d3631;
+  --line: #453d36;
+  --stone-500: #a79d92;
+  --stone-600: #bdb3a8;
+  --ink: #fbf9f5;
+  --orange: #ff7a3d;
+
+  --success: #6fc48f;
+  --warning: #f0b252;
+  --error: #ff8a80;
+  --info: #8fb4f0;
+
+  --accent-text: #ff9a68;
+  --button-bg: var(--orange);
+  --overlay: rgba(0, 0, 0, 0.6);
+  --chart-not-annotated: #6b635b;
+}
