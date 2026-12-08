@@ -29,6 +29,7 @@ from app.services.imports.api import router as imports_router
 from app.services.jobs.api import router as jobs_router
 from app.services.logs.api import router as logs_router
 from app.services.models.sources.roboflow.api import router as roboflow_router
+from app.services.preprocess.compress.api import router as compress_router
 from app.services.preprocess.enhance.api import router as enhance_router
 from app.services.presets.api import router as presets_router
 from app.services.previews.api import router as previews_router
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
         presets_router,
         previews_router,
         enhance_router,
+        compress_router,
         roboflow_router,
     ):
         v1.include_router(router)
