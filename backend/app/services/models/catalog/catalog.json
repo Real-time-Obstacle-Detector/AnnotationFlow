@@ -66,7 +66,12 @@
      "map50_95": 0.742,
      "source": "https://www.kaggle.com/code/ariyanazami/train-yolo26n-on-the-rod-dataset"
     }
-   ]
+   ],
+   "resources": {
+    "est_cpu_ms": 23.3,
+    "est_ram_mb": 401,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
   },
   {
    "id": "rod-yolo11n",
@@ -327,6 +332,11 @@
    "output": {
     "layout": "yolo_v8",
     "normalized_boxes": true
+   },
+   "resources": {
+    "est_cpu_ms": 18.2,
+    "est_ram_mb": 139,
+    "measured_on": "Apple M4 CPU, 512x600 image"
    }
   },
   {
@@ -570,7 +580,10 @@
     }
    ],
    "resources": {
-    "params_m": 2.4
+    "params_m": 2.4,
+    "est_cpu_ms": 24.4,
+    "est_ram_mb": 409,
+    "measured_on": "Apple M4 CPU, 512x600 image"
    }
   },
   {
@@ -1762,6 +1775,11 @@
    },
    "output": {
     "layout": "yolox"
+   },
+   "resources": {
+    "est_cpu_ms": 10.2,
+    "est_ram_mb": 124,
+    "measured_on": "Apple M4 CPU, 512x600 image"
    }
   },
   {
@@ -2012,6 +2030,11 @@
    },
    "output": {
     "layout": "yolox"
+   },
+   "resources": {
+    "est_cpu_ms": 41.8,
+    "est_ram_mb": 288,
+    "measured_on": "Apple M4 CPU, 512x600 image"
    }
   },
   {
@@ -2508,7 +2531,10 @@
     }
    ],
    "resources": {
-    "params_m": 30.5
+    "params_m": 30.5,
+    "est_cpu_ms": 42.4,
+    "est_ram_mb": 823,
+    "measured_on": "Apple M4 CPU, 512x600 image"
    }
   },
   {
@@ -3102,7 +3128,12 @@
     "teddy bear",
     "hair drier",
     "toothbrush"
-   ]
+   ],
+   "resources": {
+    "est_cpu_ms": 62.1,
+    "est_ram_mb": 520,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
   },
   {
    "id": "d-fine-s",
@@ -3727,7 +3758,12 @@
     "teddy bear",
     "hair drier",
     "toothbrush"
-   ]
+   ],
+   "resources": {
+    "est_cpu_ms": 110.0,
+    "est_ram_mb": 690,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
   },
   {
    "id": "rt-detrv2-r34",
@@ -4237,7 +4273,12 @@
     "teddy bear",
     "hair drier",
     "toothbrush"
-   ]
+   ],
+   "resources": {
+    "est_cpu_ms": 217.1,
+    "est_ram_mb": 1118,
+    "measured_on": "Apple M4 CPU, 512x600 image"
+   }
   }
  ]
 }
