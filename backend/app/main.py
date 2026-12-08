@@ -28,8 +28,10 @@ from app.services.exports.api import router as outputs_router
 from app.services.imports.api import router as imports_router
 from app.services.jobs.api import router as jobs_router
 from app.services.logs.api import router as logs_router
+from app.services.models.catalog.api import router as catalog_router
 from app.services.models.custom.api import router as custom_models_router
 from app.services.models.detect.api import router as detect_router
+from app.services.models.downloads.api import router as downloads_router
 from app.services.models.runtimes import hosts
 from app.services.models.runtimes.api import router as runtimes_router
 from app.services.models.sources.roboflow.api import router as roboflow_router
@@ -98,6 +100,8 @@ def create_app() -> FastAPI:
         augment_router,
         roboflow_router,
         runtimes_router,
+        catalog_router,
+        downloads_router,
         custom_models_router,
         detect_router,
     ):

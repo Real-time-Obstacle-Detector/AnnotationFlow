@@ -14,9 +14,11 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
 from app.core.config import Settings, get_settings
-from app.core.db import get_engine_dependency
+from app.core.db import get_engine_dependency, session_scope
 from app.core.errors import ApiError, error_responses
 from app.core.preprocess import ImageRef, resolve_image
+from app.services.models.cache.installed import CATALOG_PREFIX
+from app.services.models.catalog.models import ModelRecord
 from app.services.models.custom.resolver import CUSTOM_PREFIX
 from app.services.models.detect.preview import run_preview
 from app.services.models.detect.schemas import DetectOneOut, DetectOneParams, DetectOneRequest, ModelTestRequest
@@ -35,7 +37,7 @@ def _json_schema() -> dict[str, object]:
     "/detect/preview",
     response_model=DetectOneOut,
     summary="Run a model source on one image",
-    description="Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.",
+    description="Works with `roboflow:default` (uploads the image to Roboflow), `custom:<id>` and `catalog:<id>`.",
     responses=error_responses(400, 404, 409, 422, 500),
 )
 def detect_preview(
@@ -44,6 +46,15 @@ def detect_preview(
     """Detect on one import image."""
     path = resolve_image(settings, body.image)
     return run_preview(settings, engine, body.model_ref, path, body.params)
+
+
+def _ref_of(engine: Engine, model_id: str) -> str:
+    """The model reference of an installed model id."""
+    with session_scope(engine) as session:
+        record = session.get(ModelRecord, model_id)
+    if record is not None and record.origin == "catalog":
+        return f"{CATALOG_PREFIX}{record.catalog_id}"
+    return f"{CUSTOM_PREFIX}{model_id}"
 
 
 def _validated[M: BaseModel](model: type[M], raw: object) -> M:
@@ -92,7 +103,7 @@ async def test_model(
     settings: Settings = Depends(get_settings),
 ) -> DetectOneOut:
     """Detect on an import image or an uploaded one."""
-    model_ref = f"{CUSTOM_PREFIX}{model_id}"
+    model_ref = _ref_of(engine, model_id)
     if not request.headers.get("content-type", "").startswith("multipart/form-data"):
         body = _validated(ModelTestRequest, _json(await request.body()))
         path = resolve_image(settings, ImageRef(import_id=body.import_id, file_id=body.file_id))

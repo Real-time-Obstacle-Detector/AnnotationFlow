@@ -19,7 +19,9 @@ from app.core.config import Settings
 from app.core.db import get_engine
 from app.core.timeutil import utcnow
 from app.services.imports import repository as import_repository
+from app.services.models.downloads import repository as download_repository
 from app.services.system import repository as system_repository
+from app.worker.download_worker import DownloadWorker
 from app.worker.import_worker import ImportWorker
 from app.worker.pipeline_worker import PipelineWorker
 from app.worker.reaper import reap
@@ -39,6 +41,8 @@ def worker_process_main(settings: Settings, index: int) -> None:
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
     signal.signal(signal.SIGINT, lambda *_: stop.set())
     ImportWorker(settings).start_thread(stop)
+    if index == 0:
+        DownloadWorker(settings).start_thread(stop)
     PipelineWorker(settings, worker_id=f"pw-{index}-{multiprocessing.current_process().pid}").run_forever(stop)
 
 
@@ -64,6 +68,9 @@ class Supervisor:
         requeued_imports = import_repository.requeue_running(self.engine)
         if requeued_imports:
             log.warning("re-queued imports after restart: %s", requeued_imports)
+        paused = download_repository.pause_orphans(self.engine)
+        if paused:
+            log.warning("paused downloads after restart: %s", paused)
         if requeued or failed:
             log.warning("recovered jobs after restart: requeued=%s failed=%s", requeued, failed)
         for index in range(self.worker_count):

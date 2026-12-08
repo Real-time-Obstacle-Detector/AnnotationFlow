@@ -18,6 +18,11 @@ class Download(SQLModel, table=True):
 
     id: str = Field(primary_key=True)
     model_id: str | None = None
+    catalog_id: str = ""
+    files_done: int = 0
+    files_total: int = 0
+    requested: str | None = None  # "pause" or "cancel", polled by the worker between chunks
+    delete_partial: bool = False
     provider: str = ""
     status: str = "queued"
     bytes_done: int = 0

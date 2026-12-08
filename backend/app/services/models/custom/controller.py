@@ -18,7 +18,7 @@ from pydantic import ValidationError
 from sqlalchemy import Engine
 
 from app.core.config import Settings
-from app.core.db import get_engine, session_scope
+from app.core.db import session_scope
 from app.core.errors import ApiError
 from app.core.ids import new_id
 from app.core.timeutil import iso_z, utcnow
@@ -410,11 +410,3 @@ def remove(settings: Settings, engine: Engine, model_id: str) -> None:
     with session_scope(engine) as session:
         repository.delete_model(session, model_id)
     shutil.rmtree(storage.custom_dir(settings, model_id), ignore_errors=True)
-
-
-class ModelsAdapter:
-    """`ModelsPort`: lets the jobs service reject a model that cannot run before the job is queued."""
-
-    def check_ref(self, settings: Settings, model_ref: str) -> None:
-        """Raise the `ApiError` of `resolver.resolve` when the reference cannot run."""
-        resolver.resolve(settings, get_engine(settings), model_ref)

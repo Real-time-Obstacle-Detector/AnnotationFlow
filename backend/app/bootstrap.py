@@ -56,7 +56,7 @@ def wire_ports() -> None:
     )
     from app.services.imports.controller import ImportsAdapter
     from app.services.jobs.controller import JobsAdapter
-    from app.services.models.custom.controller import ModelsAdapter
+    from app.services.models.detect.refs import ModelsAdapter
     from app.services.models.runtimes.controller import RuntimesAdapter
     from app.services.presets.controller import PresetsAdapter
 

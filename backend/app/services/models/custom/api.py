@@ -10,8 +10,10 @@ from fastapi import APIRouter, Depends, File, Response, UploadFile
 from sqlalchemy import Engine
 
 from app.core.config import Settings, get_settings
-from app.core.db import get_engine_dependency
+from app.core.db import get_engine_dependency, session_scope
 from app.core.errors import ApiError, error_responses
+from app.services.models.cache import installed, store
+from app.services.models.catalog.models import ModelRecord
 from app.services.models.custom import controller, fs, inspection
 from app.services.models.custom.schemas import (
     AdapterSummary,
@@ -31,6 +33,13 @@ from app.services.models.custom.schemas import (
 router = APIRouter(tags=["models"])
 
 MAX_SPEC_BYTES = 1024 * 1024
+
+
+def _catalog_record(engine: Engine, model_id: str) -> ModelRecord | None:
+    """The row of a downloaded catalog model, or `None` for other ids."""
+    with session_scope(engine) as session:
+        record = session.get(ModelRecord, model_id)
+    return record if record is not None and record.origin == "catalog" else None
 
 
 @router.get(
@@ -181,7 +190,10 @@ def list_installed(
     engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
 ) -> ModelList:
     """List models."""
-    return controller.list_installed(settings, engine)
+    with session_scope(engine) as session:
+        downloaded = store.catalog_rows(session)
+    items = controller.list_installed(settings, engine).items
+    return ModelList(items=[*items, *(installed.to_out(settings, engine, record) for record in downloaded)])
 
 
 @router.get("/models/{model_id}", response_model=ModelOut, summary="Read one model", responses=error_responses(404))
@@ -189,6 +201,9 @@ def read_model(
     model_id: str, engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
 ) -> ModelOut:
     """Return one model."""
+    record = _catalog_record(engine, model_id)
+    if record is not None:
+        return installed.to_out(settings, engine, record)
     return controller.get(settings, engine, model_id)
 
 
@@ -203,7 +218,11 @@ def delete_model(
     model_id: str, engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
 ) -> None:
     """Remove a model."""
-    controller.remove(settings, engine, model_id)
+    record = _catalog_record(engine, model_id)
+    if record is not None:
+        installed.remove(settings, engine, record)
+    else:
+        controller.remove(settings, engine, model_id)
 
 
 @router.post(
@@ -220,4 +239,8 @@ def verify_model(
     settings: Settings = Depends(get_settings),
 ) -> ModelOut:
     """Verify a model."""
+    record = _catalog_record(engine, model_id)
+    if record is not None:
+        installed.refresh(settings, engine, record, full_hash=True)
+        return installed.to_out(settings, engine, record)
     return controller.verify(settings, engine, model_id, body or VerifyRequest())

@@ -17,6 +17,7 @@ from app.core.logging import redact
 from app.pipeline.errors import StageFailure
 from app.pipeline.registry import register_stage
 from app.pipeline.stage import JobContext, PlanContext, PlanWarning, Stage, StagePlan
+from app.services.models.catalog import loader
 from app.services.models.detect.factory import build_detector
 from app.shared.types import Detection, DetectParams, Item
 
@@ -61,6 +62,12 @@ class DetectStage(Stage):
             warnings.append(
                 PlanWarning(code="roboflow_upload", message="Images are uploaded to Roboflow for annotation.")
             )
+        if self.config.model_ref.startswith("catalog:"):
+            entry = loader.find(self.config.model_ref.removeprefix("catalog:"))
+            if entry is not None and entry.license.group == "agpl":
+                warnings.append(
+                    PlanWarning(code="agpl_model", message=f"{entry.name} is AGPL-3.0. {entry.license.note}")
+                )
         return StagePlan(items_out=items_in, est_seconds=1.0 * items_in, est_ram_mb=300, warnings=warnings)
 
     def run(self, ctx: JobContext, items: list[Item]) -> list[Item]:

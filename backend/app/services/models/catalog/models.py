@@ -34,6 +34,8 @@ class ModelRecord(SQLModel, table=True):
     size_bytes: int | None = None
     added_at: datetime = Field(default_factory=utcnow)
     last_used_at: datetime | None = None
+    revision: str | None = None
+    license_accepted_at: datetime | None = None
 
 
 class ModelFile(SQLModel, table=True):

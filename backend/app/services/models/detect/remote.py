@@ -52,7 +52,7 @@ class RemoteDetector:
         size = loaded.get("input_size") or [0]
         return DetectorInfo(
             name=self.model.name,
-            source="custom",
+            source="local",
             classes=list(loaded.get("classes") or self.model.spec.class_list),
             input_size=int(size[0]) or None,
             runtime=self.model.runtime,

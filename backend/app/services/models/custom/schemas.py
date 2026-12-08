@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.services.models.runtimes.schemas import RuntimeStatusName
 
-ModelState = Literal["ready", "broken", "missing", "copying"]
+ModelState = Literal["ready", "broken", "missing", "copying", "partial"]
 
 
 class TensorFact(BaseModel):
@@ -104,6 +104,7 @@ class ModelOut(BaseModel):
 
     id: str
     origin: str
+    catalog_id: str | None = None
     name: str
     format: str | None
     runtime: str | None

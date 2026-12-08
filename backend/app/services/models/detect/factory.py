@@ -1,7 +1,7 @@
 """Detector factory: resolves a `model_ref` into a `Detector` for one job.
 
-`roboflow:default` calls the Roboflow workflow and `custom:<id>` runs a registered model in
-its runtime env. `catalog:<id>` arrives with the catalog (Phase 4).
+`roboflow:default` calls the Roboflow workflow; `custom:<id>` and `catalog:<id>` run a
+registered or downloaded model in its runtime env.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from app.core.logging import register_secret
 from app.pipeline.definition import ROBOFLOW_KEY
 from app.pipeline.errors import StageFailure
 from app.pipeline.stage import JobContext
-from app.services.models.custom import resolver
+from app.services.models.detect import refs
 from app.services.models.detect.remote import RemoteDetector
 from app.services.models.sources.roboflow.client import RoboflowWorkflowClient
 from app.services.models.sources.roboflow.config import RoboflowOverrides, RoboflowSourceConfig
@@ -29,8 +29,8 @@ def build_detector(config: Any, ctx: JobContext) -> Detector:
         ApiError: A custom model that is unknown, changed or misses its runtime (see `resolver.resolve`).
     """
     kind, _, _ref = str(config.model_ref).partition(":")
-    if kind == "custom":
-        model = resolver.resolve(ctx.settings, get_engine(ctx.settings), str(config.model_ref))
+    if kind in ("custom", "catalog"):
+        model = refs.resolve(ctx.settings, get_engine(ctx.settings), str(config.model_ref))
         runtime_log = ctx.stage_logger("detect", "#runtime")
         return RemoteDetector(ctx.settings, model, config.device, on_log=lambda line: runtime_log.info(line))
     if kind != "roboflow":

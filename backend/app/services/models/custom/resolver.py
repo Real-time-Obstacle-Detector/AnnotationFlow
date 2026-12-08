@@ -116,12 +116,7 @@ def resolve(settings: Settings, engine: Engine, model_ref: str) -> ResolvedModel
             `409 runtime_missing` (with `details.runtime`).
     """
     if not model_ref.startswith(CUSTOM_PREFIX):
-        raise ApiError(
-            "model_not_ready",
-            f"Model '{model_ref}' is not available yet.",
-            409,
-            {"model_ref": model_ref, "download_required": model_ref.startswith("catalog:")},
-        )
+        raise ApiError("model_not_ready", f"Model '{model_ref}' is not available.", 409, {"model_ref": model_ref})
     record, reason = refresh_state(settings, engine, model_ref.removeprefix(CUSTOM_PREFIX), full_hash=True)
     if record.state != "ready":
         raise ApiError(
