@@ -194,6 +194,27 @@ def test_rfdetr_runner_passes_the_selected_device(tmp_path: Path, monkeypatch: p
     assert info.device == "mps" and built["device"] == "mps" and built["num_classes"] == 1
 
 
+def test_rfdetr_runner_maps_coco_ids_through_the_library_names(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from runtimes.wrappers import rfdetr_runner
+
+    found = types.SimpleNamespace(
+        class_id=np.array([1, 32]),
+        confidence=np.array([0.9, 0.8]),
+        xyxy=np.array([[0, 0, 10, 10], [1, 1, 5, 5]], np.float32),
+        data={"class_name": np.array(["person", "tie"])},
+    )
+    model = types.SimpleNamespace(class_names=["person", "bicycle", "tie"], predict=lambda image, threshold: found)
+    monkeypatch.setitem(sys.modules, "rfdetr", types.SimpleNamespace(RFDETRNano=lambda **kwargs: model))
+    monkeypatch.setattr(rfdetr_runner.RFDETRRunner, "warmup", lambda self, size: 1.0)
+    spec = RuntimeSpec.from_dict({"format": "rfdetr", "path": str(tmp_path / "w.pth"), "extra": {"variant": "nano"}})
+    runner = rfdetr_runner.RFDETRRunner(spec, "cpu", lambda _line: None)
+    runner.load()
+    blank = np.zeros((20, 20, 3), np.uint8)
+    assert [(d.name, d.class_id) for d in runner.predict(blank, PredictParams())] == [("person", 0), ("tie", 2)]
+    only = PredictParams(class_ids=runner.class_ids_for(["tie"]))
+    assert [d.name for d in runner.predict(blank, only)] == ["tie"]
+
+
 def test_quantization_helpers_round_trip() -> None:
     values = np.array([0.0, 100 / 255, 1.0], dtype=np.float32)
     packed = quantize(values, 1 / 255, -128, np.int8)

@@ -28,7 +28,6 @@ class RFDETRRunner(FrameworkRunner):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.model: Any = None
-        self.id_to_name: dict[int, str] = {}
 
     def load(self) -> RunnerInfo:
         """Build the variant named by `spec.extra["variant"]` (default `base`) and warm up."""
@@ -47,16 +46,12 @@ class RFDETRRunner(FrameworkRunner):
             self.model = getattr(rfdetr, VARIANTS[variant])(**kwargs)
         except Exception as error:
             raise ModelLoadError(f"RF-DETR could not load '{self.spec.path.name}': {error}") from error
-        if self.class_names:
-            self.id_to_name = dict(enumerate(self.class_names))
-        else:
+        if not self.class_names:
             names = getattr(self.model, "class_names", None)
             if isinstance(names, dict):
-                self.id_to_name = {int(key): str(value) for key, value in names.items()}
-            elif names:
-                self.id_to_name = dict(enumerate(str(n) for n in names))
-            self.class_names = [self.id_to_name[key] for key in sorted(self.id_to_name)]
-        if not self.id_to_name:
+                names = [names[key] for key in sorted(names)]
+            self.class_names = [str(name) for name in names or []]
+        if not self.class_names:
             raise ModelLoadError("the spec has no classes and RF-DETR did not expose class names")
         info = RunnerInfo(
             classes=self.class_names, input_size=[0, 0], device=selection.device, fallback=selection.fallback
@@ -64,16 +59,20 @@ class RFDETRRunner(FrameworkRunner):
         info.warmup_ms = self.warmup((640, 640))
         return info
 
-    def name_for(self, class_id: int) -> str:
-        """Names are looked up by id because RF-DETR ids can start at 1 and have gaps."""
-        return self.id_to_name.get(class_id, f"class_{class_id}")
+    def _positions(self, detections: Any) -> np.ndarray:
+        """Each detection as a position in `class_names`.
 
-    def class_ids_for(self, names: list[str] | None) -> tuple[int, ...] | None:
-        """Map names to the library's own ids."""
-        if not names:
-            return None
-        wanted = set(names)
-        return tuple(key for key, name in self.id_to_name.items() if name in wanted)
+        RF-DETR's own ids are not positions (COCO ids start at 1 and have gaps), so the name the library gives
+        each detection decides. A checkpoint whose names the user renamed falls back to the numeric id.
+        """
+        ids = np.asarray(detections.class_id, dtype=np.int64).copy()
+        names = (getattr(detections, "data", None) or {}).get("class_name")
+        if names is None:
+            return ids
+        position = {name: index for index, name in enumerate(self.class_names)}
+        return np.asarray(
+            [position.get(str(name), int(raw)) for name, raw in zip(names, ids, strict=True)], dtype=np.int64
+        )
 
     def predict(self, image: np.ndarray, params: PredictParams) -> list[RawDetection]:
         """Run `model.predict` on an RGB PIL image and read `supervision.Detections`."""
@@ -84,7 +83,7 @@ class RFDETRRunner(FrameworkRunner):
             detections = self.model.predict(rgb, threshold=params.conf)
         except Exception as error:
             raise PredictError(f"RF-DETR predict failed: {error}") from error
-        ids = np.asarray(detections.class_id, dtype=np.int64)
+        ids = self._positions(detections)
         keep = np.ones(len(ids), dtype=bool) if params.class_ids is None else np.isin(ids, np.asarray(params.class_ids))
         order = np.argsort(-np.asarray(detections.confidence)[keep], kind="stable")[: params.max_det]
         xyxy = np.asarray(detections.xyxy)[keep][order]
