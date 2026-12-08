@@ -17,6 +17,7 @@ dependencies = [
   "numpy>=2.3.5",
   "gdown>=6.5.2",
   "opencv-python>=4.10.0",
+  "pyyaml>=6.0.3",
 ]
 
 [dependency-groups]
@@ -24,10 +25,13 @@ dev = [
   "httpx>=0.28.1",
   "import-linter>=2.17",
   "mypy>=2.4.1",
+  "onnx>=1.23.2",
+  "onnxruntime>=1.32.0",
   "pycocotools>=2.0.11",
   "pytest==8.3.4",
   "pytest-asyncio>=1.3.0",
   "ruff>=0.17.6",
+  "types-pyyaml>=6.0.12.20261206",
 ]
 
 [tool.pytest.ini_options]
@@ -54,14 +58,17 @@ ignore = ["B008"]
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
-files = ["app"]
+files = ["app", "runtimes"]
 
 [[tool.mypy.overrides]]
-module = ["inference_sdk.*", "pillow_heif.*", "psutil.*", "alembic.*"]
+module = [
+  "inference_sdk.*", "pillow_heif.*", "psutil.*", "alembic.*", "onnxruntime.*", "torch.*", "ultralytics.*",
+  "tensorflow.*", "keras.*", "ai_edge_litert.*", "transformers.*", "rfdetr.*", "onnx.*",
+]
 ignore_missing_imports = true
 
 [tool.importlinter]
-root_package = "app"
+root_packages = ["app", "runtimes"]
 include_external_packages = false
 
 [[tool.importlinter.contracts]]
@@ -85,3 +92,9 @@ layers = [
   "app.shared",
 ]
 
+
+[[tool.importlinter.contracts]]
+name = "Runtime code never imports the app"
+type = "forbidden"
+source_modules = ["runtimes"]
+forbidden_modules = ["app"]

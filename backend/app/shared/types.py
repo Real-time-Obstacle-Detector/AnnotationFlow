@@ -50,6 +50,7 @@ class DetectParams(BaseModel):
     iou: float | None = None
     classes: list[str] | None = None
     device: str = "auto"
+    max_det: int | None = None
 
 
 class DetectorInfo(BaseModel):
