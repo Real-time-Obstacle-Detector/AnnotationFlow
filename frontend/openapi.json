@@ -5078,6 +5078,16 @@
        }
       }
      },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
      "422": {
       "description": "Validation Error",
       "content": {
