@@ -21,7 +21,7 @@ a { color: var(--color-accent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
 
-input:not([type="checkbox"]):not([type="file"]):not([type="search"]), select, textarea {
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="search"]), select, textarea {
   width: 100%;
   padding: 0.5rem 0.625rem;
   background: var(--paper-200);
