@@ -113,9 +113,9 @@ Backend runtime dependencies:
 
 Frontend runtime dependencies:
 
-- React
-- React DOM
-- Vite
+- React, React DOM, Vite, TypeScript
+- Radix UI primitives, TanStack Query, Lucide icons, Recharts
+- Source Serif 4 and Source Sans 3 (self-hosted through `@fontsource`)
 
 ## Configuration
 
@@ -179,7 +179,22 @@ Run frontend checks:
 
 ```bash
 cd frontend
-npm test
+npm test          # vitest (jsdom)
+npm run build     # type-check and production build
+```
+
+The dev server proxies `/api` to `http://127.0.0.1:8000`; set `VITE_API_PROXY` to use another backend address.
+After changing API routes, refresh the typed client:
+
+```bash
+cd backend && .venv/bin/python -c "import json; from app.main import create_app; json.dump(create_app().openapi(), open('../frontend/openapi.json', 'w'), indent=1)"
+cd ../frontend && npm run gen:api
+```
+
+ROD smoke subsets for local testing (downloads once, never committed):
+
+```bash
+cd backend && python scripts/make_rod_subsets.py --root /path/to/ROD
 ```
 
 ## Contributing
