@@ -150,7 +150,7 @@ export function ModelCardDialog({ id, onClose, onUsed }: { id: string; onClose: 
         {data.task === "detect" ? (
           <>
             <h3 className="card-title">Objects ({data.classes.length})</h3>
-            <ul className="object-chips">
+            <ul className="object-chips" tabIndex={0} aria-label="Objects this model finds">
               {data.classes.map((name) => (
                 <li key={name}>{name}</li>
               ))}

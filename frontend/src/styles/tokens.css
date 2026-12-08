@@ -12,8 +12,8 @@
   --ink: #1f1b17;
   --orange: #f25914;
 
-  --success: #2f7d4f;
-  --warning: #b26a00;
+  --success: #26683f;
+  --warning: #8a5200;
   --error: #b3261e;
   --info: #2a5db0;
 
@@ -47,6 +47,8 @@
   --space-6: 2rem;
 
   --accent-text: #b03f06;
+  /* Filled buttons: a deeper orange keeps off-white text at WCAG AA (the brand orange alone does not). */
+  --button-bg: #b94407;
   --overlay: rgba(31, 27, 23, 0.4);
   --chart-train: var(--orange);
   --chart-valid: var(--ink);
@@ -79,6 +81,7 @@
   --info: #8fb4f0;
 
   --accent-text: #ff9a68;
+  --button-bg: var(--orange);
   --overlay: rgba(0, 0, 0, 0.6);
   --chart-not-annotated: #6b635b;
 }

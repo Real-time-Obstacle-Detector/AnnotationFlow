@@ -31,14 +31,17 @@ export function SplitPie({ split }: { split: StatsOut["split"] }) {
   if (total === 0) return <EmptyState title="Nothing to chart yet" />;
   return (
     <figure className="pie" aria-label="Images per split">
-      <PieChart width={320} height={260} role="img" aria-label="Split pie chart">
-        <Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={1} isAnimationActive={false} stroke="var(--color-bg)">
+      {/* The legend beside it says everything the chart shows, so the drawing is hidden from assistive tools. */}
+      <div aria-hidden="true">
+      <PieChart width={320} height={260}>
+        <Pie rootTabIndex={-1} data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={95} paddingAngle={1} isAnimationActive={false} stroke="var(--color-bg)">
           {data.map((d) => (
             <Cell key={d.key} fill={SPLIT_COLORS[d.key] ?? "var(--color-text-muted)"} />
           ))}
         </Pie>
         <ChartTooltip />
       </PieChart>
+      </div>
       <ul className="legend">
         {data.map((d) => (
           <li key={d.key}>
@@ -68,7 +71,7 @@ export function StatusCard({ kind, count, reasons, onOpen }: StatusCardProps) {
   const meta = CARD_META[kind];
   const entries = Object.entries(reasons ?? {});
   return (
-    <button type="button" className={`status-card status-${kind}`} onClick={() => onOpen(kind)} aria-label={`${meta.title}: ${count}. Show these log lines`}>
+    <button type="button" className={`status-card status-${kind}`} onClick={() => onOpen(kind)}>
       <span className="status-head">
         {meta.icon}
         {meta.title}
@@ -77,6 +80,7 @@ export function StatusCard({ kind, count, reasons, onOpen }: StatusCardProps) {
       {entries.length > 0 && (
         <span className="status-reasons">{entries.map(([reason, n]) => `${n} ${reason.replace(/_/g, " ")}`).join(", ")}</span>
       )}
+      <span className="visually-hidden">Show these log lines</span>
     </button>
   );
 }
