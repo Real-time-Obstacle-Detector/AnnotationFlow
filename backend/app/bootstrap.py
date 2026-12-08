@@ -47,9 +47,16 @@ def load_stages() -> None:
 
 def wire_ports() -> None:
     """Install the real implementations of the cross-service ports."""
-    from app.core.ports import set_imports_port, set_jobs_port, set_presets_port, set_runtimes_port
+    from app.core.ports import (
+        set_imports_port,
+        set_jobs_port,
+        set_models_port,
+        set_presets_port,
+        set_runtimes_port,
+    )
     from app.services.imports.controller import ImportsAdapter
     from app.services.jobs.controller import JobsAdapter
+    from app.services.models.custom.controller import ModelsAdapter
     from app.services.models.runtimes.controller import RuntimesAdapter
     from app.services.presets.controller import PresetsAdapter
 
@@ -57,3 +64,4 @@ def wire_ports() -> None:
     set_presets_port(PresetsAdapter())
     set_jobs_port(JobsAdapter())
     set_runtimes_port(RuntimesAdapter())
+    set_models_port(ModelsAdapter())

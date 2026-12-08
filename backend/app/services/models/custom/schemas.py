@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.services.models.runtimes.schemas import RuntimeStatusName
 
-ModelState = Literal["ready", "broken", "missing"]
+ModelState = Literal["ready", "broken", "missing", "copying"]
 
 
 class TensorFact(BaseModel):
@@ -70,6 +70,8 @@ class InspectOut(BaseModel):
     layout_reason: str = ""
     warnings: list[str] = Field(default_factory=list)
     adapter: AdapterSummary | None = None
+    can_probe: bool = Field(default=False, description="Class names can be read if the user agrees (`deep`).")
+    needs_code_trust: bool = Field(default=False, description="Registering needs `trust_code`.")
 
 
 class AdapterTrust(BaseModel):
@@ -87,6 +89,7 @@ class RegisterRequest(BaseModel):
     spec: dict[str, Any] = Field(description="A `ModelSpec` (model.yaml v1) as JSON.")
     adapter_path: str | None = None
     adapter_trust: AdapterTrust | None = None
+    trust_code: bool = Field(default=False, description="The user trusts a file whose loading can run code.")
 
 
 class RegisterOut(BaseModel):
@@ -128,6 +131,7 @@ class VerifyRequest(BaseModel):
 
     accept_changes: bool = Field(default=False, description="Re-pin the hashes of files that changed on disk.")
     adapter_trust: AdapterTrust | None = None
+    trust_code: bool = False
 
 
 class FsEntry(BaseModel):
@@ -151,3 +155,16 @@ class SpecParseOut(BaseModel):
     """Response of `POST /models/custom/spec/parse`."""
 
     spec: dict[str, Any]
+
+
+class SpecBody(BaseModel):
+    """A `ModelSpec` as JSON, read or replaced."""
+
+    spec: dict[str, Any]
+
+
+class UploadOut(BaseModel):
+    """Where an uploaded model file was staged."""
+
+    path: str
+    size_bytes: int

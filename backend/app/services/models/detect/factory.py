@@ -1,17 +1,20 @@
 """Detector factory: resolves a `model_ref` into a `Detector` for one job.
 
-Phase 0 supports `roboflow:default`. `catalog:<id>` and `custom:<id>` arrive with
-the catalog and the runtimes (Phases 3 and 4).
+`roboflow:default` calls the Roboflow workflow and `custom:<id>` runs a registered model in
+its runtime env. `catalog:<id>` arrives with the catalog (Phase 4).
 """
 
 from __future__ import annotations
 
 from typing import Any
 
+from app.core.db import get_engine
 from app.core.logging import register_secret
 from app.pipeline.definition import ROBOFLOW_KEY
 from app.pipeline.errors import StageFailure
 from app.pipeline.stage import JobContext
+from app.services.models.custom import resolver
+from app.services.models.detect.remote import RemoteDetector
 from app.services.models.sources.roboflow.client import RoboflowWorkflowClient
 from app.services.models.sources.roboflow.config import RoboflowOverrides, RoboflowSourceConfig
 from app.services.models.sources.roboflow.detector import RoboflowDetector
@@ -22,9 +25,14 @@ def build_detector(config: Any, ctx: JobContext) -> Detector:
     """Create the detector for a detect stage config.
 
     Raises:
-        StageFailure: `model_not_ready`, `roboflow_key_required` or `roboflow_key_missing`.
+        StageFailure: `model_not_ready`, `model_load_failed`, `roboflow_key_required` or `roboflow_key_missing`.
+        ApiError: A custom model that is unknown, changed or misses its runtime (see `resolver.resolve`).
     """
     kind, _, _ref = str(config.model_ref).partition(":")
+    if kind == "custom":
+        model = resolver.resolve(ctx.settings, get_engine(ctx.settings), str(config.model_ref))
+        runtime_log = ctx.stage_logger("detect", "#runtime")
+        return RemoteDetector(ctx.settings, model, config.device, on_log=lambda line: runtime_log.info(line))
     if kind != "roboflow":
         raise StageFailure("model_not_ready", f"Model source '{kind}' is not available yet.")
 

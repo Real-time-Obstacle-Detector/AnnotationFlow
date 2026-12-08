@@ -28,6 +28,9 @@ from app.services.exports.api import router as outputs_router
 from app.services.imports.api import router as imports_router
 from app.services.jobs.api import router as jobs_router
 from app.services.logs.api import router as logs_router
+from app.services.models.custom.api import router as custom_models_router
+from app.services.models.detect.api import router as detect_router
+from app.services.models.runtimes import hosts
 from app.services.models.runtimes.api import router as runtimes_router
 from app.services.models.sources.roboflow.api import router as roboflow_router
 from app.services.preprocess.augment.api import router as augment_router
@@ -51,6 +54,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     get_engine(settings)
     log.info("AnnotationFlow %s ready, home=%s", __version__, settings.home)
     yield
+    hosts.get_pool().stop_all(settings)  # models loaded for test runs
 
 
 def create_app() -> FastAPI:
@@ -94,6 +98,8 @@ def create_app() -> FastAPI:
         augment_router,
         roboflow_router,
         runtimes_router,
+        custom_models_router,
+        detect_router,
     ):
         v1.include_router(router)
     app.include_router(v1)

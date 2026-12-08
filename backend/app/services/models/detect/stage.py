@@ -14,6 +14,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from app.core.logging import redact
+from app.pipeline.errors import StageFailure
 from app.pipeline.registry import register_stage
 from app.pipeline.stage import JobContext, PlanContext, PlanWarning, Stage, StagePlan
 from app.services.models.detect.factory import build_detector
@@ -89,6 +90,8 @@ class DetectStage(Stage):
                 ctx.progress(self.name, index, len(targets))
                 try:
                     found = detector.predict(Path(item.path), params)
+                except StageFailure:  # the detector itself is gone: fail the job, not image by image
+                    raise
                 except Exception as error:  # a remote or model failure must not stop the batch
                     item.status, item.reason = "failed", "predict_failed"
                     _append_jsonl(

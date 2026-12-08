@@ -21,7 +21,7 @@ from app.core.events import insert_event
 from app.core.ids import new_id
 from app.core.logging import register_secret
 from app.core.pagination import Page, make_page
-from app.core.ports import ImportInfo, JobRef, imports_port, presets_port
+from app.core.ports import ImportInfo, JobRef, imports_port, models_port, presets_port
 from app.core.secrets import vault
 from app.core.timeutil import iso_z
 from app.pipeline.definition import ROBOFLOW_KEY, JobDefinition, extract_secrets
@@ -67,18 +67,13 @@ def _definition_from_request(settings: Settings, request: JobRequest) -> dict[st
     return request.model_dump(exclude={"preset_id", "roboflow"}, mode="json")
 
 
-def _check_model_sources(definition: JobDefinition) -> None:
-    """Reject detect stages whose model source is not available in this version."""
+def _check_model_sources(settings: Settings, definition: JobDefinition) -> None:
+    """Reject detect stages whose local model cannot run (unknown, changed, or its runtime is not installed)."""
     for spec in definition.stages:
         if spec.name == "detect":
             ref = str(spec.config.get("model_ref", "roboflow:default"))
             if not ref.startswith("roboflow:"):
-                raise ApiError(
-                    "model_not_ready",
-                    f"Model '{ref}' is not available yet.",
-                    409,
-                    {"model_ref": ref, "download_required": ref.startswith("catalog:")},
-                )
+                models_port().check_ref(settings, ref)
 
 
 def _uses_roboflow(definition: JobDefinition) -> bool:
@@ -94,7 +89,7 @@ def plan(settings: Settings, request: JobRequest) -> PlanResult:
     raw, _ = extract_secrets(_definition_from_request(settings, request))
     definition = JobDefinition.model_validate(raw)
     info = _resolve_import(settings, definition, required=False)
-    _check_model_sources(definition)
+    _check_model_sources(settings, definition)
     return plan_definition(definition, settings, info.file_count if info else 0)
 
 
@@ -121,7 +116,7 @@ def enqueue(
     definition = JobDefinition.model_validate(clean)
     info = _resolve_import(settings, definition, required=True)
     assert info is not None
-    _check_model_sources(definition)
+    _check_model_sources(settings, definition)
     result = plan_definition(definition, settings, info.file_count)
     if _uses_roboflow(definition) and not (secrets.get(ROBOFLOW_KEY) or settings.roboflow_api_key):
         raise ApiError("roboflow_key_missing", "ROBOFLOW_API_KEY is not configured", 400)
