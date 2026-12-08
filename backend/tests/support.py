@@ -74,6 +74,7 @@ def make_definition(
     ratios: tuple[float, float, float] = (1.0, 0.0, 0.0),
     detect: dict[str, Any] | None = None,
     extra_split: dict[str, Any] | None = None,
+    export: dict[str, Any] | None = None,
 ) -> JobDefinition:
     """The four-stage definition used by the v0.1 flow: validate, detect, split, export."""
     train, val, test = ratios
@@ -84,7 +85,7 @@ def make_definition(
             StageSpec(
                 name="split", config={"train": train, "val": val, "test": test, "seed": 42, **(extra_split or {})}
             ),
-            StageSpec(name="export", config={}),
+            StageSpec(name="export", config=export or {}),
         ]
     )
 

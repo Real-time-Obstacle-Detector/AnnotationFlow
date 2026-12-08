@@ -74,7 +74,14 @@ class DetectStage(Stage):
         class_names: list[str] = []
 
         detector = (ctx.detector_factory or build_detector)(config, ctx)
-        log.info(f"detector ready: {detector.info().name}", data={"event": "detector_ready"})
+        info = detector.info()
+        ctx.state["detector"] = {
+            "name": info.name,
+            "source": info.source,
+            "runtime": info.runtime,
+            "device": info.device,
+        }
+        log.info(f"detector ready: {info.name}", data={"event": "detector_ready"})
         targets = [item for item in items if item.status == "ok"]
         try:
             for index, item in enumerate(targets, start=1):

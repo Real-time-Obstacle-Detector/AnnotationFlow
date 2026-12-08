@@ -86,7 +86,7 @@ def test_images_without_detections_are_skipped_and_yaml_has_object(tmp_path: Pat
         1,
     )
     assert (ctx.job_dir / "dataset" / "data.yaml").read_text(encoding="utf-8") == (
-        "train: ../train/images\nval: ../valid/images\ntest: ../test/images\n\nnc: 1\nnames: ['object']\n"
+        "path: .\ntrain: train/images\nval: valid/images\ntest: test/images\n\nnc: 1\nnames: ['object']\n"
     )
 
 

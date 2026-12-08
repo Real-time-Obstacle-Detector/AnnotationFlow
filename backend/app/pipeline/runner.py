@@ -79,6 +79,7 @@ def run_pipeline(definition: JobDefinition, ctx: JobContext) -> RunResult:
 
     items: list[Item] = []
     timings: dict[str, float] = {}
+    ctx.state["timings"] = timings  # read by the export stage for `stats/summary.json`
     for stage in stages:
         ctx.check_cancelled()
         items_in = count_ok(items) if items else len(ctx.input_files)

@@ -134,6 +134,7 @@ class JobLogger:
         debug: Also write `debug` records to the files (never to `sink`).
         clock: Returns the current aware UTC time (injectable for tests).
         local_tz: Time zone of the TXT timestamps; `None` means the machine's zone.
+        start_seq: Sequence number to continue from when appending to an existing log.
     """
 
     def __init__(
@@ -144,6 +145,7 @@ class JobLogger:
         debug: bool = False,
         clock: Callable[[], datetime] = utcnow,
         local_tz: tzinfo | None = None,
+        start_seq: int = 0,
     ) -> None:
         self.job_id = job_id
         self.log_dir = log_dir
@@ -151,7 +153,7 @@ class JobLogger:
         self.debug_enabled = debug
         self._clock = clock
         self._local_tz = local_tz
-        self._seq = 0
+        self._seq = start_seq
         self._lock = threading.Lock()
         self._files: dict[str, IO[str]] = {}
         if log_dir is not None:

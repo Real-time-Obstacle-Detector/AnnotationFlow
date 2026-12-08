@@ -63,15 +63,22 @@ def write_data_yaml(
     train_ref: str = "../train/images",
     val_ref: str = "../valid/images",
     test_ref: str = "../test/images",
+    path_ref: str | None = None,
 ) -> Path:
-    """Write a YOLOv8-compatible `data.yaml` file."""
+    """Write a YOLOv8-compatible `data.yaml` file.
+
+    With `path_ref` (the v0.2 layout uses `.`) the file starts with `path:` and the
+    split references are relative to it, for example `train/images`.
+    """
     if not class_names:
         raise ValueError("class_names must contain at least one class")
 
     dataset_dir.mkdir(parents=True, exist_ok=True)
     names_literal = "[" + ", ".join(repr(name) for name in class_names) + "]"
+    path_line = f"path: {path_ref}\n" if path_ref is not None else ""
     content = (
-        f"train: {train_ref}\nval: {val_ref}\ntest: {test_ref}\n\nnc: {len(class_names)}\nnames: {names_literal}\n"
+        f"{path_line}train: {train_ref}\nval: {val_ref}\ntest: {test_ref}\n\n"
+        f"nc: {len(class_names)}\nnames: {names_literal}\n"
     )
     data_yaml_path = dataset_dir / "data.yaml"
     data_yaml_path.write_text(content, encoding="utf-8")
