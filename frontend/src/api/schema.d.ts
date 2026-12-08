@@ -1132,6 +1132,230 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/models/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List ready-made models
+         * @description Reviewed models with pinned files. `license` is `permissive`, `agpl` or `other`; `q` searches names and class names.
+         */
+        get: operations["list_catalog_api_v1_models_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/catalog/{catalog_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one model card
+         * @description Licence, classes, files, accuracy, resources and the state on this computer.
+         */
+        get: operations["read_card_api_v1_models_catalog__catalog_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/catalog/{catalog_id}/classes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a model's classes
+         * @description The objects the model can annotate.
+         */
+        get: operations["read_classes_api_v1_models_catalog__catalog_id__classes_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/cache": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Disk use of downloaded models
+         * @description And partials.
+         */
+        get: operations["read_cache_api_v1_models_cache_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/models/cache/clean-partials": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete stale partial downloads
+         * @description Removes unfinished files older than seven days that no download is using.
+         */
+        post: operations["clean_partials_api_v1_models_cache_clean_partials_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List downloads
+         * @description Recent downloads, newest first.
+         */
+        get: operations["list_downloads_api_v1_downloads_get"];
+        put?: never;
+        /**
+         * Download a catalog model
+         * @description Starts or resumes a download. The licence must be accepted. A token is held in memory for this download only and never stored or logged.
+         */
+        post: operations["start_download_api_v1_downloads_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{download_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one download
+         * @description Status and byte counts.
+         */
+        get: operations["read_download_api_v1_downloads__download_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{download_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stream download progress (SSE)
+         * @description Events: `progress`, `status`, `end`. Send `Last-Event-ID` to resume.
+         */
+        get: operations["download_events_api_v1_downloads__download_id__events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{download_id}/pause": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pause a download
+         * @description Keeps the partial files.
+         */
+        post: operations["pause_download_api_v1_downloads__download_id__pause_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{download_id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resume a download
+         * @description Continues from the partial files. A gated model needs the token again.
+         */
+        post: operations["resume_download_api_v1_downloads__download_id__resume_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/downloads/{download_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel a download
+         * @description Optionally deletes the partial files.
+         */
+        post: operations["cancel_download_api_v1_downloads__download_id__cancel_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/fs/list": {
         parameters: {
             query?: never;
@@ -1371,7 +1595,7 @@ export interface paths {
         put?: never;
         /**
          * Run a model source on one image
-         * @description Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.
+         * @description Works with `roboflow:default` (uploads the image to Roboflow), `custom:<id>` and `catalog:<id>`.
          */
         post: operations["detect_preview_api_v1_detect_preview_post"];
         delete?: never;
@@ -1788,12 +2012,77 @@ export interface components {
             quad?: number[][] | null;
         };
         /**
+         * ByteProgress
+         * @description How much of a model is on disk.
+         */
+        ByteProgress: {
+            /** Bytes Done */
+            bytes_done: number;
+            /** Bytes Total */
+            bytes_total: number;
+        };
+        /**
+         * CacheModel
+         * @description Disk use of one downloaded model.
+         */
+        CacheModel: {
+            /** Model Id */
+            model_id: string;
+            /** Catalog Id */
+            catalog_id: string;
+            /** Name */
+            name: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Last Used At */
+            last_used_at?: string | null;
+        };
+        /**
+         * CacheOut
+         * @description Response of `GET /models/cache`.
+         */
+        CacheOut: {
+            /** Dir */
+            dir: string;
+            /** Total Bytes */
+            total_bytes: number;
+            /** Free Bytes */
+            free_bytes: number;
+            /** Models */
+            models: components["schemas"]["CacheModel"][];
+            /** Partials */
+            partials: components["schemas"]["CachePartial"][];
+        };
+        /**
+         * CachePartial
+         * @description Unfinished files of one model.
+         */
+        CachePartial: {
+            /** Catalog Id */
+            catalog_id: string;
+            /** Bytes */
+            bytes: number;
+            /** Age Days */
+            age_days: number;
+        };
+        /**
          * CancelOut
          * @description Response of `POST /jobs/{id}/cancel`.
          */
         CancelOut: {
             /** Status */
             status: string;
+        };
+        /**
+         * CancelRequest
+         * @description Body of `POST /downloads/{id}/cancel`.
+         */
+        CancelRequest: {
+            /**
+             * Delete Partial
+             * @default true
+             */
+            delete_partial: boolean;
         };
         /**
          * CardsOut
@@ -1825,6 +2114,115 @@ export interface components {
             };
         };
         /**
+         * CatalogCard
+         * @description Response of `GET /models/catalog/{id}`.
+         */
+        CatalogCard: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Family */
+            family: string;
+            /** Task */
+            task: string;
+            /** Summary */
+            summary: string;
+            publisher: components["schemas"]["Publisher"];
+            license: components["schemas"]["LicenseOut"];
+            /** Runtime */
+            runtime: string;
+            /** Platform */
+            platform: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Class Count */
+            class_count: number;
+            /** Tier */
+            tier: ("light" | "medium" | "heavy") | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "not_downloaded" | "partial" | "ready" | "broken" | "missing";
+            progress?: components["schemas"]["ByteProgress"] | null;
+            /** Requires Token */
+            requires_token?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+            /** Source Url */
+            source_url: string;
+            /** Classes */
+            classes: string[];
+            /** Metrics */
+            metrics: components["schemas"]["Metric"][];
+            resources: components["schemas"]["Resources"];
+            /** Files */
+            files: components["schemas"]["FileOut"][];
+            /** Runtime Status */
+            runtime_status: string;
+            /** License Accepted At */
+            license_accepted_at?: string | null;
+            /** Download Id */
+            download_id?: string | null;
+            /** Download Status */
+            download_status?: string | null;
+        };
+        /**
+         * CatalogItem
+         * @description One row of the model browser.
+         */
+        CatalogItem: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Family */
+            family: string;
+            /** Task */
+            task: string;
+            /** Summary */
+            summary: string;
+            publisher: components["schemas"]["Publisher"];
+            license: components["schemas"]["LicenseOut"];
+            /** Runtime */
+            runtime: string;
+            /** Platform */
+            platform: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Class Count */
+            class_count: number;
+            /** Tier */
+            tier: ("light" | "medium" | "heavy") | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "not_downloaded" | "partial" | "ready" | "broken" | "missing";
+            progress?: components["schemas"]["ByteProgress"] | null;
+            /** Requires Token */
+            requires_token?: string | null;
+            /** Model Id */
+            model_id?: string | null;
+        };
+        /**
+         * CatalogList
+         * @description Response of `GET /models/catalog`.
+         */
+        CatalogList: {
+            /** Items */
+            items: components["schemas"]["CatalogItem"][];
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+            /** Total */
+            total: number;
+            /** Total Pages */
+            total_pages: number;
+        };
+        /**
          * ClassOut
          * @description Boxes of one class per split and the number of images that contain it.
          */
@@ -1837,6 +2235,28 @@ export interface components {
             };
             /** Images */
             images: number;
+        };
+        /**
+         * ClassesOut
+         * @description Response of `GET /models/catalog/{id}/classes`.
+         */
+        ClassesOut: {
+            /**
+             * Kind
+             * @default closed
+             * @constant
+             */
+            kind: "closed";
+            /** Names */
+            names: string[];
+        };
+        /**
+         * CleanOut
+         * @description Response of `POST /models/cache/clean-partials`.
+         */
+        CleanOut: {
+            /** Freed Bytes */
+            freed_bytes: number;
         };
         /**
          * CompressConfig
@@ -2022,6 +2442,14 @@ export interface components {
             confirm: boolean;
         };
         /**
+         * DownloadList
+         * @description Response of `GET /downloads`.
+         */
+        DownloadList: {
+            /** Items */
+            items: components["schemas"]["ModelDownloadOut"][];
+        };
+        /**
          * DownloadOut
          * @description Response of the download route (the work continues in the background).
          */
@@ -2194,6 +2622,18 @@ export interface components {
             };
             /** Classes */
             classes?: string[];
+        };
+        /**
+         * FileOut
+         * @description One file of a model.
+         */
+        FileOut: {
+            /** Path */
+            path: string;
+            /** Size */
+            size: number;
+            /** Sha256 */
+            sha256: string;
         };
         /**
          * FolderIn
@@ -2623,6 +3063,23 @@ export interface components {
             roboflow?: components["schemas"]["RoboflowSecrets"] | null;
         };
         /**
+         * LicenseOut
+         * @description Licence badge.
+         */
+        LicenseOut: {
+            /** Spdx */
+            spdx: string;
+            /** Url */
+            url: string;
+            /** Note */
+            note: string;
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "permissive" | "agpl" | "other";
+        };
+        /**
          * LogFile
          * @description One downloadable log file.
          */
@@ -2671,6 +3128,57 @@ export interface components {
             } | null;
         };
         /**
+         * Metric
+         * @description A published accuracy figure with its source.
+         */
+        Metric: {
+            /** Dataset */
+            dataset: string;
+            /** Map50 95 */
+            map50_95?: number | null;
+            /** Map50 */
+            map50?: number | null;
+            /** Precision */
+            precision?: number | null;
+            /** Recall */
+            recall?: number | null;
+            /** Source */
+            source: string;
+        };
+        /**
+         * ModelDownloadOut
+         * @description One download.
+         */
+        ModelDownloadOut: {
+            /** Id */
+            id: string;
+            /** Catalog Id */
+            catalog_id: string;
+            /** Name */
+            name: string;
+            /** Status */
+            status: string;
+            /** Bytes Done */
+            bytes_done: number;
+            /** Bytes Total */
+            bytes_total: number | null;
+            /** Files Done */
+            files_done: number;
+            /** Files Total */
+            files_total: number;
+            /** Error Code */
+            error_code?: string | null;
+            /**
+             * Needs Token
+             * @default false
+             */
+            needs_token: boolean;
+            /** Created At */
+            created_at: string;
+            /** Updated At */
+            updated_at: string;
+        };
+        /**
          * ModelList
          * @description Response of `GET /models/installed`.
          */
@@ -2687,6 +3195,8 @@ export interface components {
             id: string;
             /** Origin */
             origin: string;
+            /** Catalog Id */
+            catalog_id?: string | null;
             /** Name */
             name: string;
             /** Format */
@@ -2703,7 +3213,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "ready" | "broken" | "missing" | "copying";
+            state: "ready" | "broken" | "missing" | "copying" | "partial";
             /** State Reason */
             state_reason?: string | null;
             /** Path */
@@ -3028,6 +3538,16 @@ export interface components {
             stats: components["schemas"]["PreviewStats"];
         };
         /**
+         * Publisher
+         * @description Who made the model.
+         */
+        Publisher: {
+            /** Name */
+            name: string;
+            /** Logo */
+            logo: string;
+        };
+        /**
          * ReExportIn
          * @description Body of `POST /jobs/{id}/re-export`. Omitted fields keep the earlier export's choice.
          */
@@ -3067,7 +3587,7 @@ export interface components {
              * State
              * @enum {string}
              */
-            state: "ready" | "broken" | "missing" | "copying";
+            state: "ready" | "broken" | "missing" | "copying" | "partial";
         };
         /**
          * RegisterRequest
@@ -3098,6 +3618,28 @@ export interface components {
              * @default false
              */
             trust_code: boolean;
+        };
+        /**
+         * Resources
+         * @description Numbers shown on the card. RAM and CPU time are only set when measured (`scripts/bench_model.py`).
+         */
+        Resources: {
+            /** Params M */
+            params_m?: number | null;
+            /** Est Ram Mb */
+            est_ram_mb?: number | null;
+            /** Est Cpu Ms */
+            est_cpu_ms?: number | null;
+            /** Measured On */
+            measured_on?: string | null;
+        };
+        /**
+         * ResumeRequest
+         * @description Body of `POST /downloads/{id}/resume`.
+         */
+        ResumeRequest: {
+            /** Token */
+            token?: string | null;
         };
         /**
          * RetryRequest
@@ -3337,6 +3879,36 @@ export interface components {
             config?: {
                 [key: string]: unknown;
             };
+        };
+        /**
+         * StartOut
+         * @description Response of `POST /downloads` and `resume`.
+         */
+        StartOut: {
+            /** Download Id */
+            download_id: string;
+            /** Status */
+            status: string;
+            /**
+             * Resumed
+             * @default false
+             */
+            resumed: boolean;
+        };
+        /**
+         * StartRequest
+         * @description Body of `POST /downloads`. The token is used once and never stored.
+         */
+        StartRequest: {
+            /** Catalog Id */
+            catalog_id: string;
+            /**
+             * Accept License
+             * @default false
+             */
+            accept_license: boolean;
+            /** Token */
+            token?: string | null;
         };
         /**
          * StatsOut
@@ -6337,6 +6909,499 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_catalog_api_v1_models_catalog_get: {
+        parameters: {
+            query?: {
+                family?: string | null;
+                task?: string | null;
+                license?: string | null;
+                runtime?: string | null;
+                state?: string | null;
+                q?: string | null;
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogList"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_card_api_v1_models_catalog__catalog_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogCard"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_classes_api_v1_models_catalog__catalog_id__classes_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                catalog_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClassesOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_cache_api_v1_models_cache_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CacheOut"];
+                };
+            };
+        };
+    };
+    clean_partials_api_v1_models_cache_clean_partials_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CleanOut"];
+                };
+            };
+        };
+    };
+    list_downloads_api_v1_downloads_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DownloadList"];
+                };
+            };
+        };
+    };
+    start_download_api_v1_downloads_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartOut"];
+                };
+            };
+            /** @description bad_request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Error */
+            507: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_download_api_v1_downloads__download_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                download_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelDownloadOut"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    download_events_api_v1_downloads__download_id__events_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                "last-event-id"?: string | null;
+            };
+            path: {
+                download_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pause_download_api_v1_downloads__download_id__pause_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                download_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    resume_download_api_v1_downloads__download_id__resume_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                download_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ResumeRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartOut"];
+                };
+            };
+            /** @description bad_request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancel_download_api_v1_downloads__download_id__cancel_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                download_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CancelRequest"] | null;
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
             };
             /** @description not_found */
             404: {

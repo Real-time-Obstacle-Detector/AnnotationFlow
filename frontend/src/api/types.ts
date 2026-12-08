@@ -40,6 +40,13 @@ export type RuntimeList = S["RuntimeList"];
 export type InstallAccepted = S["InstallAccepted"];
 export type DetectPreviewOut = S["DetectOneOut"];
 
+export type CatalogItem = S["CatalogItem"];
+export type CatalogList = S["CatalogList"];
+export type CatalogCard = S["CatalogCard"];
+export type DownloadOut = S["ModelDownloadOut"];
+export type DownloadList = S["DownloadList"];
+export type StartOut = S["StartOut"];
+
 export type Page<T> = { items: T[]; page: number; page_size: number; total: number; total_pages: number };
 
 export type ExportFormat = "yolo" | "coco" | "voc";
@@ -89,8 +96,12 @@ export interface SplitRatios {
 
 /** Which model annotates the images. The custom fields are ignored while Roboflow is selected. */
 export interface DetectorChoice {
-  source: "roboflow" | "custom";
+  source: "roboflow" | "custom" | "catalog";
   modelId: string | null;
+  /** Chosen ready-made model (`source: "catalog"`). */
+  catalogId: string | null;
+  /** Higher threshold per class name; classes without one use the global confidence. */
+  perClassConf: Record<string, number>;
   iou: number;
   /** Empty keeps every class of the model. */
   classes: string[];

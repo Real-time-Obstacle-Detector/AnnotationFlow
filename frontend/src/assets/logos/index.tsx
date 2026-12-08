@@ -1,6 +1,8 @@
 /** Logo components. Each SVG is imported as a URL and shown with `<img>`. */
+import github from "./github.svg";
 import googledrive from "./googledrive.svg";
 import huggingface from "./huggingface.svg";
+import kaggle from "./kaggle.svg";
 import keras from "./keras.svg";
 import onnx from "./onnx.svg";
 import pytorch from "./pytorch.svg";
@@ -31,3 +33,5 @@ export const OnnxLogo = make(onnx, "ONNX");
 export const PyTorchLogo = make(pytorch, "PyTorch");
 export const TensorFlowLogo = make(tensorflow, "TensorFlow");
 export const UltralyticsLogo = make(ultralytics, "Ultralytics");
+export const GitHubLogo = make(github, "GitHub");
+export const KaggleLogo = make(kaggle, "Kaggle");

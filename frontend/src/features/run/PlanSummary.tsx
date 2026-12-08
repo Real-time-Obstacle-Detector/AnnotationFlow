@@ -38,7 +38,7 @@ export function PlanSummary() {
           The split ratios must add up to 100%.
         </p>
       )}
-      {!chosen && <p className="warn">Pick one of your models in the sidebar to plan the run.</p>}
+      {!chosen && <p className="warn">Pick a model in the sidebar to plan the run.</p>}
       {plan.error && (
         <p className="field-error" role="alert">
           {plan.error.message}

@@ -3,6 +3,7 @@ import { Badge } from "../../components/ui";
 import type { Tone } from "../../components/ui";
 import { WalksentryMark } from "../../assets/logos";
 import { useJob } from "../../api/hooks";
+import { DownloadsMenu } from "../catalog/DownloadsMenu";
 import { useWorkspace } from "./workspace";
 
 const TONE: Record<string, Tone> = { queued: "neutral", running: "accent", completed: "success", failed: "error", cancelled: "warning" };
@@ -16,12 +17,15 @@ export function TopBar() {
         <WalksentryMark height={30} />
         <span className="brand-name">AnnotationFlow</span>
       </div>
-      {jobId && (
-        <div className="topbar-job" aria-label="Current job">
-          <code>{jobId}</code>
-          {job.data && <Badge tone={TONE[job.data.status] ?? "neutral"}>{job.data.status}</Badge>}
-        </div>
-      )}
+      <div className="topbar-job">
+        {jobId && (
+          <div className="topbar-job" aria-label="Current job">
+            <code>{jobId}</code>
+            {job.data && <Badge tone={TONE[job.data.status] ?? "neutral"}>{job.data.status}</Badge>}
+          </div>
+        )}
+        <DownloadsMenu />
+      </div>
     </header>
   );
 }

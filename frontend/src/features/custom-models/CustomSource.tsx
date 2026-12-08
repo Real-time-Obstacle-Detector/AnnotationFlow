@@ -11,7 +11,7 @@ export function CustomSource() {
   const { settings, update, setTab } = useWorkspace();
   const models = useModels();
   const { detector } = settings;
-  const ready = models.data?.items.filter((m) => m.state === "ready") ?? [];
+  const ready = models.data?.items.filter((m) => m.state === "ready" && m.origin !== "catalog") ?? [];
   const model = ready.find((m) => m.id === detector.modelId);
 
   // Forget a stored choice whose model was removed or can no longer run.

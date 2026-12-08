@@ -44,12 +44,17 @@ export function preprocessStages(settings: JobSettings): StageSpec[] {
 /** The detect stage config of the chosen model source. */
 function detectConfig(settings: JobSettings): Record<string, unknown> {
   const { detector, roboflow, confidence } = settings;
-  if (detector.source === "custom") {
+  if (detector.source !== "roboflow") {
+    const id = detector.source === "custom" ? detector.modelId : detector.catalogId;
+    const perClass = Object.fromEntries(
+      Object.entries(detector.perClassConf).filter(([name]) => !detector.classes.length || detector.classes.includes(name)),
+    );
     return {
-      model_ref: `custom:${detector.modelId ?? ""}`,
+      model_ref: `${detector.source}:${id ?? ""}`,
       conf: confidence,
       iou: detector.iou,
       ...(detector.classes.length ? { classes: detector.classes } : {}),
+      ...(Object.keys(perClass).length ? { per_class_conf: perClass } : {}),
     };
   }
   const overrides: Record<string, string> = {};
@@ -58,9 +63,10 @@ function detectConfig(settings: JobSettings): Record<string, unknown> {
   return { model_ref: "roboflow:default", conf: confidence, ...(Object.keys(overrides).length ? { roboflow: overrides } : {}) };
 }
 
-/** Whether a model is chosen (Roboflow always is; your own model needs a pick). */
-export function detectorChosen(settings: JobSettings): boolean {
-  return settings.detector.source === "roboflow" || !!settings.detector.modelId;
+/** Whether a model is chosen (Roboflow always is; the local sources need a pick). */
+export function detectorChosen({ detector }: JobSettings): boolean {
+  if (detector.source === "roboflow") return true;
+  return !!(detector.source === "custom" ? detector.modelId : detector.catalogId);
 }
 
 export function buildJobRequest(settings: JobSettings): JobRequest {

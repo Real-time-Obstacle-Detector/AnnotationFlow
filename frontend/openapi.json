@@ -3534,6 +3534,777 @@
     }
    }
   },
+  "/api/v1/models/catalog": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "List ready-made models",
+    "description": "Reviewed models with pinned files. `license` is `permissive`, `agpl` or `other`; `q` searches names and class names.",
+    "operationId": "list_catalog_api_v1_models_catalog_get",
+    "parameters": [
+     {
+      "name": "family",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Family"
+      }
+     },
+     {
+      "name": "task",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Task"
+      }
+     },
+     {
+      "name": "license",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "License"
+      }
+     },
+     {
+      "name": "runtime",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Runtime"
+      }
+     },
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 200,
+       "minimum": 1,
+       "default": 100,
+       "title": "Page Size"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogList"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/catalog/{catalog_id}": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Read one model card",
+    "description": "Licence, classes, files, accuracy, resources and the state on this computer.",
+    "operationId": "read_card_api_v1_models_catalog__catalog_id__get",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Catalog Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogCard"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/catalog/{catalog_id}/classes": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "List a model's classes",
+    "description": "The objects the model can annotate.",
+    "operationId": "read_classes_api_v1_models_catalog__catalog_id__classes_get",
+    "parameters": [
+     {
+      "name": "catalog_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Catalog Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClassesOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/cache": {
+   "get": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Disk use of downloaded models",
+    "description": "And partials.",
+    "operationId": "read_cache_api_v1_models_cache_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CacheOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/models/cache/clean-partials": {
+   "post": {
+    "tags": [
+     "catalog"
+    ],
+    "summary": "Delete stale partial downloads",
+    "description": "Removes unfinished files older than seven days that no download is using.",
+    "operationId": "clean_partials_api_v1_models_cache_clean_partials_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CleanOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads": {
+   "get": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "List downloads",
+    "description": "Recent downloads, newest first.",
+    "operationId": "list_downloads_api_v1_downloads_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DownloadList"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Download a catalog model",
+    "description": "Starts or resumes a download. The licence must be accepted. A token is held in memory for this download only and never stored or logged.",
+    "operationId": "start_download_api_v1_downloads_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StartRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StartOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "507": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads/{download_id}": {
+   "get": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Read one download",
+    "description": "Status and byte counts.",
+    "operationId": "read_download_api_v1_downloads__download_id__get",
+    "parameters": [
+     {
+      "name": "download_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Download Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ModelDownloadOut"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads/{download_id}/events": {
+   "get": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Stream download progress (SSE)",
+    "description": "Events: `progress`, `status`, `end`. Send `Last-Event-ID` to resume.",
+    "operationId": "download_events_api_v1_downloads__download_id__events_get",
+    "parameters": [
+     {
+      "name": "download_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Download Id"
+      }
+     },
+     {
+      "name": "last-event-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Last-Event-Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/event-stream": {
+        "itemSchema": {
+         "type": "object",
+         "properties": {
+          "data": {
+           "type": "string"
+          },
+          "event": {
+           "type": "string"
+          },
+          "id": {
+           "type": "string"
+          },
+          "retry": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads/{download_id}/pause": {
+   "post": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Pause a download",
+    "description": "Keeps the partial files.",
+    "operationId": "pause_download_api_v1_downloads__download_id__pause_post",
+    "parameters": [
+     {
+      "name": "download_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Download Id"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads/{download_id}/resume": {
+   "post": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Resume a download",
+    "description": "Continues from the partial files. A gated model needs the token again.",
+    "operationId": "resume_download_api_v1_downloads__download_id__resume_post",
+    "parameters": [
+     {
+      "name": "download_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Download Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ResumeRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StartOut"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "bad_request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/downloads/{download_id}/cancel": {
+   "post": {
+    "tags": [
+     "downloads"
+    ],
+    "summary": "Cancel a download",
+    "description": "Optionally deletes the partial files.",
+    "operationId": "cancel_download_api_v1_downloads__download_id__cancel_post",
+    "parameters": [
+     {
+      "name": "download_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Download Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/CancelRequest"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "404": {
+      "description": "not_found",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "conflict",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/v1/fs/list": {
    "get": {
     "tags": [
@@ -4273,7 +5044,7 @@
      "detect"
     ],
     "summary": "Run a model source on one image",
-    "description": "Works with `roboflow:default` (uploads the image to Roboflow) and `custom:<id>`.",
+    "description": "Works with `roboflow:default` (uploads the image to Roboflow), `custom:<id>` and `catalog:<id>`.",
     "operationId": "detect_preview_api_v1_detect_preview_post",
     "requestBody": {
      "content": {
@@ -5327,6 +6098,129 @@
     "title": "BoxOut",
     "description": "One detected region."
    },
+   "ByteProgress": {
+    "properties": {
+     "bytes_done": {
+      "type": "integer",
+      "title": "Bytes Done"
+     },
+     "bytes_total": {
+      "type": "integer",
+      "title": "Bytes Total"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bytes_done",
+     "bytes_total"
+    ],
+    "title": "ByteProgress",
+    "description": "How much of a model is on disk."
+   },
+   "CacheModel": {
+    "properties": {
+     "model_id": {
+      "type": "string",
+      "title": "Model Id"
+     },
+     "catalog_id": {
+      "type": "string",
+      "title": "Catalog Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "last_used_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Used At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "model_id",
+     "catalog_id",
+     "name",
+     "size_bytes"
+    ],
+    "title": "CacheModel",
+    "description": "Disk use of one downloaded model."
+   },
+   "CacheOut": {
+    "properties": {
+     "dir": {
+      "type": "string",
+      "title": "Dir"
+     },
+     "total_bytes": {
+      "type": "integer",
+      "title": "Total Bytes"
+     },
+     "free_bytes": {
+      "type": "integer",
+      "title": "Free Bytes"
+     },
+     "models": {
+      "items": {
+       "$ref": "#/components/schemas/CacheModel"
+      },
+      "type": "array",
+      "title": "Models"
+     },
+     "partials": {
+      "items": {
+       "$ref": "#/components/schemas/CachePartial"
+      },
+      "type": "array",
+      "title": "Partials"
+     }
+    },
+    "type": "object",
+    "required": [
+     "dir",
+     "total_bytes",
+     "free_bytes",
+     "models",
+     "partials"
+    ],
+    "title": "CacheOut",
+    "description": "Response of `GET /models/cache`."
+   },
+   "CachePartial": {
+    "properties": {
+     "catalog_id": {
+      "type": "string",
+      "title": "Catalog Id"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     },
+     "age_days": {
+      "type": "number",
+      "title": "Age Days"
+     }
+    },
+    "type": "object",
+    "required": [
+     "catalog_id",
+     "bytes",
+     "age_days"
+    ],
+    "title": "CachePartial",
+    "description": "Unfinished files of one model."
+   },
    "CancelOut": {
     "properties": {
      "status": {
@@ -5340,6 +6234,18 @@
     ],
     "title": "CancelOut",
     "description": "Response of `POST /jobs/{id}/cancel`."
+   },
+   "CancelRequest": {
+    "properties": {
+     "delete_partial": {
+      "type": "boolean",
+      "title": "Delete Partial",
+      "default": true
+     }
+    },
+    "type": "object",
+    "title": "CancelRequest",
+    "description": "Body of `POST /downloads/{id}/cancel`."
    },
    "CardsOut": {
     "properties": {
@@ -5377,6 +6283,360 @@
     "title": "CardsOut",
     "description": "The three cards below the pie."
    },
+   "CatalogCard": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "family": {
+      "type": "string",
+      "title": "Family"
+     },
+     "task": {
+      "type": "string",
+      "title": "Task"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "publisher": {
+      "$ref": "#/components/schemas/Publisher"
+     },
+     "license": {
+      "$ref": "#/components/schemas/LicenseOut"
+     },
+     "runtime": {
+      "type": "string",
+      "title": "Runtime"
+     },
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "class_count": {
+      "type": "integer",
+      "title": "Class Count"
+     },
+     "tier": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "light",
+         "medium",
+         "heavy"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tier"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "not_downloaded",
+       "partial",
+       "ready",
+       "broken",
+       "missing"
+      ],
+      "title": "State"
+     },
+     "progress": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ByteProgress"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "requires_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requires Token"
+     },
+     "model_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Id"
+     },
+     "source_url": {
+      "type": "string",
+      "title": "Source Url"
+     },
+     "classes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "metrics": {
+      "items": {
+       "$ref": "#/components/schemas/Metric"
+      },
+      "type": "array",
+      "title": "Metrics"
+     },
+     "resources": {
+      "$ref": "#/components/schemas/Resources"
+     },
+     "files": {
+      "items": {
+       "$ref": "#/components/schemas/FileOut"
+      },
+      "type": "array",
+      "title": "Files"
+     },
+     "runtime_status": {
+      "type": "string",
+      "title": "Runtime Status"
+     },
+     "license_accepted_at": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "License Accepted At"
+     },
+     "download_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Download Id"
+     },
+     "download_status": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Download Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "family",
+     "task",
+     "summary",
+     "publisher",
+     "license",
+     "runtime",
+     "platform",
+     "size_bytes",
+     "class_count",
+     "tier",
+     "state",
+     "source_url",
+     "classes",
+     "metrics",
+     "resources",
+     "files",
+     "runtime_status"
+    ],
+    "title": "CatalogCard",
+    "description": "Response of `GET /models/catalog/{id}`."
+   },
+   "CatalogItem": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "family": {
+      "type": "string",
+      "title": "Family"
+     },
+     "task": {
+      "type": "string",
+      "title": "Task"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary"
+     },
+     "publisher": {
+      "$ref": "#/components/schemas/Publisher"
+     },
+     "license": {
+      "$ref": "#/components/schemas/LicenseOut"
+     },
+     "runtime": {
+      "type": "string",
+      "title": "Runtime"
+     },
+     "platform": {
+      "type": "string",
+      "title": "Platform"
+     },
+     "size_bytes": {
+      "type": "integer",
+      "title": "Size Bytes"
+     },
+     "class_count": {
+      "type": "integer",
+      "title": "Class Count"
+     },
+     "tier": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "light",
+         "medium",
+         "heavy"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tier"
+     },
+     "state": {
+      "type": "string",
+      "enum": [
+       "not_downloaded",
+       "partial",
+       "ready",
+       "broken",
+       "missing"
+      ],
+      "title": "State"
+     },
+     "progress": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ByteProgress"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "requires_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Requires Token"
+     },
+     "model_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "family",
+     "task",
+     "summary",
+     "publisher",
+     "license",
+     "runtime",
+     "platform",
+     "size_bytes",
+     "class_count",
+     "tier",
+     "state"
+    ],
+    "title": "CatalogItem",
+    "description": "One row of the model browser."
+   },
+   "CatalogList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/CatalogItem"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "page": {
+      "type": "integer",
+      "title": "Page"
+     },
+     "page_size": {
+      "type": "integer",
+      "title": "Page Size"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "total_pages": {
+      "type": "integer",
+      "title": "Total Pages"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items",
+     "page",
+     "page_size",
+     "total",
+     "total_pages"
+    ],
+    "title": "CatalogList",
+    "description": "Response of `GET /models/catalog`."
+   },
    "ClassOut": {
     "properties": {
      "name": {
@@ -5403,6 +6663,43 @@
     ],
     "title": "ClassOut",
     "description": "Boxes of one class per split and the number of images that contain it."
+   },
+   "ClassesOut": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "const": "closed",
+      "title": "Kind",
+      "default": "closed"
+     },
+     "names": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Names"
+     }
+    },
+    "type": "object",
+    "required": [
+     "names"
+    ],
+    "title": "ClassesOut",
+    "description": "Response of `GET /models/catalog/{id}/classes`."
+   },
+   "CleanOut": {
+    "properties": {
+     "freed_bytes": {
+      "type": "integer",
+      "title": "Freed Bytes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "freed_bytes"
+    ],
+    "title": "CleanOut",
+    "description": "Response of `POST /models/cache/clean-partials`."
    },
    "CompressConfig": {
     "properties": {
@@ -5838,6 +7135,23 @@
     "title": "DownloadIn",
     "description": "Body of `POST /preprocess/privacy/models/download`; `confirm` must be true."
    },
+   "DownloadList": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ModelDownloadOut"
+      },
+      "type": "array",
+      "title": "Items"
+     }
+    },
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "title": "DownloadList",
+    "description": "Response of `GET /downloads`."
+   },
    "DownloadOut": {
     "properties": {
      "targets": {
@@ -6179,6 +7493,30 @@
     "type": "object",
     "title": "Facts",
     "description": "What could be read from the file."
+   },
+   "FileOut": {
+    "properties": {
+     "path": {
+      "type": "string",
+      "title": "Path"
+     },
+     "size": {
+      "type": "integer",
+      "title": "Size"
+     },
+     "sha256": {
+      "type": "string",
+      "title": "Sha256"
+     }
+    },
+    "type": "object",
+    "required": [
+     "path",
+     "size",
+     "sha256"
+    ],
+    "title": "FileOut",
+    "description": "One file of a model."
    },
    "FolderIn": {
     "properties": {
@@ -7182,6 +8520,40 @@
     "title": "JobRequest",
     "description": "Body of `POST /jobs/plan` and `POST /jobs`: a definition, or a preset plus a source."
    },
+   "LicenseOut": {
+    "properties": {
+     "spdx": {
+      "type": "string",
+      "title": "Spdx"
+     },
+     "url": {
+      "type": "string",
+      "title": "Url"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note"
+     },
+     "group": {
+      "type": "string",
+      "enum": [
+       "permissive",
+       "agpl",
+       "other"
+      ],
+      "title": "Group"
+     }
+    },
+    "type": "object",
+    "required": [
+     "spdx",
+     "url",
+     "note",
+     "group"
+    ],
+    "title": "LicenseOut",
+    "description": "Licence badge."
+   },
    "LogFile": {
     "properties": {
      "name": {
@@ -7304,6 +8676,152 @@
     "title": "LogRecord",
     "description": "One JSONL log record."
    },
+   "Metric": {
+    "properties": {
+     "dataset": {
+      "type": "string",
+      "title": "Dataset"
+     },
+     "map50_95": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Map50 95"
+     },
+     "map50": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Map50"
+     },
+     "precision": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Precision"
+     },
+     "recall": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Recall"
+     },
+     "source": {
+      "type": "string",
+      "title": "Source"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "dataset",
+     "source"
+    ],
+    "title": "Metric",
+    "description": "A published accuracy figure with its source."
+   },
+   "ModelDownloadOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "catalog_id": {
+      "type": "string",
+      "title": "Catalog Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "bytes_done": {
+      "type": "integer",
+      "title": "Bytes Done"
+     },
+     "bytes_total": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bytes Total"
+     },
+     "files_done": {
+      "type": "integer",
+      "title": "Files Done"
+     },
+     "files_total": {
+      "type": "integer",
+      "title": "Files Total"
+     },
+     "error_code": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Code"
+     },
+     "needs_token": {
+      "type": "boolean",
+      "title": "Needs Token",
+      "default": false
+     },
+     "created_at": {
+      "type": "string",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "title": "Updated At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "catalog_id",
+     "name",
+     "status",
+     "bytes_done",
+     "bytes_total",
+     "files_done",
+     "files_total",
+     "created_at",
+     "updated_at"
+    ],
+    "title": "ModelDownloadOut",
+    "description": "One download."
+   },
    "ModelList": {
     "properties": {
      "items": {
@@ -7330,6 +8848,17 @@
      "origin": {
       "type": "string",
       "title": "Origin"
+     },
+     "catalog_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Catalog Id"
      },
      "name": {
       "type": "string",
@@ -7402,7 +8931,8 @@
        "ready",
        "broken",
        "missing",
-       "copying"
+       "copying",
+       "partial"
       ],
       "title": "State"
      },
@@ -8133,6 +9663,26 @@
     "title": "PrivacyPreviewOut",
     "description": "Response of the preview route: before, after and an overlay with the boxes drawn."
    },
+   "Publisher": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "logo": {
+      "type": "string",
+      "title": "Logo"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name",
+     "logo"
+    ],
+    "title": "Publisher",
+    "description": "Who made the model."
+   },
    "ReExportIn": {
     "properties": {
      "formats": {
@@ -8229,7 +9779,8 @@
        "ready",
        "broken",
        "missing",
-       "copying"
+       "copying",
+       "partial"
       ],
       "title": "State"
      }
@@ -8298,6 +9849,78 @@
     ],
     "title": "RegisterRequest",
     "description": "Body of `POST /models/custom`."
+   },
+   "Resources": {
+    "properties": {
+     "params_m": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Params M"
+     },
+     "est_ram_mb": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Est Ram Mb"
+     },
+     "est_cpu_ms": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Est Cpu Ms"
+     },
+     "measured_on": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Measured On"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "Resources",
+    "description": "Numbers shown on the card. RAM and CPU time are only set when measured (`scripts/bench_model.py`)."
+   },
+   "ResumeRequest": {
+    "properties": {
+     "token": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "password",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "title": "ResumeRequest",
+    "description": "Body of `POST /downloads/{id}/resume`."
    },
    "RetryRequest": {
     "properties": {
@@ -8863,6 +10486,62 @@
     ],
     "title": "StageSpec",
     "description": "One stage entry of a definition."
+   },
+   "StartOut": {
+    "properties": {
+     "download_id": {
+      "type": "string",
+      "title": "Download Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "resumed": {
+      "type": "boolean",
+      "title": "Resumed",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "download_id",
+     "status"
+    ],
+    "title": "StartOut",
+    "description": "Response of `POST /downloads` and `resume`."
+   },
+   "StartRequest": {
+    "properties": {
+     "catalog_id": {
+      "type": "string",
+      "title": "Catalog Id"
+     },
+     "accept_license": {
+      "type": "boolean",
+      "title": "Accept License",
+      "default": false
+     },
+     "token": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "password",
+        "writeOnly": true
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "catalog_id"
+    ],
+    "title": "StartRequest",
+    "description": "Body of `POST /downloads`. The token is used once and never stored."
    },
    "StatsOut": {
     "properties": {

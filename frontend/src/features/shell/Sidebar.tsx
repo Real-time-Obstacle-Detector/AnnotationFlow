@@ -1,12 +1,13 @@
-/** Left sidebar: model source (Roboflow or your own model) and dataset settings (split, seed, formats). */
+/** Left sidebar: model source (Roboflow, ready-made or your own model) and dataset settings (split, seed, formats). */
 import { CircleCheck, Cpu, KeyRound, Plug, TriangleAlert, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useRoboflowConfig, useRoboflowTest } from "../../api/hooks";
 import type { ExportFormat } from "../../api/types";
-import { Badge, Button, Field, Slider, Switch } from "../../components/ui";
+import { Button, Field, Slider, Switch } from "../../components/ui";
 import { splitSum } from "../../lib/jobRequest";
 import { RoboflowLogo, WalksentryMark } from "../../assets/logos";
+import { CatalogSource } from "../catalog/CatalogSource";
 import { CustomSource } from "../custom-models/CustomSource";
 import { PreprocessSection } from "../preprocess/PreprocessSection";
 import { useWorkspace } from "./workspace";
@@ -32,7 +33,7 @@ function ModelSource() {
   const config = useRoboflowConfig();
   const test = useRoboflowTest();
   const { roboflow, detector } = settings;
-  const select = (source: "roboflow" | "custom") => update({ detector: { ...detector, source } });
+  const select = (source: "roboflow" | "custom" | "catalog") => update({ detector: { ...detector, source } });
 
   useEffect(() => {
     if (config.data && !settings.roboflow.workspace && !settings.roboflow.workflowId) {
@@ -61,17 +62,17 @@ function ModelSource() {
           <Cpu size={18} aria-hidden />
           <span className="source-name">Your own model</span>
         </label>
-        <div className="source source-disabled">
+        <label className={`source ${detector.source === "catalog" ? "source-active" : ""}`}>
+          <input type="radio" name="model-source" checked={detector.source === "catalog"} onChange={() => select("catalog")} />
           <WalksentryMark height={18} />
           <span className="source-name">Walksentry and open models</span>
-          <Badge>Later</Badge>
-        </div>
+        </label>
       </div>
       <p className="muted small source-note">
         {detector.source === "roboflow" ? "Your images are uploaded to Roboflow for annotation." : "Your images stay on this computer."}
       </p>
 
-      {detector.source === "custom" ? <CustomSource /> : (
+      {detector.source === "custom" ? <CustomSource /> : detector.source === "catalog" ? <CatalogSource /> : (
       <div className="stack">
         <Field label="API key" hint={config.data?.api_key_set ? "A key is set in .env; leave empty to use it." : "Used for this run only."}>
           {(props) => (

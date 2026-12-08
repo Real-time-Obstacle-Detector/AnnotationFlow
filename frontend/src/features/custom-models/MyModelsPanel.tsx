@@ -120,7 +120,7 @@ export function MyModelsPanel() {
   const [adding, setAdding] = useState(false);
   const [action, setAction] = useState<Action | null>(null);
   const close = () => setAction(null);
-  const items = models.data?.items ?? [];
+  const items = models.data?.items.filter((m) => m.origin !== "catalog") ?? [];
   return (
     <div className="stack-lg">
       <Card
