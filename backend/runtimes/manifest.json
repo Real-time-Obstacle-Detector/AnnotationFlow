@@ -49,7 +49,11 @@
         "torchvision"
       ],
       "formats": [
-        "hf_detector"
+        "hf_detector",
+        "hf_grounding_dino",
+        "hf_owlv2",
+        "hf_florence2",
+        "hf_sam2"
       ]
     },
     "rt-tf": {

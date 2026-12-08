@@ -11,7 +11,8 @@ import sys
 import time
 from abc import ABC, abstractmethod
 from collections.abc import Callable
-from typing import ClassVar
+from pathlib import Path
+from typing import Any, ClassVar
 
 import numpy as np
 
@@ -76,6 +77,19 @@ class BaseRunner(ABC):
     @abstractmethod
     def predict(self, image: np.ndarray, params: PredictParams) -> list[RawDetection]:
         """Run on a BGR uint8 `HxWx3` image; return boxes in original-image pixels."""
+
+    def refine(self, image: np.ndarray, boxes: list[list[float]]) -> list[list[float] | None]:
+        """Segment-assist runners only: tighten boxes."""
+        raise UnsupportedOperation(f"{self.name} cannot refine boxes")
+
+    def export_onnx(self, out_dir: Path, opset: int | None, imgsz: int | None) -> dict[str, Any]:
+        """Write an ONNX copy of the model into `out_dir`.
+
+        Returns:
+            `{"path": file, "spec": {...}}` where `spec` holds the `input`/`output` blocks the file needs, or
+            is empty when the file describes itself.
+        """
+        raise UnsupportedOperation(f"{self.name} models cannot be exported to ONNX")
 
     def set_vocabulary(self, prompts: list[str]) -> None:
         """Open-vocabulary runners only."""

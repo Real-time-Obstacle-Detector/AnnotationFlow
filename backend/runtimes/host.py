@@ -122,7 +122,7 @@ class Host:
         except RunnerError as failure:
             return protocol.error(failure.code, str(failure), request_id, _trace_tail()), False
         except (KeyError, TypeError, ValueError) as failure:
-            code = protocol.PREDICT_FAILED if op in ("predict", "predict_batch") else protocol.BAD_REQUEST
+            code = protocol.PREDICT_FAILED if op in ("predict", "predict_batch", "refine") else protocol.BAD_REQUEST
             return protocol.error(code, f"{type(failure).__name__}: {failure}", request_id, _trace_tail()), False
         except Exception as failure:
             code = protocol.LOAD_FAILED if op == "load" else protocol.PREDICT_FAILED
@@ -223,6 +223,14 @@ class Host:
                 results.append({"ok": False, "error": str(failure)})
         return protocol.ok(results=results, ms=round((time.perf_counter() - started) * 1000, 2))
 
+    def op_refine(self, request: dict[str, Any]) -> dict[str, Any]:
+        """Tighten boxes on one image (segment-assist runners)."""
+        started = time.perf_counter()
+        image = read_image(str(request["image_path"]))
+        boxes = [[float(v) for v in box] for box in request["boxes"]]
+        refined = self._loaded().refine(image, boxes)
+        return protocol.ok(boxes=refined, ms=round((time.perf_counter() - started) * 1000, 2))
+
     def op_set_vocabulary(self, request: dict[str, Any]) -> dict[str, Any]:
         """Set the text prompts of an open-vocabulary runner."""
         self._loaded().set_vocabulary([str(p) for p in request["prompts"]])
@@ -239,8 +247,11 @@ class Host:
         return protocol.ok(facts=inspect_model(str(request["format"]), Path(str(request["path"]))))
 
     def op_export_onnx(self, request: dict[str, Any]) -> dict[str, Any]:
-        """ONNX export is part of a later phase."""
-        raise RunnerError("export_onnx is not available in this version")
+        """Write an ONNX copy of the loaded model (D19)."""
+        out = Path(str(request["out_path"]))
+        out.mkdir(parents=True, exist_ok=True)
+        result = self._loaded().export_onnx(out, request.get("opset"), request.get("imgsz"))
+        return protocol.ok(**result)
 
     def op_shutdown(self, request: dict[str, Any]) -> dict[str, Any]:
         """Release the model; the loop exits after the reply."""

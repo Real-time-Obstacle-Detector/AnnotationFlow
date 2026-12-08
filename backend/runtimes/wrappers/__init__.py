@@ -18,6 +18,10 @@ RUNNERS: dict[str, str] = {
     "tf_savedmodel": "runtimes.wrappers.tf_runners:SavedModelRunner",
     "keras": "runtimes.wrappers.tf_runners:KerasRunner",
     "tflite": "runtimes.wrappers.tf_runners:TFLiteRunner",
+    "hf_grounding_dino": "runtimes.wrappers.openvocab_runners:GroundingDinoRunner",
+    "hf_owlv2": "runtimes.wrappers.openvocab_runners:Owlv2Runner",
+    "hf_florence2": "runtimes.wrappers.openvocab_runners:Florence2Runner",
+    "hf_sam2": "runtimes.wrappers.sam_runner:SamRefiner",
     "dummy": "runtimes.wrappers.dummy:DummyRunner",
 }
 

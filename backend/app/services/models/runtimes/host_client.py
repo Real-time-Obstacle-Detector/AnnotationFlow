@@ -27,6 +27,8 @@ DEFAULT_TIMEOUTS = {
     "load": 600.0,
     "predict": 120.0,
     "predict_batch": 600.0,
+    "refine": 120.0,
+    "export_onnx": 900.0,
     "inspect": 120.0,
     "default": 30.0,
 }

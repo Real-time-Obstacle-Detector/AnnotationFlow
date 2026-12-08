@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from runtimes.datatypes import PredictParams, RawDetection, RunnerInfo
 from runtimes.devices import select_torch_device, torch_availability
-from runtimes.wrappers.base import FrameworkRunner, ModelLoadError, PredictError
+from runtimes.wrappers.base import FrameworkRunner, ModelLoadError, PredictError, UnsupportedOperation
 
 
 class HFDetectorRunner(FrameworkRunner):
@@ -93,6 +94,54 @@ class HFDetectorRunner(FrameworkRunner):
         )
         order = np.argsort(-scores[keep], kind="stable")[: params.max_det]
         return self.to_raw_boxes(boxes[keep][order], scores[keep][order], labels[keep][order])
+
+    def export_onnx(self, out_dir: Path, opset: int | None, imgsz: int | None) -> dict[str, Any]:
+        """Trace a sigmoid DETR family model (RT-DETR, D-FINE) to `(logits, pred_boxes)`.
+
+        The original DETR scores with a softmax over unnamed classes and is not exported.
+        """
+        torch = self.torch
+        model_type = str(getattr(self.model.config, "model_type", ""))
+        if not model_type.startswith(("rt_detr", "d_fine")):
+            raise UnsupportedOperation(f"ONNX export of '{model_type}' models is not supported")
+        side = imgsz or int((getattr(self.processor, "size", None) or {}).get("height", 640))
+
+        class Outputs(torch.nn.Module):  # type: ignore[name-defined, misc]
+            def __init__(self, model: Any) -> None:
+                super().__init__()
+                self.model = model
+
+            def forward(self, pixel_values: Any) -> Any:
+                out = self.model(pixel_values=pixel_values)
+                return out.logits, out.pred_boxes
+
+        path = out_dir / "model.onnx"
+        model = Outputs(self.model.float().to("cpu")).eval()
+        try:
+            torch.onnx.export(
+                model,
+                (torch.zeros(1, 3, side, side),),
+                str(path),
+                input_names=["pixel_values"],
+                output_names=["logits", "pred_boxes"],
+                opset_version=opset or 17,
+                external_data=False,
+            )
+        except Exception as error:
+            raise ModelLoadError(f"the model could not be exported: {error}") from error
+        finally:
+            self.model.to(self.device)
+        normalize = bool(getattr(self.processor, "do_normalize", False))
+        spec = {
+            "input": {
+                "size": [side, side],
+                "resize": "stretch",
+                "mean": list(self.processor.image_mean) if normalize else [0.0, 0.0, 0.0],
+                "std": list(self.processor.image_std) if normalize else [1.0, 1.0, 1.0],
+            },
+            "output": {"layout": "detr", "normalized_boxes": True},
+        }
+        return {"path": str(path), "spec": spec}
 
     def close(self) -> None:
         """Drop the model."""

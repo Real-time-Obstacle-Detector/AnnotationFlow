@@ -17,6 +17,7 @@ OPS = (
     "set_vocabulary",
     "predict",
     "predict_batch",
+    "refine",
     "stats",
     "inspect",
     "export_onnx",

@@ -8,6 +8,7 @@ The installer only runs after a confirmed `POST /runtimes/{name}/install`.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 import subprocess
@@ -60,6 +61,25 @@ def directory_size(folder: Path) -> int:
     return sum(item.stat().st_size for item in folder.rglob("*") if item.is_file() and not item.is_symlink())
 
 
+def host_code_digest() -> str:
+    """Fingerprint of the app's runtime host sources."""
+    digest = hashlib.sha256()
+    for file in sorted(paths.RUNTIME_SOURCE_DIR.rglob("*.py")):
+        digest.update(file.relative_to(paths.RUNTIME_SOURCE_DIR).as_posix().encode())
+        digest.update(file.read_bytes())
+    return digest.hexdigest()
+
+
+def refresh_host_code(destination: Path) -> bool:
+    """Replace the env's copy of the host when the app was updated; returns whether it copied."""
+    stamp = destination / "runtimes" / ".digest"
+    wanted = host_code_digest()
+    if not (destination / "runtimes").is_dir() or (stamp.is_file() and stamp.read_text() == wanted):
+        return False
+    copy_host_code(destination)
+    return True
+
+
 def copy_host_code(destination: Path) -> None:
     """Copy the `runtimes` package (Python files only) next to the env, replacing any older copy."""
     source = paths.RUNTIME_SOURCE_DIR
@@ -72,6 +92,7 @@ def copy_host_code(destination: Path) -> None:
             continue
         (target / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(file, target / relative)
+    (target / ".digest").write_text(host_code_digest())
 
 
 def smoke_test(settings: Settings, name: str) -> dict[str, Any]:

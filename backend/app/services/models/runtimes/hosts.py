@@ -24,6 +24,7 @@ from app.core.ids import new_id
 from app.core.timeutil import iso_z, utcnow
 from app.services.models.runtimes import paths
 from app.services.models.runtimes.host_client import RuntimeHostClient
+from app.services.models.runtimes.installer import refresh_host_code
 from app.services.models.runtimes.launcher import launch_for
 
 
@@ -74,6 +75,7 @@ class HostPool:
                     entry.client.restarts = 0  # each lease gets its own one-restart budget
                     entry.last_used = time.monotonic()
                     return entry
+            refresh_host_code(paths.code_dir(settings, runtime))
             client = RuntimeHostClient(launch_for(settings, runtime), on_log=on_log)
             try:
                 client.start()

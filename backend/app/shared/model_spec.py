@@ -19,6 +19,10 @@ ModelFormat = Literal[
     "rfdetr",
     "onnx",
     "hf_detector",
+    "hf_grounding_dino",
+    "hf_owlv2",
+    "hf_florence2",
+    "hf_sam2",
     "tf_savedmodel",
     "keras",
     "tflite",
@@ -33,12 +37,18 @@ FORMAT_RUNTIME: dict[str, RuntimeName] = {
     "rfdetr": "rt-torch",
     "onnx": "rt-onnx",
     "hf_detector": "rt-transformers",
+    "hf_grounding_dino": "rt-transformers",
+    "hf_owlv2": "rt-transformers",
+    "hf_florence2": "rt-transformers",
+    "hf_sam2": "rt-transformers",
     "tf_savedmodel": "rt-tf",
     "keras": "rt-tf",
     "tflite": "rt-tf",
 }
 # Formats whose runner is a FrameworkRunner (the library does its own pre/post-processing).
-FRAMEWORK_FORMATS = frozenset({"ultralytics_pt", "torch_adapter", "rfdetr", "hf_detector"})
+FRAMEWORK_FORMATS = frozenset(
+    {"ultralytics_pt", "torch_adapter", "rfdetr", "hf_detector", "hf_grounding_dino", "hf_owlv2", "hf_florence2"}
+)
 TENSOR_FORMATS = frozenset({"torchscript", "onnx", "tf_savedmodel", "keras", "tflite"})
 RUNTIME_NAMES: tuple[RuntimeName, ...] = ("rt-onnx", "rt-torch", "rt-tf", "rt-transformers")
 
