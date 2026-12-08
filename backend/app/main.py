@@ -32,6 +32,7 @@ from app.services.models.sources.roboflow.api import router as roboflow_router
 from app.services.preprocess.augment.api import router as augment_router
 from app.services.preprocess.compress.api import router as compress_router
 from app.services.preprocess.enhance.api import router as enhance_router
+from app.services.preprocess.privacy.api import router as privacy_router
 from app.services.presets.api import router as presets_router
 from app.services.previews.api import router as previews_router
 from app.services.stats.api import router as stats_router
@@ -88,6 +89,7 @@ def create_app() -> FastAPI:
         previews_router,
         enhance_router,
         compress_router,
+        privacy_router,
         augment_router,
         roboflow_router,
     ):

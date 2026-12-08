@@ -166,7 +166,7 @@ def test_cancellation_stops_the_run(tmp_path: Path) -> None:
         (["validate", "split", "detect", "export"], "invalid_stage_order"),
         (["validate", "detect", "detect", "split", "export"], "invalid_stage_order"),
         (["validate", "detect", "split"], "missing_stage"),
-        (["validate", "privacy", "detect", "split", "export"], "unknown_stage"),
+        (["validate", "teleport", "detect", "split", "export"], "unknown_stage"),
         (["validate", "nope", "detect", "split", "export"], "unknown_stage"),
     ],
 )

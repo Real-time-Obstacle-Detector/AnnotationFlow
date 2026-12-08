@@ -53,7 +53,7 @@ def test_plan_returns_estimate_without_side_effects(api: TestClient, import_id: 
     ("payload", "status", "code"),
     [
         ({"stages": [{"name": "split"}, {"name": "detect"}]}, 422, "invalid_stage_order"),
-        ({"stages": [{"name": "privacy"}]}, 422, "unknown_stage"),
+        ({"stages": [{"name": "teleport"}]}, 422, "unknown_stage"),
         ({"stages": [{"name": "validate"}]}, 422, "missing_stage"),
         ({"stages": BAD_SPLIT}, 422, "invalid_stage_config"),
         ({"source": {"import_id": "imp_missing"}, "stages": STAGES}, 404, "import_not_found"),

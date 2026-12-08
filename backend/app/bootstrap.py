@@ -30,6 +30,7 @@ STAGE_MODULES = (
     "app.pipeline.stages.import_",
     "app.pipeline.stages.validate",
     "app.pipeline.stages.split",
+    "app.services.preprocess.privacy.stage",
     "app.services.preprocess.enhance.stage",
     "app.services.preprocess.compress.stage",
     "app.services.preprocess.augment.stage",

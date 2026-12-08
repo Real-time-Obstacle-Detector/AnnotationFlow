@@ -1,1 +1,1 @@
-"""Privacy engine modules (YuNet face, LPD plate, blur). Phase 2."""
+"""Privacy engine: YuNet face detector, LPD-YuNet plate detector, Gaussian blur and the model files."""
