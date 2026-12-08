@@ -32,6 +32,7 @@ STAGE_MODULES = (
     "app.pipeline.stages.split",
     "app.services.preprocess.enhance.stage",
     "app.services.preprocess.compress.stage",
+    "app.services.preprocess.augment.stage",
     "app.services.models.detect.stage",
     "app.services.exports.stage",
 )
