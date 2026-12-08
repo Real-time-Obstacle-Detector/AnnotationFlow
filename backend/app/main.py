@@ -27,8 +27,10 @@ from app.legacy.routes import router as legacy_router
 from app.services.exports.api import router as outputs_router
 from app.services.imports.api import router as imports_router
 from app.services.jobs.api import router as jobs_router
+from app.services.logs.api import router as logs_router
 from app.services.models.sources.roboflow.api import router as roboflow_router
 from app.services.presets.api import router as presets_router
+from app.services.stats.api import router as stats_router
 from app.services.system.api import router as system_router
 
 log = logging.getLogger("annotationflow.api")
@@ -71,7 +73,16 @@ def create_app() -> FastAPI:
     )
 
     v1 = APIRouter(prefix=API_PREFIX)
-    for router in (system_router, imports_router, jobs_router, outputs_router, presets_router, roboflow_router):
+    for router in (
+        system_router,
+        imports_router,
+        jobs_router,
+        logs_router,
+        stats_router,
+        outputs_router,
+        presets_router,
+        roboflow_router,
+    ):
         v1.include_router(router)
     app.include_router(v1)
     app.include_router(internal_router)
