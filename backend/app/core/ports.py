@@ -70,6 +70,10 @@ class JobsPort(Protocol):
         """Return the job reference, or `None` if the id is unknown."""
         ...
 
+    def models_in_use(self, settings: Settings) -> set[str]:
+        """Model references (and refiner ids) of every queued or running job."""
+        ...
+
 
 class RuntimesPort(Protocol):
     """Read access to the runtime envs for `/system/info`."""

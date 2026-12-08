@@ -12,6 +12,7 @@ from sqlalchemy import Engine
 from app.core.config import Settings, get_settings
 from app.core.db import get_engine_dependency, session_scope
 from app.core.errors import ApiError, error_responses
+from app.core.ports import jobs_port
 from app.services.models.cache import installed, store
 from app.services.models.catalog.models import ModelRecord
 from app.services.models.custom import controller, fs, inspection
@@ -212,13 +213,16 @@ def read_model(
     status_code=204,
     summary="Remove a model",
     description="Deletes the copy made by the app. Linked original files are never touched.",
-    responses=error_responses(404),
+    responses=error_responses(404, 409),
 )
 def delete_model(
     model_id: str, engine: Engine = Depends(get_engine_dependency), settings: Settings = Depends(get_settings)
 ) -> None:
     """Remove a model."""
     record = _catalog_record(engine, model_id)
+    reference = f"catalog:{record.catalog_id}" if record is not None else f"custom:{model_id}"
+    if reference in jobs_port().models_in_use(settings):
+        raise ApiError("model_in_use", "A queued or running job uses this model.", 409, {"model_ref": reference})
     if record is not None:
         installed.remove(settings, engine, record)
     else:

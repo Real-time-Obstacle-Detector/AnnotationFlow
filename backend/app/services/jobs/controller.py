@@ -235,3 +235,20 @@ class JobsAdapter:
             if job is None:
                 return None
             return JobRef(id=job.id, status=job.status, job_dir=Path(job.job_dir or settings.jobs_dir / job.id))
+
+    def models_in_use(self, settings: Settings) -> set[str]:
+        """Model references (and `catalog:<refiner>`) of every queued or running job."""
+        from app.core.db import get_engine, session_scope
+
+        used: set[str] = set()
+        with session_scope(get_engine(settings)) as session:
+            for status in ("queued", "running"):
+                for job in repository.list_jobs(session, 1, 1000, status)[0]:
+                    for stage in json.loads(job.definition_json).get("stages", []):
+                        config = stage.get("config", {})
+                        if stage.get("name") != "detect":
+                            continue
+                        used.add(str(config.get("model_ref", "")))
+                        if config.get("refine"):
+                            used.add(f"catalog:{config['refine']}")
+        return used

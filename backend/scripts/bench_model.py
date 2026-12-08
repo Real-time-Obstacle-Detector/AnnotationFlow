@@ -27,10 +27,10 @@ from app.services.models.runtimes.host_client import RuntimeHostClient
 from app.services.models.runtimes.launcher import launch_for
 
 
-def measure(catalog_id: str, images: list[Path], runs: int) -> tuple[float, int]:
+def measure(catalog_id: str, images: list[Path], runs: int, prompts: list[str]) -> tuple[float, int]:
     """Return `(median ms per image, peak RSS in MB)` of one model on the CPU."""
     settings = get_settings()
-    model = installed.resolve(settings, get_engine(settings), f"catalog:{catalog_id}")
+    model = installed.resolve(settings, get_engine(settings), f"catalog:{catalog_id}", prompts)
     client = RuntimeHostClient(launch_for(settings, model.runtime))
     try:
         client.start()
@@ -57,6 +57,7 @@ def main() -> int:
     parser.add_argument("--images", type=Path, required=True)
     parser.add_argument("--machine", required=True, help="Reference machine shown on the card.")
     parser.add_argument("--runs", type=int, default=20)
+    parser.add_argument("--prompts", nargs="+", default=["person"], help="Objects for open-vocabulary models.")
     parser.add_argument("--write", action="store_true", help="Store the numbers in catalog.json.")
     args = parser.parse_args()
     images = sorted(p for p in args.images.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
@@ -67,7 +68,7 @@ def main() -> int:
     document = json.loads(CATALOG_PATH.read_text())
     entries = {raw["id"]: raw for raw in document["models"]}
     for catalog_id in args.ids:
-        ms, ram = measure(catalog_id, images, args.runs)
+        ms, ram = measure(catalog_id, images, args.runs, args.prompts)
         print(f"{catalog_id}: {ms} ms per image, {ram} MB peak memory ({args.runs} runs, CPU)")
         entries[catalog_id].setdefault("resources", {}).update(est_cpu_ms=ms, est_ram_mb=ram, measured_on=args.machine)
     if args.write:

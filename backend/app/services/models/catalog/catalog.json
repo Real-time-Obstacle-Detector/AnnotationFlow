@@ -4346,7 +4346,12 @@
      "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
     }
    ],
-   "primary": "."
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 1304.2,
+    "est_ram_mb": 2092,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
   },
   {
    "id": "grounding-dino-base",
@@ -4488,7 +4493,12 @@
      "sha256": "e1e130b9e404cf91a75ad45644c1da9d7fa5284085eecc864266a6923efb99e7"
     }
    ],
-   "primary": "."
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 1062.9,
+    "est_ram_mb": 1147,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
   },
   {
    "id": "owlv2-large",
@@ -4654,7 +4664,12 @@
      "sha256": "62f3e696da74f8869a68ddb529a9b3e14eb25b21c592cb3dea6179bf944df6a0"
     }
    ],
-   "primary": "."
+   "primary": ".",
+   "resources": {
+    "est_cpu_ms": 4809.9,
+    "est_ram_mb": 951,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
   },
   {
    "id": "florence-2-large",
@@ -4783,7 +4798,12 @@
      "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
     }
    ],
-   "primary": "yolov8s-worldv2.pt"
+   "primary": "yolov8s-worldv2.pt",
+   "resources": {
+    "est_cpu_ms": 53.4,
+    "est_ram_mb": 1021,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
   },
   {
    "id": "yolo-world-v2-m",
@@ -4894,7 +4914,12 @@
      "sha256": "35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f"
     }
    ],
-   "primary": "yoloe-26s-seg.pt"
+   "primary": "yoloe-26s-seg.pt",
+   "resources": {
+    "est_cpu_ms": 69.7,
+    "est_ram_mb": 907,
+    "measured_on": "Apple M4 CPU, 512x600 image, 1 prompt for open-vocabulary"
+   }
   },
   {
    "id": "yoloe-m",

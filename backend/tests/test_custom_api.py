@@ -211,7 +211,11 @@ def test_jobs_are_refused_until_the_runtime_is_installed(api: TestClient, settin
     unknown = {**request, "stages": make_definition(detect={"model_ref": "custom:mdl_x"}).model_dump()["stages"]}
     assert code_of(api.post("/api/v1/jobs", json=unknown)) == "model_not_found"
     fake_runtime(settings)
-    assert api.post("/api/v1/jobs", json=request).status_code == 202
+    job_id = api.post("/api/v1/jobs", json=request).json()["job_id"]
+    busy = api.delete(f"{BASE}/{model_id}")
+    assert busy.status_code == 409 and code_of(busy) == "model_in_use"
+    api.post(f"/api/v1/jobs/{job_id}/cancel")
+    assert api.delete(f"{BASE}/{model_id}").status_code == 204
 
 
 def test_custom_onnx_model_runs_a_job_to_a_yolo_dataset(
