@@ -39,7 +39,7 @@ class HFDetectorRunner(FrameworkRunner):
         try:
             self.processor = AutoImageProcessor.from_pretrained(str(self.spec.path), local_files_only=True)
             self.model = AutoModelForObjectDetection.from_pretrained(
-                str(self.spec.path), local_files_only=True, torch_dtype=dtype
+                str(self.spec.path), local_files_only=True, dtype=dtype
             )
         except Exception as error:
             raise ModelLoadError(f"Transformers could not load '{self.spec.path.name}': {error}") from error
