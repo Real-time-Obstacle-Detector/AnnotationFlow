@@ -266,6 +266,26 @@ def test_torchscript_helpers() -> None:
     assert names_from_config("not json") == []
 
 
+def test_torchscript_falls_back_to_cpu_when_the_gpu_cannot_load_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from runtimes.wrappers import torchscript_runner
+
+    def load(path: str, map_location: str, _extra_files: dict[str, str]) -> Any:
+        if map_location == "mps":
+            raise RuntimeError("MPS has no float64")
+        return types.SimpleNamespace(eval=lambda: None, parameters=lambda: iter(()))
+
+    monkeypatch.setitem(
+        sys.modules, "torch", types.SimpleNamespace(jit=types.SimpleNamespace(load=load), float16="f16")
+    )
+    monkeypatch.setattr(torchscript_runner, "torch_availability", lambda: (False, True))
+    monkeypatch.setattr(torchscript_runner.TorchScriptRunner, "warmup", lambda self, size: 1.0)
+    spec = RuntimeSpec.from_dict({"format": "torchscript", "path": str(tmp_path / "m.ts"), "classes": ["a"]})
+    info = torchscript_runner.TorchScriptRunner(spec, "auto", lambda _line: None).load()
+    assert info.device == "cpu" and info.fallback and "float64" in info.fallback
+
+
 def test_torchscript_runner_with_real_torch(tmp_path: Path) -> None:
     torch = pytest.importorskip("torch", reason="torch is not installed in the test env")
     from runtimes.wrappers.torchscript_runner import TorchScriptRunner

@@ -87,6 +87,11 @@ def guess_output(
             return Guess("detr", True, False, "likely", "two outputs, one ending in 4, look like logits and boxes")
         return Guess(None, normalized, False, "unknown", "several outputs that match no known layout")
     if not outputs:
+        # TorchScript does not expose output shapes; an Ultralytics export says what its head is.
+        if "stride" in metadata:
+            end_to_end = str(metadata.get("end2end")) == "True"
+            layout = "yolo_e2e" if end_to_end else "yolo_v8"
+            return Guess(layout, normalized, end_to_end, "likely", "the metadata of an Ultralytics export")
         return Guess(None)
     shape = _ints(list(outputs[0].get("shape", [])))
     if len(shape) == 2:

@@ -191,6 +191,12 @@ def test_layout_guess(
     assert guess.guess_output(tensors, metadata, "onnx", classes, size).layout == layout
 
 
+@pytest.mark.parametrize(("end2end", "layout"), [("False", "yolo_v8"), ("True", "yolo_e2e")])
+def test_layout_guess_from_torchscript_metadata(end2end: str, layout: str) -> None:
+    guessed = guess.guess_output([], {"stride": "32", "end2end": end2end}, "torchscript", 80, (640, 640))
+    assert guessed.layout == layout and guessed.confidence == "likely"
+
+
 def test_fs_list_stays_inside_the_allowed_roots(
     tmp_path: Path, settings: Settings, monkeypatch: pytest.MonkeyPatch
 ) -> None:
