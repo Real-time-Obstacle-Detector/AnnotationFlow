@@ -10,9 +10,10 @@ import numpy as np
 import pytest
 from pycocotools.coco import COCO
 
-from app.services.exports.engine import coco, visualize, voc
+from app.services.exports.engine import coco, voc
 from app.services.exports.engine.coco import ExportImage
 from app.services.exports.engine.readme import DatasetMeta, render_readme
+from app.shared import visualize
 from app.shared.types import Detection
 
 SNAPSHOTS = Path(__file__).parent / "snapshots"

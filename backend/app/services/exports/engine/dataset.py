@@ -20,10 +20,10 @@ from app.core.logging import StageLogger
 from app.services.exports.engine import coco, voc, yolo
 from app.services.exports.engine.coco import ExportImage
 from app.services.exports.engine.readme import DatasetMeta, render_readme
-from app.services.exports.engine.visualize import legend_markdown, write_visualized
 from app.shared import stats as stats_module
 from app.shared.imageio import image_size
 from app.shared.types import Item
+from app.shared.visualize import legend_markdown, write_visualized
 
 SPLITS = ("train", "valid", "test")
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
