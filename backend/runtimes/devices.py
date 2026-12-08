@@ -116,7 +116,7 @@ def host_devices() -> list[str]:
         import onnxruntime
 
         providers = onnxruntime.get_available_providers()
-        found += [d for d, p in ONNX_DEVICE_BY_PROVIDER.items() if p in providers and d != "cpu"]
+        found += [device for provider, device in ONNX_DEVICE_BY_PROVIDER.items() if provider in providers]
     cuda, mps = torch_availability()
     if cuda:
         found.append("cuda")

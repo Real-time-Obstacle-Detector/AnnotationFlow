@@ -7,13 +7,14 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import cv2
 import numpy as np
 import pytest
 
-from runtimes import protocol
+from runtimes import devices, protocol
 from runtimes.datatypes import PredictParams
 from runtimes.devices import select_onnx_providers, select_tf_device, select_torch_device
 from runtimes.host import Host
@@ -139,6 +140,13 @@ def test_device_selection_auto_orders() -> None:
     assert select_tf_device("auto", gpu_visible=True).device == "cuda"
     assert select_tf_device("auto", gpu_visible=False).device == "cpu"
     assert select_tf_device("mps", gpu_visible=False).fallback is not None
+
+
+def test_host_devices_name_the_onnx_providers(monkeypatch: pytest.MonkeyPatch) -> None:
+    providers = ["CUDAExecutionProvider", "CoreMLExecutionProvider", "AzureExecutionProvider", "CPUExecutionProvider"]
+    monkeypatch.setitem(sys.modules, "onnxruntime", SimpleNamespace(get_available_providers=lambda: providers))
+    monkeypatch.setattr(devices, "has_module", lambda name: name == "onnxruntime")
+    assert devices.host_devices() == ["cpu", "cuda", "coreml"]
 
 
 def test_letterbox_numbers_and_prepare_layouts() -> None:
