@@ -44,7 +44,7 @@ def test_client_lifecycle_and_logs(tmp_path: Path) -> None:
     info = client.load(spec(tmp_path / "m.bin", ["car"]), "cpu")
     assert info["classes"] == ["car"]
     reply = client.predict(image(tmp_path / "a.png"), {"conf": 0.3})
-    assert reply["detections"][0]["name"] == "car"
+    assert reply["detections"][0]["name"] == "car" and (reply["width"], reply["height"]) == (80, 40)
     client.stop()
     assert not client.alive
     assert any("loaded dummy model" in line for line in logs)
@@ -113,6 +113,9 @@ def test_pool_reuses_hosts_and_stops_idle_ones(settings: Settings, local_hosts: 
     listed = {item["host_id"]: item for item in hosts.list_hosts(settings)}
     assert {first.host_id, other.host_id} <= set(listed) and listed[first.host_id]["model_id"] == "mdl_1"
 
+    first.client.restarts = 1
+    assert pool.acquire(settings, "rt-test", "mdl_1", payload, "cpu").client.restarts == 0
+    pool.release(first)
     pool.release(first)
     pool.release(second)
     pool.release(other)

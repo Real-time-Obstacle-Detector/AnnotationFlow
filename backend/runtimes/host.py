@@ -189,11 +189,11 @@ class Host:
             class_ids=runner.class_ids_for(raw.get("classes")),
         )
 
-    def _predict_one(self, path: str, params: PredictParams) -> list[dict[str, Any]]:
-        """Run one image and convert the boxes to protocol dicts."""
+    def _predict_one(self, path: str, params: PredictParams) -> dict[str, Any]:
+        """Run one image: its decoded size (EXIF rotation applied) and the boxes as protocol dicts."""
         runner = self._loaded()
         image = read_image(path)
-        return [
+        detections = [
             {
                 "cls": det.class_id,
                 "name": det.name,
@@ -202,13 +202,14 @@ class Host:
             }
             for det in runner.predict(image, params)
         ]
+        return {"width": int(image.shape[1]), "height": int(image.shape[0]), "detections": detections}
 
     def op_predict(self, request: dict[str, Any]) -> dict[str, Any]:
         """Detect on one image file."""
         started = time.perf_counter()
         params = self._params(request.get("params") or {})
-        detections = self._predict_one(str(request["image_path"]), params)
-        return protocol.ok(detections=detections, ms=round((time.perf_counter() - started) * 1000, 2))
+        result = self._predict_one(str(request["image_path"]), params)
+        return protocol.ok(**result, ms=round((time.perf_counter() - started) * 1000, 2))
 
     def op_predict_batch(self, request: dict[str, Any]) -> dict[str, Any]:
         """Detect on several image files; a bad image yields an error entry, not a failed batch."""
@@ -217,7 +218,7 @@ class Host:
         results: list[dict[str, Any]] = []
         for path in request["image_paths"]:
             try:
-                results.append({"ok": True, "detections": self._predict_one(str(path), params)})
+                results.append({"ok": True, **self._predict_one(str(path), params)})
             except (ValueError, RunnerError) as failure:
                 results.append({"ok": False, "error": str(failure)})
         return protocol.ok(results=results, ms=round((time.perf_counter() - started) * 1000, 2))

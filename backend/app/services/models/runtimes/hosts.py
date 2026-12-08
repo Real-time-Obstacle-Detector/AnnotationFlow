@@ -71,6 +71,7 @@ class HostPool:
             for entry in self._entries.values():
                 if entry.key == key and entry.client.alive:
                     entry.leases += 1
+                    entry.client.restarts = 0  # each lease gets its own one-restart budget
                     entry.last_used = time.monotonic()
                     return entry
             client = RuntimeHostClient(launch_for(settings, runtime), on_log=on_log)
