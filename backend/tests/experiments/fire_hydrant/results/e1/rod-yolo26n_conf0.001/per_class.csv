@@ -1,0 +1,14 @@
+class,train,valid,test,boxes_total,images
+Fire hydrant,273,0,0,273,255
+Bus,4,0,0,4,4
+Bicycle Rack,16,0,0,16,8
+Person,37,0,0,37,24
+Guard rail,29,0,0,29,9
+Manhole,47,0,0,47,25
+Teraffic Barrel,11,0,0,11,10
+Traffic Cone,1,0,0,1,1
+Bench,9,0,0,9,5
+Dustbin,3,0,0,3,3
+Bike,3,0,0,3,3
+Building,1,0,0,1,1
+Traffic sign,1,0,0,1,1

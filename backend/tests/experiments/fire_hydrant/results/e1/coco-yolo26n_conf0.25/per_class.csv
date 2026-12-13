@@ -1,0 +1,4 @@
+class,train,valid,test,boxes_total,images
+fire hydrant,256,0,0,256,255
+person,2,0,0,2,2
+bird,7,0,0,7,5

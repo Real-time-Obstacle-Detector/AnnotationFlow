@@ -1,0 +1,2 @@
+class,train,valid,test,boxes_total,images
+Fire hydrant,255,0,0,255,255

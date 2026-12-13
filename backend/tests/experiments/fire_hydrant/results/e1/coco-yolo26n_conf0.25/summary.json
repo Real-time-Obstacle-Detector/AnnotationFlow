@@ -1,0 +1,23 @@
+{
+  "classes": [
+    "fire hydrant",
+    "person",
+    "bird"
+  ],
+  "dataset_dir": "~/.annotationflow/jobs/job_46f7ef95335c4ae88aedc523cce170c8/dataset",
+  "duplicate_images": 0,
+  "failed_images": 0,
+  "input_images": 255,
+  "processed_images": 255,
+  "skipped_images": 0,
+  "test_count": 0,
+  "timings_s": {
+    "detect": 6.869,
+    "export": 0.085,
+    "import": 0.011,
+    "split": 0.009,
+    "validate": 1.392
+  },
+  "train_count": 255,
+  "valid_count": 0
+}

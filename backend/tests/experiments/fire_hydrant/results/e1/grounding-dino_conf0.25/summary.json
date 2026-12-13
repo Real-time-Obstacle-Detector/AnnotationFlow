@@ -1,0 +1,21 @@
+{
+  "classes": [
+    "fire hydrant"
+  ],
+  "dataset_dir": "~/.annotationflow/jobs/job_a3bcf3a3bdd24262a199cc177ff10b1e/dataset",
+  "duplicate_images": 0,
+  "failed_images": 0,
+  "input_images": 255,
+  "processed_images": 255,
+  "skipped_images": 0,
+  "test_count": 0,
+  "timings_s": {
+    "detect": 213.925,
+    "export": 0.205,
+    "import": 0.018,
+    "split": 0.01,
+    "validate": 1.304
+  },
+  "train_count": 255,
+  "valid_count": 0
+}

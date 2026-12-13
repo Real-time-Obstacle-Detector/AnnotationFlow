@@ -1,0 +1,47 @@
+{
+  "definition": {
+    "name": "grounding-dino-sam_conf0.25",
+    "source": {
+      "import_id": "imp_3406a1c40b2e495b8b3c9ed0a05a56e6"
+    },
+    "stages": [
+      {
+        "config": {},
+        "name": "validate"
+      },
+      {
+        "config": {
+          "conf": 0.25,
+          "include_empty": true,
+          "model_ref": "catalog:grounding-dino-tiny",
+          "prompts": [
+            "fire hydrant"
+          ],
+          "refine": "sam2.1-tiny"
+        },
+        "name": "detect"
+      },
+      {
+        "config": {
+          "group_by_source": true,
+          "test": 0.0,
+          "train": 1.0,
+          "val": 0.0
+        },
+        "name": "split"
+      },
+      {
+        "config": {
+          "formats": [
+            "yolo",
+            "coco"
+          ],
+          "zip": false
+        },
+        "name": "export"
+      }
+    ],
+    "version": 1
+  },
+  "id": "job_e0749d2d58b6401dabef78f3a6117daa"
+}

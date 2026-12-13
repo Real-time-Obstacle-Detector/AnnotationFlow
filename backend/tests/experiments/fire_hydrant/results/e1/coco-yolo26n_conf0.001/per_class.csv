@@ -1,0 +1,52 @@
+class,train,valid,test,boxes_total,images
+fire hydrant,441,0,0,441,255
+bird,330,0,0,330,52
+carrot,114,0,0,114,30
+sports ball,15,0,0,15,15
+apple,82,0,0,82,21
+frisbee,9,0,0,9,9
+potted plant,101,0,0,101,23
+dog,15,0,0,15,15
+cat,6,0,0,6,5
+cup,8,0,0,8,7
+orange,3,0,0,3,3
+person,169,0,0,169,63
+bench,155,0,0,155,42
+chair,21,0,0,21,6
+surfboard,1,0,0,1,1
+bottle,36,0,0,36,27
+bowl,9,0,0,9,9
+car,64,0,0,64,27
+bicycle,16,0,0,16,10
+umbrella,22,0,0,22,11
+donut,7,0,0,7,7
+pizza,1,0,0,1,1
+baseball bat,12,0,0,12,5
+banana,4,0,0,4,4
+clock,1,0,0,1,1
+scissors,1,0,0,1,1
+giraffe,1,0,0,1,1
+zebra,1,0,0,1,1
+parking meter,3,0,0,3,3
+horse,1,0,0,1,1
+cow,3,0,0,3,2
+baseball glove,3,0,0,3,3
+skateboard,6,0,0,6,5
+hot dog,3,0,0,3,2
+sandwich,10,0,0,10,2
+truck,16,0,0,16,7
+train,10,0,0,10,5
+book,14,0,0,14,8
+fork,1,0,0,1,1
+boat,3,0,0,3,3
+dining table,1,0,0,1,1
+kite,1,0,0,1,1
+handbag,2,0,0,2,2
+sheep,2,0,0,2,2
+suitcase,1,0,0,1,1
+traffic light,1,0,0,1,1
+skis,1,0,0,1,1
+backpack,2,0,0,2,1
+cake,7,0,0,7,1
+cell phone,2,0,0,2,2
+refrigerator,1,0,0,1,1

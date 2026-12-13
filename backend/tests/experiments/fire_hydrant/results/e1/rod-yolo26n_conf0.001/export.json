@@ -1,0 +1,17 @@
+{
+  "formats": [
+    "yolo",
+    "coco"
+  ],
+  "visualize": false,
+  "zip": false,
+  "coco_include_scores": true,
+  "voc_one_based": true,
+  "detector": {
+    "name": "Walksentry ROD YOLO26n",
+    "source": "local",
+    "runtime": "rt-torch",
+    "device": "mps"
+  },
+  "created": "2026-12-13"
+}

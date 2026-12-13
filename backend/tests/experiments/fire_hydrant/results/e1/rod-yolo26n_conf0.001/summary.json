@@ -1,0 +1,33 @@
+{
+  "classes": [
+    "Fire hydrant",
+    "Bus",
+    "Bicycle Rack",
+    "Person",
+    "Guard rail",
+    "Manhole",
+    "Teraffic Barrel",
+    "Traffic Cone",
+    "Bench",
+    "Dustbin",
+    "Bike",
+    "Building",
+    "Traffic sign"
+  ],
+  "dataset_dir": "~/.annotationflow/jobs/job_4681935a9d0845599855fa742a122bf3/dataset",
+  "duplicate_images": 0,
+  "failed_images": 0,
+  "input_images": 255,
+  "processed_images": 255,
+  "skipped_images": 0,
+  "test_count": 0,
+  "timings_s": {
+    "detect": 5.379,
+    "export": 0.112,
+    "import": 0.022,
+    "split": 0.007,
+    "validate": 1.304
+  },
+  "train_count": 255,
+  "valid_count": 0
+}

@@ -1,0 +1,35 @@
+{
+  "images": 255,
+  "gt_boxes": 255,
+  "pred_boxes": 273,
+  "unmatched_pred_classes": [
+    "Bench",
+    "Bicycle Rack",
+    "Bike",
+    "Building",
+    "Bus",
+    "Dustbin",
+    "Guard rail",
+    "Manhole",
+    "Person",
+    "Teraffic Barrel",
+    "Traffic Cone",
+    "Traffic sign"
+  ],
+  "evaluated_classes": [
+    "fire_hydrant"
+  ],
+  "mAP50_95": 0.9874992817224745,
+  "mAP50": 1.0,
+  "per_class": {
+    "fire_hydrant": {
+      "AP50": 1.0,
+      "AP50_95": 0.9874992817224745
+    }
+  },
+  "precision": 0.9340659340659341,
+  "recall": 1.0,
+  "tp": 255,
+  "fp": 18,
+  "fn": 0
+}

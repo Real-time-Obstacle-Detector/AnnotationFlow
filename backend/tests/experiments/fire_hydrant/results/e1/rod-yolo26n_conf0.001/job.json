@@ -1,0 +1,43 @@
+{
+  "definition": {
+    "name": "rod-yolo26n_conf0.001",
+    "source": {
+      "import_id": "imp_7936514060aa448392148fbaef2e755e"
+    },
+    "stages": [
+      {
+        "config": {},
+        "name": "validate"
+      },
+      {
+        "config": {
+          "conf": 0.001,
+          "include_empty": true,
+          "model_ref": "catalog:rod-yolo26n"
+        },
+        "name": "detect"
+      },
+      {
+        "config": {
+          "group_by_source": true,
+          "test": 0.0,
+          "train": 1.0,
+          "val": 0.0
+        },
+        "name": "split"
+      },
+      {
+        "config": {
+          "formats": [
+            "yolo",
+            "coco"
+          ],
+          "zip": false
+        },
+        "name": "export"
+      }
+    ],
+    "version": 1
+  },
+  "id": "job_4681935a9d0845599855fa742a122bf3"
+}

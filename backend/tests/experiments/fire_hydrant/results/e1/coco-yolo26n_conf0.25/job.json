@@ -1,0 +1,43 @@
+{
+  "definition": {
+    "name": "coco-yolo26n_conf0.25",
+    "source": {
+      "import_id": "imp_ca285523bbb643d383190004c74053f4"
+    },
+    "stages": [
+      {
+        "config": {},
+        "name": "validate"
+      },
+      {
+        "config": {
+          "conf": 0.25,
+          "include_empty": true,
+          "model_ref": "catalog:yolo26-n"
+        },
+        "name": "detect"
+      },
+      {
+        "config": {
+          "group_by_source": true,
+          "test": 0.0,
+          "train": 1.0,
+          "val": 0.0
+        },
+        "name": "split"
+      },
+      {
+        "config": {
+          "formats": [
+            "yolo",
+            "coco"
+          ],
+          "zip": false
+        },
+        "name": "export"
+      }
+    ],
+    "version": 1
+  },
+  "id": "job_46f7ef95335c4ae88aedc523cce170c8"
+}

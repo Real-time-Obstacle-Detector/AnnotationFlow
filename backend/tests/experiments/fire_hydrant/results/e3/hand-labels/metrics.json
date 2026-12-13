@@ -1,0 +1,20 @@
+{
+  "label_source": "hand labels",
+  "train_boxes": 205,
+  "epochs_run": 50,
+  "settings": {
+    "epochs": 50,
+    "patience": 20,
+    "imgsz": 640,
+    "batch": 16,
+    "seed": 0,
+    "deterministic": true,
+    "device": "mps",
+    "workers": 4
+  },
+  "test_images": 25,
+  "precision": 0.9979153480375154,
+  "recall": 1.0,
+  "mAP50": 1.0,
+  "mAP50_95": 0.9794851485148515
+}

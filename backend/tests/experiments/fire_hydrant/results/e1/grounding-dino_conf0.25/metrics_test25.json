@@ -1,0 +1,22 @@
+{
+  "images": 25,
+  "gt_boxes": 25,
+  "pred_boxes": 25,
+  "unmatched_pred_classes": [],
+  "evaluated_classes": [
+    "fire_hydrant"
+  ],
+  "mAP50_95": 0.9316699669966997,
+  "mAP50": 1.0,
+  "per_class": {
+    "fire_hydrant": {
+      "AP50": 1.0,
+      "AP50_95": 0.9316699669966997
+    }
+  },
+  "precision": 1.0,
+  "recall": 1.0,
+  "tp": 25,
+  "fp": 0,
+  "fn": 0
+}
