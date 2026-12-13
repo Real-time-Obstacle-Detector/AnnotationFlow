@@ -75,8 +75,8 @@ def test_voc_zero_based_and_empty_image(tmp_path: Path) -> None:
 
 
 def test_palette_is_stable_and_extends_beyond_twenty() -> None:
-    """The first colour is Walksentry orange, colours repeat per index and never collide for 40 classes."""
-    assert visualize.class_color_hex(0) == "#F25914"
+    """The first colour is AnnotationFlow teal, colours repeat per index and never collide for 40 classes."""
+    assert visualize.class_color_hex(0) == "#00ADA3"
     colors = [visualize.class_color_rgb(i) for i in range(40)]
     assert colors == [visualize.class_color_rgb(i) for i in range(40)] and len(set(colors)) == 40
 
@@ -85,9 +85,9 @@ def test_golden_image_box_edge_has_the_class_colour() -> None:
     """Pixels on the rectangle outline have the class colour (BGR), the interior stays black."""
     canvas = np.zeros((200, 300, 3), dtype=np.uint8)
     drawn = visualize.draw_detections(canvas, [det("Person", 0, 100, 100, 200, 180)])
-    orange_bgr = (0x14, 0x59, 0xF2)
-    assert tuple(int(v) for v in drawn[140, 100]) == orange_bgr  # left edge
-    assert tuple(int(v) for v in drawn[100, 150]) == orange_bgr  # top edge
+    teal_bgr = (0xA3, 0xAD, 0x00)
+    assert tuple(int(v) for v in drawn[140, 100]) == teal_bgr  # left edge
+    assert tuple(int(v) for v in drawn[100, 150]) == teal_bgr  # top edge
     assert tuple(int(v) for v in drawn[140, 150]) == (0, 0, 0)  # inside
     assert drawn[70:100, 100:170].any()  # the label sits above the box
     assert not canvas.any()  # the source is untouched
@@ -103,7 +103,7 @@ def test_label_moves_inside_when_there_is_no_room_above() -> None:
 def test_legend_lists_class_colours() -> None:
     """LEGEND.md has one row per class."""
     text = visualize.legend_markdown(["Person", "Car"])
-    assert "| Person | #F25914 |" in text and "| Car | #2A5DB0 |" in text
+    assert "| Person | #00ADA3 |" in text and "| Car | #2A5DB0 |" in text
 
 
 def test_readme_snapshot() -> None:

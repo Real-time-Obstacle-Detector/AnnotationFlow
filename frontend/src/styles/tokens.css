@@ -1,16 +1,18 @@
-/* Design tokens: Walksentry (paper, ink, orange; Source Serif 4 and Source Sans 3). */
+/* Design tokens: AnnotationFlow (cool white, charcoal ink, flow teal; Source Serif 4 and Source Sans 3).
+   The palette comes from the logo: charcoal #252C31 and teal #00ADA3. */
 :root {
   color-scheme: light;
 
-  --paper: #fbf9f5;
-  --paper-200: #f3eee6;
-  --paper-300: #ede7dd;
-  --paper-400: #e8e1d6;
-  --line: #e4ddd3;
-  --stone-500: #8a8178;
-  --stone-600: #6b635b;
-  --ink: #1f1b17;
-  --orange: #f25914;
+  --paper: #f6f8f7;
+  --paper-200: #eef2f1;
+  --paper-300: #e5ebea;
+  --paper-400: #dce3e2;
+  --line: #d9e0df;
+  --stone-500: #7e8a90;
+  --stone-600: #5f6b72;
+  --ink: #252c31;
+  --teal: #00ada3;
+  --brand-teal: #00978e;
 
   --success: #26683f;
   --warning: #8a5200;
@@ -24,9 +26,9 @@
   --color-text-muted: var(--stone-600);
   --color-border: var(--line);
   --color-border-strong: var(--ink);
-  --color-accent: var(--orange);
+  --color-accent: var(--teal);
   --color-accent-contrast: var(--paper);
-  --color-focus: var(--orange);
+  --color-focus: var(--teal);
 
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -46,14 +48,14 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
 
-  --accent-text: #b03f06;
-  /* Filled buttons: a deeper orange keeps off-white text at WCAG AA (the brand orange alone does not). */
-  --button-bg: #b94407;
-  --overlay: rgba(31, 27, 23, 0.4);
-  --chart-train: var(--orange);
+  --accent-text: #007b74;
+  /* Filled buttons: a deeper teal keeps off-white text at WCAG AA (the brand teal alone does not). */
+  --button-bg: #00756e;
+  --overlay: rgba(37, 44, 49, 0.4);
+  --chart-train: var(--teal);
   --chart-valid: var(--ink);
   --chart-test: var(--stone-500);
-  --chart-not-annotated: #b9b0a4;
+  --chart-not-annotated: #b3bec1;
   --chart-pending: var(--line);
 
   --radius: 2px;
@@ -61,27 +63,28 @@
   --topbar-h: 56px;
 }
 
-/* Dark: ink background, paper text. Only the raw colours change; the roles above follow. */
+/* Dark: charcoal background, paper text. Only the raw colours change; the roles above follow. */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --paper: #1f1b17;
-  --paper-200: #292420;
-  --paper-300: #332d28;
-  --paper-400: #3d3631;
-  --line: #453d36;
-  --stone-500: #a79d92;
-  --stone-600: #bdb3a8;
-  --ink: #fbf9f5;
-  --orange: #ff7a3d;
+  --paper: #1b2125;
+  --paper-200: #22292e;
+  --paper-300: #2a3237;
+  --paper-400: #333c42;
+  --line: #3a444a;
+  --stone-500: #98a4aa;
+  --stone-600: #b5bfc4;
+  --ink: #f4f7f6;
+  --teal: #2fd1c5;
+  --brand-teal: #3fd6cb;
 
   --success: #6fc48f;
   --warning: #f0b252;
   --error: #ff8a80;
   --info: #8fb4f0;
 
-  --accent-text: #ff9a68;
-  --button-bg: var(--orange);
+  --accent-text: #5fe0d6;
+  --button-bg: var(--teal);
   --overlay: rgba(0, 0, 0, 0.6);
-  --chart-not-annotated: #6b635b;
+  --chart-not-annotated: #5f6b72;
 }

@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="frontend/src/assets/logos/walksentry-mark-on-dark.svg">
-  <img src="frontend/src/assets/logos/walksentry-mark.svg" alt="Walksentry" height="84">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/annotationflow-mark-on-dark.svg">
+  <img src="assets/brand/annotationflow-mark.svg" alt="AnnotationFlow" height="96">
 </picture>
 
 # AnnotationFlow
@@ -11,11 +11,11 @@
 
 Developed by **[Abtin Zandi](https://github.com/Abtinz)**
 
-![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-f25914?style=flat-square)
+![Version 0.2.0](https://img.shields.io/badge/version-0.2.0-00ada3?style=flat-square)
 ![Status: pre-release](https://img.shields.io/badge/status-pre--release-8a8178?style=flat-square)
 ![License: MIT](https://img.shields.io/badge/license-MIT-2f7d4f?style=flat-square)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab?style=flat-square&logo=python&logoColor=white)
-![Runs locally](https://img.shields.io/badge/runs-locally-1f1b17?style=flat-square)
+![Runs locally](https://img.shields.io/badge/runs-locally-252c31?style=flat-square)
 
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232a?style=flat-square&logo=react&logoColor=61dafb)

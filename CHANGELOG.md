@@ -5,6 +5,12 @@ All notable changes to AnnotationFlow, developed by [Abtin Zandi](https://github
 The format follows [Keep a Changelog](https://keepachangelog.com/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+- New AnnotationFlow logo (AF with the flow arrow) and favicons; the colour palette moves from orange to charcoal and teal,
+  in the light and dark themes, the diagrams and the drawn-box class colours.
+
 ## 0.2.0 - pre-release
 
 ### Added

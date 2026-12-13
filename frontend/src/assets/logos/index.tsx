@@ -9,6 +9,8 @@ import pytorch from "./pytorch.svg";
 import tensorflow from "./tensorflow.svg";
 import ultralytics from "./ultralytics.svg";
 import roboflow from "./roboflow.svg";
+import annotationflowMark from "./annotationflow-mark.svg";
+import annotationflowMarkOnDark from "./annotationflow-mark-on-dark.svg";
 import walksentryLogo from "./walksentry-logo.svg";
 import walksentryMark from "./walksentry-mark.svg";
 import walksentryMarkOnDark from "./walksentry-mark-on-dark.svg";
@@ -32,6 +34,18 @@ export function WalksentryMark(props: LogoProps) {
     <>
       <MarkOnLight {...props} />
       <MarkOnDark {...props} />
+    </>
+  );
+}
+const AfOnLight = make(annotationflowMark, "AnnotationFlow", "on-light");
+const AfOnDark = make(annotationflowMarkOnDark, "AnnotationFlow", "on-dark");
+
+/** The AnnotationFlow mark (AF with the flow arrow), in the version that suits the theme. */
+export function AnnotationFlowMark(props: LogoProps) {
+  return (
+    <>
+      <AfOnLight {...props} />
+      <AfOnDark {...props} />
     </>
   );
 }

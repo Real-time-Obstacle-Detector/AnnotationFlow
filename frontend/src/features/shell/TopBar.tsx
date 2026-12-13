@@ -1,7 +1,7 @@
 /** Top bar: brand, current job and its status. */
 import { Badge } from "../../components/ui";
 import type { Tone } from "../../components/ui";
-import { WalksentryMark } from "../../assets/logos";
+import { AnnotationFlowMark } from "../../assets/logos";
 import { useJob } from "../../api/hooks";
 import { DownloadsMenu } from "../catalog/DownloadsMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -15,8 +15,10 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="brand">
-        <WalksentryMark height={30} />
-        <span className="brand-name">AnnotationFlow</span>
+        <AnnotationFlowMark height={28} />
+        <span className="brand-name">
+          Annotation<span className="brand-accent">Flow</span>
+        </span>
       </div>
       <div className="topbar-job">
         {jobId && (

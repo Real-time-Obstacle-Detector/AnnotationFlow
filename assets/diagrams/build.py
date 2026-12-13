@@ -23,14 +23,14 @@ OUT = Path(__file__).resolve().parent
 
 WIDTH, MARGIN, GAP = 960, 24, 30
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-INK, MUTED, LINE = "#1f2328", "#57606a", "#8c959f"
+INK, MUTED, LINE = "#252c31", "#5f6b72", "#8c989e"
 
 # name: (solid, tint)
 COLOURS = {
-    "orange": ("#e8550f", "#fff1e9"),
+    "brand": ("#00978e", "#e2f6f4"),  # AnnotationFlow teal
     "blue": ("#2563eb", "#ecf3ff"),
     "violet": ("#7c3aed", "#f3eeff"),
-    "teal": ("#0f766e", "#e6f6f4"),
+    "cyan": ("#0e7490", "#e6f4f8"),
     "green": ("#15803d", "#e9f8ee"),
     "amber": ("#b45309", "#fef5e1"),
     "rose": ("#be123c", "#ffedf1"),
@@ -183,14 +183,14 @@ def main() -> None:
                     C("copy-check", "sky", "Clean", ("check and remove", "exact duplicates")),
                     C("shield-check", "rose", "Privacy", ("blur faces and", "licence plates")),
                     C("sun", "amber", "Enhance", ("light, colour", "and detail")),
-                    C("file-archive", "teal", "Compress", ("resize and", "re-encode")),
+                    C("file-archive", "cyan", "Compress", ("resize and", "re-encode")),
                 ],
                 label="prepare",
             ),
             B(
                 [
                     C("copy-plus", "violet", "Augment", ("extra training", "copies")),
-                    C("scan-search", "orange", "Detect", ("draw boxes with", "your model")),
+                    C("scan-search", "brand", "Detect", ("draw boxes with", "your model")),
                     C("split", "green", "Split", ("train, validation", "and test")),
                     C("package-check", "slate", "Export", ("YOLO, COCO,", "VOC and ZIP")),
                 ],
@@ -207,9 +207,9 @@ def main() -> None:
             B(
                 [
                     C("monitor", "blue", "Interface", ("React in your browser",)),
-                    C("server", "teal", "API", ("FastAPI on 127.0.0.1",)),
+                    C("server", "cyan", "API", ("FastAPI on 127.0.0.1",)),
                     C("database", "slate", "Queue", ("SQLite: jobs and events",)),
-                    C("cog", "orange", "Worker", ("runs the pipeline",)),
+                    C("cog", "brand", "Worker", ("runs the pipeline",)),
                 ]
             ),
             B(
@@ -233,10 +233,10 @@ def main() -> None:
             B(
                 [
                     C("upload", "blue", "Upload", ("from your browser",)),
-                    C("folder-open", "teal", "Local folder", ("copy, move or", "reference in place")),
+                    C("folder-open", "cyan", "Local folder", ("copy, move or", "reference in place")),
                     C("file-archive", "violet", "Archive", ("ZIP or TAR",)),
                     C("link", "green", "Google Drive", ("public link only",)),
-                    C("film", "orange", "Video", ("frames, near-identical", "ones dropped")),
+                    C("film", "brand", "Video", ("frames, near-identical", "ones dropped")),
                 ],
                 chain=False,
                 label="pick a source",
@@ -309,7 +309,7 @@ def main() -> None:
                 [
                     C("scaling", "blue", "Size", ("resize the longest side", "or letterbox")),
                     C("palette", "violet", "Colours", ("optional colour", "quantisation")),
-                    C("file-archive", "teal", "Encode", ("JPEG, WebP,", "AVIF or PNG")),
+                    C("file-archive", "cyan", "Encode", ("JPEG, WebP,", "AVIF or PNG")),
                     C("scale", "amber", "Compare", ("size and PSNR", "are logged")),
                     C("save", "green", "Keep the best", ("original kept if only", "re-encoding grows it")),
                 ]
@@ -344,8 +344,8 @@ def main() -> None:
             B(
                 [
                     C("cloud", "violet", "Roboflow workflow", ("images are uploaded",)),
-                    C("library", "orange", "Catalog model", ("runs on your computer",)),
-                    C("user-cog", "teal", "Your own model", ("runs on your computer",)),
+                    C("library", "brand", "Catalog model", ("runs on your computer",)),
+                    C("user-cog", "cyan", "Your own model", ("runs on your computer",)),
                 ],
                 chain=False,
                 label="one of three sources",
@@ -375,11 +375,11 @@ def main() -> None:
             ),
             B(
                 [
-                    C("file-text", "orange", "Labels", ("YOLO, COCO,", "Pascal VOC")),
+                    C("file-text", "brand", "Labels", ("YOLO, COCO,", "Pascal VOC")),
                     C("square-dashed", "rose", "Drawn boxes", ("optional preview", "images")),
                     C("chart-column", "amber", "Statistics", ("JSON and CSV",)),
                     C("scroll-text", "slate", "Logs and README", ("travel with", "the dataset")),
-                    C("package", "teal", "ZIP", ("one download",)),
+                    C("package", "cyan", "ZIP", ("one download",)),
                 ],
                 chain=False,
                 label="written to the dataset",
@@ -403,7 +403,7 @@ def main() -> None:
                 [
                     C("download", "sky", "Stream", ("HTTPS, pause", "and resume")),
                     C("fingerprint", "rose", "Verify", ("size and sha256", "of every file")),
-                    C("folder-check", "teal", "Move into place", ("only after it passes",)),
+                    C("folder-check", "cyan", "Move into place", ("only after it passes",)),
                     C("circle-check", "green", "Ready", ("selectable in", "the sidebar")),
                 ]
             ),
@@ -427,8 +427,8 @@ def main() -> None:
             ),
             B(
                 [
-                    C("play", "orange", "Load", ("one model per host",)),
-                    C("messages-square", "teal", "Talk", ("JSON lines between", "worker and host")),
+                    C("play", "brand", "Load", ("one model per host",)),
+                    C("messages-square", "cyan", "Talk", ("JSON lines between", "worker and host")),
                     C("timer", "slate", "Unload", ("after 5 idle minutes", "or when you click")),
                 ],
                 label="every run",
@@ -451,7 +451,7 @@ def main() -> None:
             B(
                 [
                     C("copy", "slate", "Copy or link", ("sha256 pinned",)),
-                    C("flask-conical", "teal", "Test", ("try it on one image",)),
+                    C("flask-conical", "cyan", "Test", ("try it on one image",)),
                     C("circle-check", "green", "Use it", ("listed with your", "other models")),
                 ]
             ),
@@ -467,7 +467,7 @@ def main() -> None:
                 [
                     C("box", "blue", "Supported model", ("Ultralytics, RT-DETR", "or D-FINE")),
                     C("cog", "violet", "Export", ("inside its own runtime",)),
-                    C("file-output", "teal", "ONNX file", ("original untouched",)),
+                    C("file-output", "cyan", "ONNX file", ("original untouched",)),
                     C("circle-check", "green", "My models", ("ready to select",)),
                 ]
             )
@@ -482,8 +482,8 @@ def main() -> None:
                 [
                     C("list-checks", "blue", "Plan", ("image count, time,", "disk and warnings")),
                     C("play", "violet", "Start", ("saved as a queued job",)),
-                    C("cog", "orange", "Run", ("worker takes it", "stage by stage")),
-                    C("radio", "teal", "Follow", ("live progress", "and log lines")),
+                    C("cog", "brand", "Run", ("worker takes it", "stage by stage")),
+                    C("radio", "cyan", "Follow", ("live progress", "and log lines")),
                     C("flag", "green", "Finish", ("completed, failed", "or cancelled")),
                 ]
             )
@@ -499,7 +499,7 @@ def main() -> None:
                 [
                     C("images", "blue", "Your images", ("and labels",)),
                     C("monitor", "green", "Your computer", ("local models do", "all the work")),
-                    C("hard-drive", "teal", "Your disk", ("datasets and logs",)),
+                    C("hard-drive", "cyan", "Your disk", ("datasets and logs",)),
                 ],
                 label="default",
             ),
@@ -534,18 +534,18 @@ def main() -> None:
     )
 
     for name, glyph, colour in (
-        ("overview", "workflow", "orange"),
+        ("overview", "workflow", "brand"),
         ("import", "folder-input", "blue"),
         ("clean", "copy-check", "sky"),
         ("privacy", "shield-check", "rose"),
         ("enhance", "sun", "amber"),
-        ("compress", "file-archive", "teal"),
+        ("compress", "file-archive", "cyan"),
         ("augment", "copy-plus", "violet"),
-        ("detect", "scan-search", "orange"),
+        ("detect", "scan-search", "brand"),
         ("split-export", "package-check", "green"),
         ("download", "download", "sky"),
         ("runtime", "boxes", "violet"),
-        ("custom-model", "user-cog", "teal"),
+        ("custom-model", "user-cog", "cyan"),
         ("onnx-export", "file-output", "blue"),
         ("jobs", "radio", "green"),
         ("workspace", "layout-dashboard", "slate"),

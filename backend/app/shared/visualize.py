@@ -1,6 +1,6 @@
 """Drawn-box images (D44): a coloured rectangle per class, a `class score` label and a legend.
 
-Colours come from a fixed 20-colour palette (Walksentry orange first) and are stable
+Colours come from a fixed 20-colour palette (AnnotationFlow teal first) and are stable
 by class index; beyond 20 classes golden-ratio hues are generated. Boxes are drawn
 with OpenCV on a copy of the image.
 """
@@ -17,7 +17,7 @@ import numpy as np
 from app.shared.types import Detection
 
 PALETTE_HEX = (
-    "#F25914", "#2A5DB0", "#2F7D4F", "#B3261E", "#7B4FBF", "#00A3A3", "#D4A017", "#C2185B", "#5D6D7E", "#8BC34A",
+    "#00ADA3", "#2A5DB0", "#2F7D4F", "#B3261E", "#7B4FBF", "#F25914", "#D4A017", "#C2185B", "#5D6D7E", "#8BC34A",
     "#FF8A65", "#26A69A", "#3949AB", "#8D6E63", "#AB47BC", "#F9A825", "#039BE5", "#6D4C41", "#43A047", "#E91E63",
 )  # fmt: skip
 GOLDEN_RATIO = 0.618033988749895
