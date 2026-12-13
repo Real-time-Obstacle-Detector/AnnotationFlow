@@ -37,9 +37,11 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .shell {
   display: grid;
   grid-template-columns: var(--sidebar-w) 1fr;
-  grid-template-rows: var(--topbar-h) 1fr;
+  /* minmax(0, 1fr): the row stays at the window height and the panes scroll, not the page. */
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr);
   grid-template-areas: "top top" "side main";
   height: 100%;
+  overflow: hidden;
 }
 .topbar {
   grid-area: top;
@@ -53,8 +55,8 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .brand-name { font-family: var(--font-sans); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; }
 .brand-accent { color: var(--brand-teal); }
 .topbar-job { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
-.sidebar { grid-area: side; overflow-y: auto; border-right: 1px solid var(--color-border); padding: var(--space-4); background: var(--color-bg-subtle); }
-.main { grid-area: main; overflow-y: auto; padding: var(--space-5); }
+.sidebar { grid-area: side; position: relative; min-height: 0; overflow-y: auto; border-right: 1px solid var(--color-border); padding: var(--space-4); background: var(--color-bg-subtle); }
+.main { grid-area: main; position: relative; min-height: 0; overflow-y: auto; padding: var(--space-5); }
 .side-section + .side-section { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .side-title { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted); font-family: var(--font-sans); margin-bottom: var(--space-3); }
 .stack { display: flex; flex-direction: column; gap: var(--space-3); }
@@ -63,7 +65,7 @@ input[aria-invalid="true"] { border-color: var(--error); }
 .row > * { flex: 1; }
 .two-col { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.4fr); gap: var(--space-5); align-items: start; }
 @media (max-width: 960px) {
-  .shell { grid-template-columns: 1fr; grid-template-areas: "top" "side" "main"; grid-template-rows: var(--topbar-h) auto 1fr; height: auto; }
+  .shell { grid-template-columns: 1fr; grid-template-areas: "top" "side" "main"; grid-template-rows: var(--topbar-h) auto 1fr; height: auto; overflow: visible; }
   .two-col { grid-template-columns: 1fr; }
 }
 
