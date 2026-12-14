@@ -1,0 +1,14 @@
+{
+  "images": 255,
+  "pre_labels": "grounding-dino_conf0.25",
+  "drawing_seconds_per_image": 10.2,
+  "drawing_source": "CVAT, as reported by the author",
+  "checking_session_seconds": [99.1, 145.9, 36.9, 68.0, 214.2],
+  "checking_seconds_total": 564.1,
+  "checking_seconds_per_image": 2.21,
+  "checking_source": "durations of the screen recordings of the five review sessions",
+  "speed_up": 4.6,
+  "annotators": 1,
+  "annotator_had_labeled_the_images_before": true,
+  "final_labels_exported_and_scored": false
+}

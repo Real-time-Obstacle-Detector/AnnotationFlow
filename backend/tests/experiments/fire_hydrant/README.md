@@ -26,6 +26,14 @@ The photographs also appear in the ROD dataset in the same splits, so the ROD-tr
 
 Each script's docstring gives its run command. Download each model and install its runtime in the app first.
 
+## CVAT correction recording
+
+The last of five review sessions on the Grounding DINO pre-labels, about 18 times faster than real time.
+
+![Checking and correcting pre-labels in CVAT](media/cvat_correction.gif)
+
+`results/e2/effort.json` holds the session times. The corrected labels were not exported, so they are not scored.
+
 ## Results
 
 `results/e1/<run>/` holds the job definition, logs, predictions and metrics. `results/e3/<model>/` holds the
