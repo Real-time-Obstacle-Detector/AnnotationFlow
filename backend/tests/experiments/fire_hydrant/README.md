@@ -17,6 +17,9 @@ The photographs also appear in the ROD dataset in the same splits, so the ROD-tr
 | `e1_coco_yolo26n.py` | Label agreement, COCO YOLO26n | running app |
 | `e1_grounding_dino.py` | Label agreement, Grounding DINO | running app |
 | `e1_grounding_dino_sam.py` | Label agreement, Grounding DINO + SAM 2.1 | running app |
+| `e2_make_correction_set.py` | Converts E1 predictions into CVAT import files | the E1 record |
+| `e2_score_corrections.py` | Scores a corrected CVAT export and counts the changes | export and time |
+| `scoring.py` | Compares any COCO predictions with YOLO ground truth | pycocotools |
 | `e3_train_hand_labels.py` | YOLO11n on hand labels | Ultralytics |
 | `e3_train_grounding_dino.py` | YOLO11n on Grounding DINO labels | the E1 record |
 | `e3_train_grounding_dino_sam.py` | YOLO11n on Grounding DINO + SAM 2.1 labels | the E1 record |
